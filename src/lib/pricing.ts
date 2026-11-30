@@ -41,7 +41,7 @@ const INDIA: Record<PaidPlanId, PriceRow> = {
 }
 const INTERNATIONAL: Record<PaidPlanId, PriceRow> = {
   basic:  { price: 10, trial: 6 },
-  pro:    { price: 50, trial: 14 },
+  pro:    { price: 20, trial: 14 },
   maxpro: { price: 75, trial: 25 },
 }
 
