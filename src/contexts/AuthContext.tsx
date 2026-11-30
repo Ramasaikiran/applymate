@@ -38,6 +38,9 @@ function safeErrorMessage(message: string | undefined, fallback: string) {
   if (message) console.error('[auth]', message)
   if (!message) return fallback
   if (/unexpected end of json input|failed to execute 'json'/i.test(message)) return fallback
+  if (/password should contain at least one character of each/i.test(message)) {
+    return 'Password needs 8+ characters, including uppercase, lowercase, a number, and a symbol (e.g. !@#$%).'
+  }
   return message
 }
 
