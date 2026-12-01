@@ -155,7 +155,7 @@ export default function Onboarding() {
  const [firstName, setFirstName] = useState(draft.firstName ?? '')
  const [lastName, setLastName] = useState(draft.lastName ?? '')
  const [mobile, setMobile] = useState(draft.mobile ?? '')
- const [country, setCountry] = useState(draft.country ?? 'India')
+ const [country, setCountry] = useState(draft.country ?? '')
  const [address, setAddress] = useState(draft.address ?? '')
  const [roleInts, setRoleInts] = useState<string[]>(draft.roleInts ?? [])
  const [otherRole, setOtherRole] = useState(draft.otherRole ?? '')
@@ -269,6 +269,7 @@ export default function Onboarding() {
  if (!lastName.trim()) errs.lastName = 'Required'
  if (!mobile.trim() || !/^\+?[\d\s-]{10,15}$/.test(mobile.trim())) errs.mobile = 'Enter valid mobile number'
  if (roleInts.length === 0) errs.roleInts = 'Select at least one role'
+ if (!country.trim()) errs.country = 'Select your country'
  if (role === 'student' && !passoutYear.trim()) errs.passoutYear = 'Required'
  Object.assign(errs, validateDetails(role, details))
  setErrors(errs)
@@ -498,10 +499,11 @@ export default function Onboarding() {
  </Field>
 
  <div style={grid2}>
- <Field label="Country">
- <select value={country} onChange={e => setCountry(e.target.value)}
- style={{ ...inp(), appearance: 'none' as const }}>
- {COUNTRIES.map(c => <option key={c}>{c}</option>)}
+ <Field label="Country" error={errors.country}>
+ <select value={country} onChange={e => { setCountry(e.target.value); setErrors(p => ({...p, country:''})) }}
+ style={{ ...inp(errors.country), appearance: 'none' as const }}>
+ <option value="">Select country</option>
+            {COUNTRIES.map(c => <option key={c}>{c}</option>)}
  </select>
  </Field>
  <Field label="City / Address">

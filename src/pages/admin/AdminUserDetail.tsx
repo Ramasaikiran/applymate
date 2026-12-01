@@ -378,6 +378,7 @@ export default function AdminUserDetail() {
  <Field label="Name" value={profile.full_name} />
  <Field label="Email" value={profile.email} />
  <Field label="Phone" value={profile.mobile_number} />
+          <Field label="Country" value={profile.pricing_country} />
  <Field label="Experience" value={pd?.years_experience ? `${pd.years_experience} yrs` : sd ? 'Student' : null} />
  <Field label="Education" value={sd ? [sd.degree, sd.branch, sd.college_name].filter(Boolean).join(', ') : null} />
  <Field label="LinkedIn" value={profile.linkedin_url} />
