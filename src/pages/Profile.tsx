@@ -1,4 +1,4 @@
-import { validateMobile } from '../lib/phone'
+import { validateMobile, normalizeMobile } from '../lib/phone'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
@@ -103,7 +103,7 @@ export default function Profile() {
         first_name: firstName.trim(),
         last_name: lastName.trim(),
         full_name: `${firstName.trim()} ${lastName.trim()}`.trim(),
-        mobile_number: mobile.trim() || null,
+        mobile_number: mobile.trim() ? normalizeMobile(mobile, profile.country || profile.pricing_country) : null,
         linkedin_url: linkedin.trim() || null,
         github_url: github.trim() || null,
         role_interests: roleInts,

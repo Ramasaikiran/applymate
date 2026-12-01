@@ -1,4 +1,4 @@
-import { validateMobile } from '../lib/phone'
+import { validateMobile, normalizeMobile, mobileHint, mobilePlaceholder } from '../lib/phone'
 import { COUNTRIES as PRICING_COUNTRIES } from '../lib/pricing'
 import { useState, useRef, useEffect, type FormEvent, type ChangeEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -313,7 +313,7 @@ export default function Onboarding() {
  first_name: firstName.trim(),
  last_name: lastName.trim(),
  full_name: `${firstName.trim()} ${lastName.trim()}`,
- mobile_number: mobile.trim(),
+ mobile_number: normalizeMobile(mobile, country),
  country,
  address: address.trim() || null,
  role_interests: roleInts.includes('Other') && otherRole.trim()
@@ -494,9 +494,10 @@ export default function Onboarding() {
  </div>
 
  <Field label="Mobile number" error={errors.mobile}>
- <input style={inp(errors.mobile)} type="tel" value={mobile}
+ <input style={inp(errors.mobile)} type="tel" inputMode="tel" value={mobile}
  onChange={e => { setMobile(e.target.value); setErrors(p => ({...p, mobile:''})) }}
- placeholder="+91 98765 43210" />
+ placeholder={mobilePlaceholder(country)} />
+ {!errors.mobile && <span style={{ display: 'block', fontSize: 12, color: '#9b9b9b', marginTop: 4 }}>{mobileHint(country)}</span>}
  </Field>
 
  <div style={grid2}>
