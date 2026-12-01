@@ -1,3 +1,4 @@
+import { validateMobile } from '../lib/phone'
 import { COUNTRIES as PRICING_COUNTRIES } from '../lib/pricing'
 import { useState, useRef, useEffect, type FormEvent, type ChangeEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -267,7 +268,7 @@ export default function Onboarding() {
  const errs: Record<string, string> = {}
  if (!firstName.trim()) errs.firstName = 'Required'
  if (!lastName.trim()) errs.lastName = 'Required'
- if (!mobile.trim() || !/^\+?[\d\s-]{10,15}$/.test(mobile.trim())) errs.mobile = 'Enter valid mobile number'
+ { const mErr = validateMobile(mobile, country); if (mErr) errs.mobile = mErr }
  if (roleInts.length === 0) errs.roleInts = 'Select at least one role'
  if (!country.trim()) errs.country = 'Select your country'
  if (role === 'student' && !passoutYear.trim()) errs.passoutYear = 'Required'

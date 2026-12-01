@@ -1,3 +1,4 @@
+import { validateMobile } from '../lib/phone'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
@@ -91,6 +92,10 @@ export default function Profile() {
       const errs = validateDetails(profile.user_type as UserType, details)
       setDetailsErrors(errs)
       if (Object.keys(errs).length) { setError('Please fix the highlighted fields in Skills and background.'); return }
+    }
+    if (mobile.trim()) {
+      const mErr = validateMobile(mobile, profile.country || profile.pricing_country)
+      if (mErr) { setError(mErr); return }
     }
     setSaving(true)
     try {
