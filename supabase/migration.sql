@@ -177,8 +177,14 @@ $$;
 
 -- ── 8. STORAGE BUCKETS ───────────────────────────────────────────
 -- NOTE: If these fail, create manually in Supabase Dashboard → Storage
-insert into storage.buckets (id, name, public) values ('photos',  'photos',  true)  on conflict (id) do nothing;
-insert into storage.buckets (id, name, public) values ('resumes', 'resumes', false) on conflict (id) do nothing;
+-- file_size_limit / allowed_mime_types enforce the 5MB/PDF (or image)
+-- rule server-side, on every upload, not just in the browser.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('photos', 'photos', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+  on conflict (id) do update set file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('resumes', 'resumes', false, 5242880, array['application/pdf'])
+  on conflict (id) do update set file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
 -- ── 9. SET YOUR ACCOUNT AS ADMIN ─────────────────────────────────
 -- UPDATE public.profiles SET is_admin = true WHERE email = 'ramasaikiranm@gmail.com';

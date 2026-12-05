@@ -315,8 +315,16 @@ end;
 $$;
 
 -- ── 12. STORAGE BUCKETS ───────────────────────────────────────────
-insert into storage.buckets (id, name, public) values ('resumes', 'resumes', false) on conflict (id) do nothing;
-insert into storage.buckets (id, name, public) values ('photos', 'photos', true)    on conflict (id) do nothing;
+-- file_size_limit / allowed_mime_types are enforced by Supabase Storage
+-- itself on every upload (including direct API calls), independent of
+-- the 5MB/PDF checks in the frontend, which only improve UX and can be
+-- bypassed by anyone calling the API directly.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('resumes', 'resumes', false, 5242880, array['application/pdf'])
+  on conflict (id) do update set file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('photos', 'photos', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+  on conflict (id) do update set file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "Users upload own resume" on storage.objects;
 create policy "Users upload own resume"
