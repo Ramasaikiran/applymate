@@ -72,9 +72,6 @@ export default function Landing() {
  const [showSticky, setShowSticky] = useState(false)
  const [openFaq, setOpenFaq] = useState<number | null>(null)
  const [howItWorksInView, setHowItWorksInView] = useState(false)
- const [jobRefundClaimed, setJobRefundClaimed] = useState(0)
- const [jobRefundTotal, setJobRefundTotal] = useState(10)
- const [jobRefundBarFilled, setJobRefundBarFilled] = useState(false)
 
  /* Black Friday countdown: ends 28 Nov 2026 12:00 AM IST */
  const BF_END = new Date('2026-11-28T00:00:00+05:30').getTime()
@@ -92,21 +89,6 @@ export default function Landing() {
  const bfSale = bfLeft > 0
  const bfShort = `${Math.floor(bfLeft / 86400000)}d ${Math.floor((bfLeft % 86400000) / 3600000)}h`
  const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-
- /* job-refund promo counter */
- useEffect(() => {
- let cancelled = false
- supabase.from('job_refund_program').select('claimed_count, total_slots').eq('id', 1).single()
- .then(({ data }) => {
- if (cancelled || !data) return
- setJobRefundClaimed(data.claimed_count)
- setJobRefundTotal(data.total_slots)
- // Trigger the fill-in animation a tick after mount so the CSS
- // transition actually runs instead of snapping to final width.
- requestAnimationFrame(() => requestAnimationFrame(() => setJobRefundBarFilled(true)))
- })
- return () => { cancelled = true }
- }, [])
 
  /* auth redirect */
  useEffect(() => {
@@ -155,10 +137,6 @@ export default function Landing() {
 
  const FAQS = [
  {
- q: 'What is the 100% money-back program?',
- a: 'A limited offer for the first 10 subscribers who land a job through an ApplyMate application. Send us your offer letter within 7 days of receiving the offer, and we verify it. Record a short podcast episode with us about your job search and get 100% of one month\'s fee back. Prefer to skip the podcast, or decline it later? You get 50%. Once 10 members claim it, the program closes for good. It is separate from the standard refund policy.',
- },
- {
  q: 'Is this live? How do I know you\'ll actually apply?',
  a: 'We\'re onboarding our first founding members right now. Once your profile is active, your dashboard shows every single application: company, role, date, matched skills, and status.',
  },
@@ -184,7 +162,7 @@ export default function Landing() {
  },
  {
  q: 'What if I get a job, or want out?',
- a: 'Land a job on your plan? We keep applying to find you an even better offer, and unused days are not refunded once an offer is on record. The only exception is the limited Job Refund Promotion (first 10 members, see the 100% money-back question above). Want out before that happens? We refund unused days, minus days used and Razorpay\'s 2% fee.',
+ a: 'Land a job on your plan? We keep applying to find you an even better offer, and unused days are not refunded once an offer is on record. Want out before that happens? We refund unused days, minus days used and Razorpay\'s 2% fee.',
  },
  ]
 
@@ -685,96 +663,6 @@ export default function Landing() {
  7-day trial available once per account. One-time payment, no auto-renewal.{' '}
  <a href="/pricing.html" style={{ color: 'var(--lp-text-muted)' }}>Full pricing and countries</a>
  </p>
- </section>
-
- {/* ── 100% MONEY BACK PROGRAM ──────────────────────────── */}
- <section style={{ maxWidth: 780, margin: '0 auto', padding: '0 24px 96px' }}>
- <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 20, padding: '40px 32px' }}>
- <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#dcfce7',
- border: '1px solid #bbf7d0', borderRadius: 999, padding: '6px 18px 6px 6px', marginBottom: 24 }}>
- <span style={{ background: '#16a34a', color: '#fff', fontSize: 11, fontWeight: 800,
- letterSpacing: '0.02em', borderRadius: 999, padding: '5px 12px' }}>FIRST 10</span>
- <span style={{ fontSize: 12.5, fontWeight: 700, color: '#15803d', letterSpacing: '0.03em' }}>
- MEMBERS ONLY · MONEY-BACK PROGRAM
- </span>
- </div>
-
- <h2 style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontWeight: 400,
- fontSize: 'clamp(26px,4.5vw,36px)', color: 'var(--lp-text)', marginBottom: 16, letterSpacing: '-0.01em' }}>
- Land a job. Get your money back.
- </h2>
- <p style={{ fontSize: 15.5, color: '#4b5563', lineHeight: 1.7, marginBottom: 32 }}>
- The first 10 subscribers who land a job through an ApplyMate application get a{' '}
- <strong style={{ color: 'var(--lp-text)' }}>100% refund</strong> of one month&apos;s fee, just do a short podcast
-                episode with us about your job search. Prefer to skip the podcast? You'll still get{' '}
- <strong style={{ color: 'var(--lp-text)' }}>50% back</strong>. Send your offer letter within 7 days of the offer so we can verify it.
- </p>
-
- <div style={{ background: 'var(--lp-bg)', border: '1px solid #bbf7d0', borderRadius: 14, padding: '22px 24px' }}>
- <p style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 700,
- color: '#15803d', marginBottom: 18 }}>
- <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#16a34a', display: 'inline-block' }} />
- This program is limited to the first {jobRefundTotal} placements
- </p>
-
- <div style={{ position: 'relative', height: 6, background: '#dcfce7', borderRadius: 999 }}>
- <div style={{
- position: 'absolute', top: 0, left: 0, height: 6, borderRadius: 999,
- background: '#16a34a',
- width: jobRefundBarFilled ? `${Math.min(100, (jobRefundClaimed / jobRefundTotal) * 100)}%` : '0%',
- transition: 'width 1.1s cubic-bezier(0.22,1,0.36,1)',
- }} />
- <div style={{
- position: 'absolute', top: '50%', left: 0, width: 14, height: 14,
- borderRadius: '50%', background: '#16a34a', transform: 'translate(-50%,-50%)',
- }} />
- <div style={{
- position: 'absolute', top: '50%', width: 10, height: 10, borderRadius: '50%',
- background: 'var(--lp-bg)', border: '2px solid #16a34a',
- left: jobRefundBarFilled ? `${Math.min(100, (jobRefundClaimed / jobRefundTotal) * 100)}%` : '0%',
- transform: 'translate(-50%,-50%)',
- transition: 'left 1.1s cubic-bezier(0.22,1,0.36,1)',
- }} />
- <div style={{
- position: 'absolute', top: '50%', right: 0, width: 14, height: 14,
- borderRadius: '50%', border: '1.5px solid #bbf7d0', background: 'var(--lp-bg)',
- transform: 'translate(50%,-50%)',
- }} />
- </div>
- <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10 }}>
- <span style={{ fontSize: 12, color: 'var(--lp-text-muted)' }}>0</span>
- <span style={{ fontSize: 12, color: 'var(--lp-text-muted)' }}>{jobRefundTotal}</span>
- </div>
- <p style={{ fontSize: 13, color: '#4b5563', marginTop: 6 }}>
- <strong style={{ color: 'var(--lp-text)' }}>{jobRefundClaimed} of {jobRefundTotal}</strong> spots claimed so far
- </p>
-
- {/* Verified placement */}
- <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 18, paddingTop: 16,
- borderTop: '1px solid #dcfce7' }}>
- <img src="/nestack-logo.png" alt="Nestack Technologies logo" width={44} height={44}
- style={{ width: 44, height: 44, borderRadius: '50%', flexShrink: 0, border: '1px solid #e5e7eb' }} />
- <p style={{ fontSize: 13.5, color: '#4b5563', lineHeight: 1.5, margin: 0 }}>
- <strong style={{ color: 'var(--lp-text)' }}>1 member has landed a job</strong> at{' '}
- <strong style={{ color: 'var(--lp-text)' }}>Nestack Technologies</strong> through an ApplyMate application.
- </p>
- </div>
- </div>
-
- <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
- marginTop: 24, flexWrap: 'wrap' }}>
- <p style={{ fontSize: 13, color: '#15803d', fontWeight: 600 }}>
- First come, first served. Once {jobRefundTotal} members claim it, it's gone for good.
- </p>
- <button onClick={goSignUp} style={{
- background: '#16a34a', color: '#fff', border: 'none', flexShrink: 0,
- padding: '13px 28px', borderRadius: 10, fontSize: 14.5, fontWeight: 700,
- cursor: 'pointer', fontFamily: "'Inter',sans-serif", whiteSpace: 'nowrap',
- }}>
- Claim your spot →
- </button>
- </div>
- </div>
  </section>
 
  {/* ── FAQ ───────────────────────────────────────────────── */}
