@@ -915,7 +915,7 @@ export default function Landing() {
  <BlackFridayLogo size={26} />
  <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: 15, margin: '14px 0 0', lineHeight: 1.6 }}>
  10% off across all plans. Code{' '}
- <strong style={{ color: 'var(--lp-text)', background: '#e8b96b', borderRadius: 6, padding: '2px 8px', fontWeight: 700 }}>applymate10</strong>{' '}
+ <strong style={{ color: '#0f0f0f', background: '#e8b96b', borderRadius: 6, padding: '2px 8px', fontWeight: 700 }}>applymate10</strong>{' '}
  ends in
  </p>
  <div style={{ marginTop: 18 }}><BlackFridayCountdown ms={bfLeft} size="lg" /></div>
