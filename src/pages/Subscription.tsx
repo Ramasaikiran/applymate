@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase, type SubscriptionPlan } from '../lib/supabase'
 import { COUNTRIES, getCountry, planPrice, formatMoney, type PaidPlanId } from '../lib/pricing'
+import ReceiptPrintOverlay, { prefersReducedMotion, lightHaptic } from '../components/ReceiptPrintOverlay'
 
 // Must match PROMO_PCT / PROMO_END in create-razorpay-order — this is
 // only for display (countdown + strikethrough price); the server is
@@ -144,6 +145,7 @@ export default function Subscription() {
  const [trialSelected, setTrialSelected] = useState(false)
  const countdown = usePromoCountdown()
  const [loading, setLoading] = useState(false)
+ const [showReceipt, setShowReceipt] = useState(false)
  const [error, setError] = useState<string | null>(null)
  const [success, setSuccess] = useState<{ plan: typeof PLANS[0]; endsAt: string; amountPaid: number; isTrial: boolean } | null>(null)
  const [couponInput, setCouponInput] = useState('')
@@ -178,11 +180,17 @@ export default function Subscription() {
  async function handlePay() {
  if (!user) return
  if (selected === 'free') { navigate('/dashboard'); return }
- setError(null); setLoading(true)
+ setError(null); setLoading(true); setShowReceipt(true)
+ lightHaptic([8, 40, 8, 40, 8])
  try {
  const { data: { session } } = await supabase.auth.getSession()
  if (!session) throw new Error('Session expired. Please sign in again.')
 
+ // Kick off the real order request immediately — the receipt
+ // animation plays alongside it, never after it, so paying never
+ // feels slower than before. If the network is slow, the receipt
+ // just stays visible a little longer than its own animation.
+ const orderPromise = (async () => {
  let res: Response
  try {
  res = await fetch(
@@ -200,8 +208,13 @@ export default function Subscription() {
  } catch {
  throw new Error('Could not reach the payment server. Check your connection and try again.')
  }
- const order = await res.json()
- if (!res.ok) throw new Error(order.error || 'Could not create order.')
+ const data = await res.json()
+ if (!res.ok) throw new Error(data.error || 'Could not create order.')
+ return data
+ })()
+ const minAnimMs = prefersReducedMotion() ? 0 : 850
+ const [order] = await Promise.all([orderPromise, new Promise(r => setTimeout(r, minAnimMs))])
+ setShowReceipt(false)
 
  // Opens Razorpay's checkout modal. On success we verify the payment
  // server-side, then show the success screen directly — no redirect
@@ -249,6 +262,7 @@ export default function Subscription() {
  setLoading(false)
  })
  } catch (err) {
+ setShowReceipt(false)
  setError((err as Error).message)
  setLoading(false)
  }
@@ -628,6 +642,13 @@ export default function Subscription() {
  {error}
  </div>
  )}
+
+ <ReceiptPrintOverlay
+ visible={showReceipt}
+ planLabel={selectedPlan.label}
+ amount={money(trialSelected ? (selectedPlan.trialPrice ?? selectedPlan.price) : selectedPlan.price)}
+ isTrial={trialSelected}
+ />
 
  {/* Pay button */}
  <button onClick={handlePay} disabled={loading} style={{

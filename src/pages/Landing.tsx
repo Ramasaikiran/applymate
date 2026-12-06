@@ -7,6 +7,7 @@ import CallbackHighlights from '../components/CallbackHighlights'
 import Testimonials from '../components/Testimonials'
 import BlackFridayLogo from '../components/BlackFridayLogo'
 import BlackFridayCountdown from '../components/BlackFridayCountdown'
+import CordPullToggle from '../components/CordPullToggle'
 
 import { getCountry, planPrice, formatMoney, type PaidPlanId } from '../lib/pricing'
 import inboxProof1 from '../assets/inbox-proof/proof-1.webp'
@@ -56,6 +57,18 @@ function CompanyImg({ name, src, width, wordmark, dark }: { name: string; src: s
 export default function Landing() {
  const { session, subscription, profile, isRecruiter, recruiter } = useAuth()
  const navigate = useNavigate()
+ const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+ const saved = localStorage.getItem('applymate-theme')
+ if (saved === 'light' || saved === 'dark') return saved
+ return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+ })
+ function toggleTheme() {
+ setTheme(t => {
+ const next = t === 'light' ? 'dark' : 'light'
+ localStorage.setItem('applymate-theme', next)
+ return next
+ })
+ }
  const [showSticky, setShowSticky] = useState(false)
  const [openFaq, setOpenFaq] = useState<number | null>(null)
  const [howItWorksInView, setHowItWorksInView] = useState(false)
@@ -176,7 +189,11 @@ export default function Landing() {
  ]
 
  return (
- <div style={{ fontFamily: "'Inter',-apple-system,sans-serif", background: '#fff', color: '#0f0f0f' }}>
+ <div className="landing-root" data-theme={theme} style={{
+ fontFamily: "'Inter',-apple-system,sans-serif", background: 'var(--lp-bg)', color: 'var(--lp-text)',
+ minHeight: '100vh', transition: 'background 0.4s ease, color 0.4s ease',
+ }}>
+ <CordPullToggle theme={theme} onToggle={toggleTheme} />
 
  {/* ── NAV ────── */}
  <div style={{ position: 'sticky', top: 0, zIndex: 100 }}>
@@ -198,12 +215,12 @@ export default function Landing() {
 
  {/* ── NAV ───────────────────────────────────────────────── */}
  <nav style={{
- background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(16px)',
- borderBottom: '1px solid #f0f0f0' }}>
+ background: theme === 'dark' ? 'rgba(15,15,15,0.92)' : 'rgba(255,255,255,0.97)', backdropFilter: 'blur(16px)',
+ borderBottom: theme === 'dark' ? '1px solid rgba(255,255,255,0.08)' : '1px solid #f0f0f0' }}>
  <div className="nav-inner" style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px',
  height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
  <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
- <div style={{ width: 38, height: 38, borderRadius: 10, background: '#f7f7f5',
+ <div style={{ width: 38, height: 38, borderRadius: 10, background: 'var(--lp-surface-alt)',
  border: '1px solid #ececec', display: 'flex', alignItems: 'center', justifyContent: 'center',
  flexShrink: 0 }}>
  <img src="/logo-mark.png" alt="ApplyMate" style={{ width: 26, height: 26, objectFit: 'contain' }} />
@@ -213,7 +230,7 @@ export default function Landing() {
  <div className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
  {[['How it works', 'how-it-works'], ['Pricing', 'pricing'], ['For recruiters', 'recruiters']].map(([label, id]) => (
  <button key={id} onClick={() => scrollToId(id)} style={{ background: 'none', border: 'none', fontSize: 14,
- color: '#4a4a4a', cursor: 'pointer', fontFamily: "'Inter',sans-serif", fontWeight: 500, padding: '8px 0' }}>{label}</button>
+ color: 'var(--lp-text-muted)', cursor: 'pointer', fontFamily: "'Inter',sans-serif", fontWeight: 500, padding: '8px 0' }}>{label}</button>
  ))}
  </div>
  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
@@ -226,12 +243,12 @@ export default function Landing() {
  Free to start
  </button>
  <button onClick={() => navigate('/sign-in')} className="nav-signin" style={{
- background: 'none', border: 'none', fontSize: 14, color: '#6b6b6b',
+ background: 'none', border: 'none', fontSize: 14, color: 'var(--lp-text-muted)',
  cursor: 'pointer', fontFamily: "'Inter',sans-serif", padding: '8px 6px',
  whiteSpace: 'nowrap',
  }}>Sign in</button>
  <button onClick={goSignUp} style={{
- background: '#0f0f0f', color: '#fff', border: 'none',
+ background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)', border: 'none',
  padding: '9px 18px', borderRadius: 8, fontSize: 14, fontWeight: 600,
  cursor: 'pointer', fontFamily: "'Inter',sans-serif", whiteSpace: 'nowrap', flexShrink: 0,
  }}>Get started →</button>
@@ -247,15 +264,15 @@ export default function Landing() {
  fontFamily: "'Instrument Serif',Georgia,serif",
  fontSize: 'clamp(48px, 9vw, 84px)',
  fontWeight: 400, lineHeight: 1.04,
- letterSpacing: '-0.03em', color: '#0f0f0f',
+ letterSpacing: '-0.03em', color: 'var(--lp-text)',
  marginBottom: 28,
  }}>
  Stop applying.<br />
  Start interviewing.<br />
- <span style={{ color: '#9b9b9b' }}>We apply for you, daily</span>
+ <span style={{ color: 'var(--lp-text-muted)' }}>We apply for you, daily</span>
  </h1>
 
- <p style={{ fontSize: 20, color: '#6b6b6b', lineHeight: 1.65,
+ <p style={{ fontSize: 20, color: 'var(--lp-text-muted)', lineHeight: 1.65,
  maxWidth: 560, margin: '0 auto 44px', fontWeight: 400 }}>
  ApplyMate matches you to 8–10 relevant jobs a day and applies on official
  career portals. Fill a 4-minute profile, start free, or let our team apply for you.
@@ -264,7 +281,7 @@ export default function Landing() {
  {/* Primary CTA */}
  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
  <button onClick={goSignUp} style={{
- background: '#0f0f0f', color: '#fff', border: 'none',
+ background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)', border: 'none',
  padding: '20px 56px', borderRadius: 14, fontSize: 19, fontWeight: 700,
  cursor: 'pointer', fontFamily: "'Inter',sans-serif",
  letterSpacing: '-0.02em',
@@ -272,31 +289,31 @@ export default function Landing() {
  }}>
  Get started for free
  </button>
- <p style={{ fontSize: 14.5, color: '#0f0f0f', fontWeight: 600, margin: '6px 0 0', lineHeight: 1.5 }}>
+ <p style={{ fontSize: 14.5, color: 'var(--lp-text)', fontWeight: 600, margin: '6px 0 0', lineHeight: 1.5 }}>
  50+ interview calls for members · 1 member hired at Nestack Technologies
  </p>
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, flexWrap: 'wrap', marginTop: 4 }}>
  {['Free to start', 'No card required', 'Official career portals only', 'Cancel anytime'].map((t, i) => (
- <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12.5, color: '#9b9b9b' }}>
+ <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12.5, color: 'var(--lp-text-muted)' }}>
  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
  {t}
  </span>
  ))}
  </div>
  {bfSale && (
- <button onClick={() => scrollToId('pricing')} style={{ marginTop: 6, background: '#0f0f0f', color: '#fff', border: 'none',
+ <button onClick={() => scrollToId('pricing')} style={{ marginTop: 6, background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)', border: 'none',
  borderRadius: 999, padding: '9px 18px', fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter',sans-serif" }}>
  Black Friday Sale: <span style={{ color: '#e8b96b' }}>10% off paid plans</span> · code applymate10 · {bfShort} left →
  </button>
  )}
  <button onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })} style={{
- background: 'none', border: 'none', color: '#4a4a4a', fontSize: 14, fontWeight: 600, cursor: 'pointer',
+ background: 'none', border: 'none', color: 'var(--lp-text-muted)', fontSize: 14, fontWeight: 600, cursor: 'pointer',
  textDecoration: 'underline', textUnderlineOffset: 3, fontFamily: "'Inter',sans-serif", marginTop: 6,
  }}>
  See how it works ↓
  </button>
  <button onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })} style={{
- background: 'none', border: 'none', color: '#4a4a4a', fontSize: 14, fontWeight: 600, cursor: 'pointer',
+ background: 'none', border: 'none', color: 'var(--lp-text-muted)', fontSize: 14, fontWeight: 600, cursor: 'pointer',
  textDecoration: 'underline', textUnderlineOffset: 3, fontFamily: "'Inter',sans-serif", marginTop: 2,
  }}>
  See pricing ↓
@@ -306,7 +323,7 @@ export default function Landing() {
 
  <a href="tel:+916303728397" style={{
  position: 'fixed', bottom: 90, left: 20, right: 20, zIndex: 150,
- background: '#fff', borderRadius: 999, padding: '14px 22px',
+ background: 'var(--lp-bg)', borderRadius: 999, padding: '14px 22px',
  display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none',
  boxShadow: '0 8px 24px rgba(0,0,0,0.12)', maxWidth: 420, margin: '0 auto',
  opacity: showSticky ? 0 : 1,
@@ -321,8 +338,8 @@ export default function Landing() {
  </svg>
  </span>
  <span>
- <span style={{ display: 'block', fontSize: 12, color: '#6b6b6b' }}>Have questions? Call</span>
- <span style={{ display: 'block', fontSize: 20, fontWeight: 700, color: '#0f0f0f' }}>+91 63037 28397</span>
+ <span style={{ display: 'block', fontSize: 12, color: 'var(--lp-text-muted)' }}>Have questions? Call</span>
+ <span style={{ display: 'block', fontSize: 20, fontWeight: 700, color: 'var(--lp-text)' }}>+91 63037 28397</span>
  </span>
  </a>
 
@@ -333,7 +350,7 @@ export default function Landing() {
  <h2 className="eyebrow-label" style={{ textAlign: 'center', margin: '0 0 8px', padding: '0 24px' }}>
  Companies our users interviewed at
  </h2>
- <p style={{ fontSize: 12.5, color: '#b5b5b5', textAlign: 'center', margin: '0 0 28px', padding: '0 24px' }}>
+ <p style={{ fontSize: 12.5, color: 'var(--lp-text-muted)', textAlign: 'center', margin: '0 0 28px', padding: '0 24px' }}>
  Nestack Technologies, Google, Amazon, Salesforce, Wipro, Stripe, Turing, micro1, Growth School &amp; Moodle
  </p>
  <div style={{ width: '100%', overflow: 'hidden',
@@ -353,7 +370,7 @@ export default function Landing() {
  ) : c.logo ? (
  <>
  <CompanyImg name={c.name} src={c.logo} width={32} />
- <span style={{ fontSize: 16, fontWeight: 600, color: '#2b2b2b', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>{c.name}</span>
+ <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--lp-text-muted)', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>{c.name}</span>
  </>
  ) : (
  <>
@@ -364,7 +381,7 @@ export default function Landing() {
  }}>
  {c.name[0]}
  </span>
- <span style={{ fontSize: 16, fontWeight: 600, color: '#2b2b2b', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>{c.name}</span>
+ <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--lp-text-muted)', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>{c.name}</span>
  </>
  )}
  </div>
@@ -413,7 +430,7 @@ export default function Landing() {
                     background: 'rgba(255,255,255,0.85)', borderRadius: 2 }} />
                 )}
                 <span style={{ position: 'relative', zIndex: 1, flexShrink: 0, width: 54, height: 54, borderRadius: '50%',
-                  background: '#fff', color: '#0f0f0f', fontSize: 22, fontWeight: 700,
+                  background: 'var(--lp-bg)', color: 'var(--lp-text)', fontSize: 22, fontWeight: 700,
                   display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{s.step}</span>
                 <div>
                   <p style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 28, lineHeight: 1.15,
@@ -428,7 +445,7 @@ export default function Landing() {
 
           <div style={{ textAlign: 'center', marginTop: 32 }}>
             <button onClick={goSignUp} style={{
-              background: '#0f0f0f', color: '#fff', border: 'none',
+              background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)', border: 'none',
               padding: '14px 36px', borderRadius: 10, fontSize: 15, fontWeight: 600,
               cursor: 'pointer', fontFamily: "'Inter',sans-serif",
             }}>
@@ -440,29 +457,29 @@ export default function Landing() {
 
  {/* ── TRUST / PROOF ─────────────────────────────────────── */}
  <section style={{ maxWidth: 900, margin: '0 auto', padding: '0 24px 96px' }}>
- <div style={{ background: '#fafafa', border: '1px solid #f0f0f0', borderRadius: 16,
+ <div style={{ background: 'var(--lp-surface-alt)', border: '1px solid #f0f0f0', borderRadius: 16,
  padding: '40px 32px', display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 28 }}>
  <div>
- <p className="trust-heading" style={{ fontSize: 13, fontWeight: 700, color: '#0f0f0f', marginBottom: 6 }}>
+ <p className="trust-heading" style={{ fontSize: 13, fontWeight: 700, color: 'var(--lp-text)', marginBottom: 6 }}>
  Who applies
  </p>
- <p className="trust-body" style={{ fontSize: 13, color: '#7a7a7a', lineHeight: 1.6 }}>
+ <p className="trust-body" style={{ fontSize: 13, color: 'var(--lp-text-muted)', lineHeight: 1.6 }}>
  Basic: you apply. Pro & Max Pro: a real admin applies for you.
  </p>
  </div>
  <div>
- <p className="trust-heading" style={{ fontSize: 13, fontWeight: 700, color: '#0f0f0f', marginBottom: 6 }}>
+ <p className="trust-heading" style={{ fontSize: 13, fontWeight: 700, color: 'var(--lp-text)', marginBottom: 6 }}>
  How matches are chosen
  </p>
- <p className="trust-body" style={{ fontSize: 13, color: '#7a7a7a', lineHeight: 1.6 }}>
+ <p className="trust-body" style={{ fontSize: 13, color: 'var(--lp-text-muted)', lineHeight: 1.6 }}>
  We apply only when skills and experience match exactly.
  </p>
  </div>
  <div>
- <p className="trust-heading" style={{ fontSize: 13, fontWeight: 700, color: '#0f0f0f', marginBottom: 6 }}>
+ <p className="trust-heading" style={{ fontSize: 13, fontWeight: 700, color: 'var(--lp-text)', marginBottom: 6 }}>
  What you get
  </p>
- <p className="trust-body" style={{ fontSize: 13, color: '#7a7a7a', lineHeight: 1.6 }}>
+ <p className="trust-body" style={{ fontSize: 13, color: 'var(--lp-text-muted)', lineHeight: 1.6 }}>
  Target of 8–10 tailored applications a day. WhatsApp update for each one.
  </p>
  </div>
@@ -483,7 +500,7 @@ export default function Landing() {
  fontSize: 'clamp(30px,5vw,44px)', color: '#fff', marginBottom: 16, letterSpacing: '-0.01em' }}>
  50+ interview calls
  </h2>
- <p style={{ fontSize: 15.5, color: '#a8a8a8', lineHeight: 1.6 }}>
+ <p style={{ fontSize: 15.5, color: 'var(--lp-text-muted)', lineHeight: 1.6 }}>
  Screening-call invites, interview confirmations, recruiter replies. Every screenshot
  below came straight from a member's own inbox.
  </p>
@@ -509,7 +526,7 @@ export default function Landing() {
 
  <div style={{ textAlign: 'center', marginTop: 48, padding: '0 24px' }}>
  <button onClick={goSignUp} style={{
- background: '#fff', color: '#0f0f0f', border: 'none',
+ background: 'var(--lp-bg)', color: 'var(--lp-text)', border: 'none',
  padding: '15px 36px', borderRadius: 12, fontSize: 15, fontWeight: 700,
  cursor: 'pointer', fontFamily: "'Inter',sans-serif",
  }}>
@@ -522,16 +539,16 @@ export default function Landing() {
  <Testimonials />
 
  {/* ── WHY APPLYMATE (comparison table) ─────────────────── */}
- <section style={{ background: '#fff', borderTop: '1px solid #f0f0f0', padding: '88px 0' }}>
+ <section style={{ background: 'var(--lp-bg)', borderTop: '1px solid #f0f0f0', padding: '88px 0' }}>
  <div style={{ maxWidth: 1000, margin: '0 auto', padding: '0 24px' }}>
  <p className="eyebrow-label" style={{ marginBottom: 10 }}>
  COMPARE
  </p>
  <h2 style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 34, fontWeight: 400,
- color: '#0f0f0f', letterSpacing: '-0.02em', marginBottom: 8 }}>
+ color: 'var(--lp-text)', letterSpacing: '-0.02em', marginBottom: 8 }}>
  Why ApplyMate?
  </h2>
- <p style={{ fontSize: 14, color: '#9b9b9b' }} className="why-swipe-hint">
+ <p style={{ fontSize: 14, color: 'var(--lp-text-muted)' }} className="why-swipe-hint">
  Swipe to compare →
  </p>
  </div>
@@ -543,20 +560,20 @@ export default function Landing() {
  {/* header row */}
  <div />
  <div style={{ background: '#0f0f0f', borderRadius: '14px 14px 0 0', padding: '18px 20px', textAlign: 'center' }}>
- <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#0f0f0f',
- background: '#fff', padding: '3px 10px', borderRadius: 999, marginBottom: 10 }}>
+ <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: 'var(--lp-text)',
+ background: 'var(--lp-bg)', padding: '3px 10px', borderRadius: 999, marginBottom: 10 }}>
  ★ MOST EFFECTIVE
  </span>
  <p className="compare-title" style={{ fontSize: 16, fontWeight: 700, color: '#fff' }}>ApplyMate</p>
  <p className="compare-sub" style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)' }}>Done for you</p>
  </div>
  <div style={{ padding: '18px 16px', textAlign: 'center' }}>
- <p className="compare-title" style={{ fontSize: 15, fontWeight: 700, color: '#0f0f0f' }}>Applying solo</p>
- <p className="compare-sub" style={{ fontSize: 12, color: '#9b9b9b' }}>DIY, manual</p>
+ <p className="compare-title" style={{ fontSize: 15, fontWeight: 700, color: 'var(--lp-text)' }}>Applying solo</p>
+ <p className="compare-sub" style={{ fontSize: 12, color: 'var(--lp-text-muted)' }}>DIY, manual</p>
  </div>
  <div style={{ padding: '18px 16px', textAlign: 'center' }}>
- <p className="compare-title" style={{ fontSize: 15, fontWeight: 700, color: '#0f0f0f' }}>Staffing agencies</p>
- <p className="compare-sub" style={{ fontSize: 12, color: '#9b9b9b' }}>Agencies & consultancies</p>
+ <p className="compare-title" style={{ fontSize: 15, fontWeight: 700, color: 'var(--lp-text)' }}>Staffing agencies</p>
+ <p className="compare-sub" style={{ fontSize: 12, color: 'var(--lp-text-muted)' }}>Agencies & consultancies</p>
  </div>
 
  {[
@@ -571,24 +588,24 @@ export default function Landing() {
  ].map((row, i) => (
  <>
  <div key={row.label + 'l'} style={{ padding: '16px 12px', display: 'flex', alignItems: 'center',
- borderTop: '1px solid #f0f0f0', fontSize: 12, fontWeight: 700, color: '#0f0f0f',
+ borderTop: '1px solid #f0f0f0', fontSize: 12, fontWeight: 700, color: 'var(--lp-text)',
  letterSpacing: '0.02em', textTransform: 'uppercase' }}>
  {row.label}
  </div>
- <div key={row.label + 'us'} style={{ padding: '16px 20px', background: '#f7f9ff',
+ <div key={row.label + 'us'} style={{ padding: '16px 20px', background: 'var(--lp-surface-alt)',
  borderTop: '1px solid #e8edff', display: 'flex', alignItems: 'flex-start', gap: 10,
  borderLeft: '1px solid #e8edff', borderRight: '1px solid #e8edff',
  borderBottom: i === 7 ? '1px solid #e8edff' : 'none',
  borderRadius: i === 7 ? '0 0 14px 14px' : 0 }}>
- <TICK /><span className="compare-us-text" style={{ fontSize: 13, fontWeight: 600, color: '#0f0f0f', lineHeight: 1.4 }}>{row.us}</span>
+ <TICK /><span className="compare-us-text" style={{ fontSize: 13, fontWeight: 600, color: 'var(--lp-text)', lineHeight: 1.4 }}>{row.us}</span>
  </div>
  <div key={row.label + 't1'} style={{ padding: '16px 16px', borderTop: '1px solid #f0f0f0',
  display: 'flex', alignItems: 'flex-start', gap: 10 }}>
- <CROSS /><span className="compare-them-text" style={{ fontSize: 13, color: '#7a7a7a', lineHeight: 1.4 }}>{row.them1}</span>
+ <CROSS /><span className="compare-them-text" style={{ fontSize: 13, color: 'var(--lp-text-muted)', lineHeight: 1.4 }}>{row.them1}</span>
  </div>
  <div key={row.label + 't2'} style={{ padding: '16px 16px', borderTop: '1px solid #f0f0f0',
  display: 'flex', alignItems: 'flex-start', gap: 10 }}>
- <CROSS /><span className="compare-them-text" style={{ fontSize: 13, color: '#7a7a7a', lineHeight: 1.4 }}>{row.them2}</span>
+ <CROSS /><span className="compare-them-text" style={{ fontSize: 13, color: 'var(--lp-text-muted)', lineHeight: 1.4 }}>{row.them2}</span>
  </div>
  </>
  ))}
@@ -597,7 +614,7 @@ export default function Landing() {
 
  <div style={{ textAlign: 'center', marginTop: 8 }}>
  <button onClick={goSignUp} style={{
- background: '#0f0f0f', color: '#fff', border: 'none',
+ background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)', border: 'none',
  padding: '14px 32px', borderRadius: 12, fontSize: 15, fontWeight: 700,
  cursor: 'pointer', fontFamily: "'Inter',sans-serif",
  }}>
@@ -609,15 +626,15 @@ export default function Landing() {
  {/* ── PRICING (visible before sign-up: price is the top objection) ───────── */}
  <section id="pricing" style={{ maxWidth: 1000, margin: '0 auto', padding: '0 24px 96px', scrollMarginTop: 72 }}>
  <h2 style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 40, fontWeight: 400,
- textAlign: 'center', letterSpacing: '-0.025em', color: '#0f0f0f', marginBottom: 12 }}>
+ textAlign: 'center', letterSpacing: '-0.025em', color: 'var(--lp-text)', marginBottom: 12 }}>
  Simple pricing. No auto-renewal.
  </h2>
- <p style={{ fontSize: 16, color: '#6b6b6b', textAlign: 'center', maxWidth: 520, margin: '0 auto 40px', lineHeight: 1.6 }}>
+ <p style={{ fontSize: 16, color: 'var(--lp-text-muted)', textAlign: 'center', maxWidth: 520, margin: '0 auto 40px', lineHeight: 1.6 }}>
  Start free and apply yourself, or let our team apply for you.
  </p>
  {bfSale && (
  <p style={{ textAlign: 'center', margin: '-20px 0 28px' }}>
- <span style={{ display: 'inline-block', background: '#0f0f0f', color: '#fff', borderRadius: 999, padding: '8px 18px', fontSize: 13.5, fontWeight: 600 }}>
+ <span style={{ display: 'inline-block', background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)', borderRadius: 999, padding: '8px 18px', fontSize: 13.5, fontWeight: 600 }}>
  Black Friday Sale: 10% off every paid plan. Code <span style={{ color: '#e8b96b' }}>applymate10</span> at checkout
  </span>
  </p>
@@ -636,21 +653,21 @@ export default function Landing() {
  ]
  return cards.map(c => (
  <div key={c.name} className="pricing-card" style={{ border: c.dark ? '2px solid #0f0f0f' : '1px solid #e5e5e5', borderRadius: 16,
- padding: '24px 20px', background: '#fff', display: 'flex', flexDirection: 'column' }}>
+ padding: '24px 20px', background: 'var(--lp-bg)', display: 'flex', flexDirection: 'column' }}>
  <div style={{ minHeight: 22, marginBottom: 6 }}>
  {c.tag && <span style={{ fontSize: 11, fontWeight: 700, color: '#15803d', background: '#f0fdf4', border: '1px solid #bbf7d0',
  borderRadius: 999, padding: '3px 10px' }}>{c.tag}</span>}
  </div>
- <p style={{ fontSize: 15, fontWeight: 700, color: '#0f0f0f', margin: '0 0 4px' }}>{c.name}</p>
+ <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--lp-text)', margin: '0 0 4px' }}>{c.name}</p>
  <p style={{ margin: '0 0 16px' }}>
- {c.sale && <span style={{ fontSize: 16, color: '#b5b5b5', textDecoration: 'line-through', marginRight: 8 }}>{c.price}</span>}
- <span style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 38, color: '#0f0f0f', letterSpacing: '-0.02em' }}>{c.sale ?? c.price}</span>
- <span style={{ fontSize: 13, color: '#9b9b9b' }}> {c.per}</span>
+ {c.sale && <span style={{ fontSize: 16, color: 'var(--lp-text-muted)', textDecoration: 'line-through', marginRight: 8 }}>{c.price}</span>}
+ <span style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 38, color: 'var(--lp-text)', letterSpacing: '-0.02em' }}>{c.sale ?? c.price}</span>
+ <span style={{ fontSize: 13, color: 'var(--lp-text-muted)' }}> {c.per}</span>
  {c.sale && <span style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: '#b45309', marginTop: 2 }}>10% OFF · code applymate10</span>}
  </p>
  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 20px', flex: 1 }}>
  {c.points.map(pt => (
- <li key={pt} style={{ fontSize: 13.5, color: '#4a4a4a', lineHeight: 1.5, marginBottom: 8, display: 'flex', gap: 8 }}>
+ <li key={pt} style={{ fontSize: 13.5, color: 'var(--lp-text-muted)', lineHeight: 1.5, marginBottom: 8, display: 'flex', gap: 8 }}>
  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5" style={{ flexShrink: 0, marginTop: 3 }}><polyline points="20 6 9 17 4 12"/></svg>
  {pt}
  </li>
@@ -663,10 +680,10 @@ export default function Landing() {
  ))
  })()}
  </div>
- <p style={{ fontSize: 13, color: '#9b9b9b', textAlign: 'center', margin: '24px auto 0', maxWidth: 620, lineHeight: 1.6 }}>
+ <p style={{ fontSize: 13, color: 'var(--lp-text-muted)', textAlign: 'center', margin: '24px auto 0', maxWidth: 620, lineHeight: 1.6 }}>
  Prices shown for India. Other countries pay the same number in their local currency, for example $50 for Pro in the US.
  7-day trial available once per account. One-time payment, no auto-renewal.{' '}
- <a href="/pricing.html" style={{ color: '#4a4a4a' }}>Full pricing and countries</a>
+ <a href="/pricing.html" style={{ color: 'var(--lp-text-muted)' }}>Full pricing and countries</a>
  </p>
  </section>
 
@@ -683,17 +700,17 @@ export default function Landing() {
  </div>
 
  <h2 style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontWeight: 400,
- fontSize: 'clamp(26px,4.5vw,36px)', color: '#0f0f0f', marginBottom: 16, letterSpacing: '-0.01em' }}>
+ fontSize: 'clamp(26px,4.5vw,36px)', color: 'var(--lp-text)', marginBottom: 16, letterSpacing: '-0.01em' }}>
  Land a job. Get your money back.
  </h2>
  <p style={{ fontSize: 15.5, color: '#4b5563', lineHeight: 1.7, marginBottom: 32 }}>
  The first 10 subscribers who land a job through an ApplyMate application get a{' '}
- <strong style={{ color: '#0f0f0f' }}>100% refund</strong> of one month&apos;s fee, just do a short podcast
+ <strong style={{ color: 'var(--lp-text)' }}>100% refund</strong> of one month&apos;s fee, just do a short podcast
                 episode with us about your job search. Prefer to skip the podcast? You'll still get{' '}
- <strong style={{ color: '#0f0f0f' }}>50% back</strong>. Send your offer letter within 7 days of the offer so we can verify it.
+ <strong style={{ color: 'var(--lp-text)' }}>50% back</strong>. Send your offer letter within 7 days of the offer so we can verify it.
  </p>
 
- <div style={{ background: '#fff', border: '1px solid #bbf7d0', borderRadius: 14, padding: '22px 24px' }}>
+ <div style={{ background: 'var(--lp-bg)', border: '1px solid #bbf7d0', borderRadius: 14, padding: '22px 24px' }}>
  <p style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 700,
  color: '#15803d', marginBottom: 18 }}>
  <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#16a34a', display: 'inline-block' }} />
@@ -713,23 +730,23 @@ export default function Landing() {
  }} />
  <div style={{
  position: 'absolute', top: '50%', width: 10, height: 10, borderRadius: '50%',
- background: '#fff', border: '2px solid #16a34a',
+ background: 'var(--lp-bg)', border: '2px solid #16a34a',
  left: jobRefundBarFilled ? `${Math.min(100, (jobRefundClaimed / jobRefundTotal) * 100)}%` : '0%',
  transform: 'translate(-50%,-50%)',
  transition: 'left 1.1s cubic-bezier(0.22,1,0.36,1)',
  }} />
  <div style={{
  position: 'absolute', top: '50%', right: 0, width: 14, height: 14,
- borderRadius: '50%', border: '1.5px solid #bbf7d0', background: '#fff',
+ borderRadius: '50%', border: '1.5px solid #bbf7d0', background: 'var(--lp-bg)',
  transform: 'translate(50%,-50%)',
  }} />
  </div>
  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10 }}>
- <span style={{ fontSize: 12, color: '#6b6b6b' }}>0</span>
- <span style={{ fontSize: 12, color: '#6b6b6b' }}>{jobRefundTotal}</span>
+ <span style={{ fontSize: 12, color: 'var(--lp-text-muted)' }}>0</span>
+ <span style={{ fontSize: 12, color: 'var(--lp-text-muted)' }}>{jobRefundTotal}</span>
  </div>
  <p style={{ fontSize: 13, color: '#4b5563', marginTop: 6 }}>
- <strong style={{ color: '#0f0f0f' }}>{jobRefundClaimed} of {jobRefundTotal}</strong> spots claimed so far
+ <strong style={{ color: 'var(--lp-text)' }}>{jobRefundClaimed} of {jobRefundTotal}</strong> spots claimed so far
  </p>
 
  {/* Verified placement */}
@@ -738,8 +755,8 @@ export default function Landing() {
  <img src="/nestack-logo.png" alt="Nestack Technologies logo" width={44} height={44}
  style={{ width: 44, height: 44, borderRadius: '50%', flexShrink: 0, border: '1px solid #e5e7eb' }} />
  <p style={{ fontSize: 13.5, color: '#4b5563', lineHeight: 1.5, margin: 0 }}>
- <strong style={{ color: '#0f0f0f' }}>1 member has landed a job</strong> at{' '}
- <strong style={{ color: '#0f0f0f' }}>Nestack Technologies</strong> through an ApplyMate application.
+ <strong style={{ color: 'var(--lp-text)' }}>1 member has landed a job</strong> at{' '}
+ <strong style={{ color: 'var(--lp-text)' }}>Nestack Technologies</strong> through an ApplyMate application.
  </p>
  </div>
  </div>
@@ -761,7 +778,7 @@ export default function Landing() {
  </section>
 
  {/* ── FAQ ───────────────────────────────────────────────── */}
- <section style={{ background: '#fff', padding: '96px 24px' }}>
+ <section style={{ background: 'var(--lp-bg)', padding: '96px 24px' }}>
  <div style={{ maxWidth: 680, margin: '0 auto' }}>
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
  '@context': 'https://schema.org',
@@ -777,7 +794,7 @@ export default function Landing() {
  </p>
  <h2 style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 40,
  fontWeight: 400, textAlign: 'center', letterSpacing: '-0.025em',
- color: '#0f0f0f', marginBottom: 52 }}>
+ color: 'var(--lp-text)', marginBottom: 52 }}>
  Every question you have.
  </h2>
 
@@ -790,10 +807,10 @@ export default function Landing() {
  display: 'flex', justifyContent: 'space-between', alignItems: 'center',
  cursor: 'pointer', textAlign: 'left', fontFamily: "'Inter',sans-serif",
  }}>
- <span className="faq-question" style={{ fontSize: 16, fontWeight: 600, color: '#0f0f0f', paddingRight: 24 }}>
+ <span className="faq-question" style={{ fontSize: 16, fontWeight: 600, color: 'var(--lp-text)', paddingRight: 24 }}>
  {faq.q}
  </span>
- <span style={{ fontSize: 22, color: '#9b9b9b', flexShrink: 0,
+ <span style={{ fontSize: 22, color: 'var(--lp-text-muted)', flexShrink: 0,
  transform: openFaq === i ? 'rotate(45deg)' : 'none',
  transition: 'transform 0.2s', display: 'block' }}>+</span>
  </button>
@@ -803,7 +820,7 @@ export default function Landing() {
  transition: 'grid-template-rows 0.3s ease',
  }}>
  <div style={{ overflow: 'hidden' }}>
- <p className="faq-answer" style={{ fontSize: 15, color: '#6b6b6b', lineHeight: 1.7,
+ <p className="faq-answer" style={{ fontSize: 15, color: 'var(--lp-text-muted)', lineHeight: 1.7,
  paddingBottom: 22, paddingRight: 32 }}>
  {faq.a}
  </p>
@@ -814,7 +831,7 @@ export default function Landing() {
 
  <div style={{ textAlign: 'center', marginTop: 48 }}>
  <button onClick={goSignUp} style={{
- background: '#0f0f0f', color: '#fff', border: 'none',
+ background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)', border: 'none',
  padding: '16px 40px', borderRadius: 12, fontSize: 15, fontWeight: 700,
  cursor: 'pointer', fontFamily: "'Inter',sans-serif",
  }}>
@@ -840,7 +857,7 @@ export default function Landing() {
  {bfSale ? <>Black Friday Sale: <strong style={{ color: '#e8b96b' }}>10% off</strong> paid plans with code <strong style={{ color: '#fff' }}>applymate10</strong>.</> : 'Free to start. Paid plans apply for you.'}
  </p>
  <button onClick={goSignUp} style={{
- background: '#fff', color: '#0f0f0f', border: 'none',
+ background: 'var(--lp-bg)', color: 'var(--lp-text)', border: 'none',
  padding: '20px 56px', borderRadius: 14, fontSize: 19, fontWeight: 700,
  cursor: 'pointer', fontFamily: "'Inter',sans-serif", letterSpacing: '-0.02em',
  boxShadow: '0 8px 40px rgba(255,255,255,0.15)',
@@ -853,33 +870,33 @@ export default function Landing() {
  </section>
 
  {/* ── FOR RECRUITERS ────────────────────────────────────── */}
- <section id="recruiters" style={{ background: '#f3f3f1', borderTop: '1px solid #e8e8e8', maxWidth: '100%', margin: 0, padding: '72px 24px', scrollMarginTop: 72 }}>
- <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center', background: '#fff', border: '1px solid #e5e5e5',
+ <section id="recruiters" style={{ background: 'var(--lp-surface-alt)', borderTop: '1px solid #e8e8e8', maxWidth: '100%', margin: 0, padding: '72px 24px', scrollMarginTop: 72 }}>
+ <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center', background: 'var(--lp-bg)', border: '1px solid #e5e5e5',
  borderRadius: 20, padding: '48px 28px', boxShadow: '0 8px 32px rgba(0,0,0,0.06)' }}>
- <p className="eyebrow-label" style={{ marginBottom: 12, color: '#6b6b6b' }}>FOR RECRUITERS</p>
+ <p className="eyebrow-label" style={{ marginBottom: 12, color: 'var(--lp-text-muted)' }}>FOR RECRUITERS</p>
  <h2 style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 40,
- fontWeight: 400, letterSpacing: '-0.025em', color: '#0f0f0f', marginBottom: 12 }}>
+ fontWeight: 400, letterSpacing: '-0.025em', color: 'var(--lp-text)', marginBottom: 12 }}>
  Hiring? Meet candidates who are ready to interview.
  </h2>
- <p style={{ fontSize: 16, color: '#6b6b6b', lineHeight: 1.6, marginBottom: 32 }}>
+ <p style={{ fontSize: 16, color: 'var(--lp-text-muted)', lineHeight: 1.6, marginBottom: 32 }}>
  Browse candidate profiles, post jobs and connect with job seekers from around the world.
  </p>
  <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 32 }}>
  {['Browse candidate profiles', 'Post jobs for review', 'Company email required'].map(t => (
- <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13.5, color: '#4a4a4a',
- background: '#fff', border: '1px solid #e8e8e8', borderRadius: 999, padding: '8px 16px' }}>
+ <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13.5, color: 'var(--lp-text-muted)',
+ background: 'var(--lp-bg)', border: '1px solid #e8e8e8', borderRadius: 999, padding: '8px 16px' }}>
  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
  {t}
  </span>
  ))}
  </div>
  <button onClick={goSignUp} style={{
- background: '#0f0f0f', color: '#fff', border: 'none', borderRadius: 12,
+ background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)', border: 'none', borderRadius: 12,
  padding: '14px 32px', fontSize: 15, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter',sans-serif",
  }}>
  Join as a recruiter →
  </button>
- <p style={{ fontSize: 12.5, color: '#8a8a8a', marginTop: 14 }}>
+ <p style={{ fontSize: 12.5, color: 'var(--lp-text-muted)', marginTop: 14 }}>
  Recruiter accounts are reviewed before access.
  </p>
  </div>
@@ -898,7 +915,7 @@ export default function Landing() {
  <BlackFridayLogo size={26} />
  <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: 15, margin: '14px 0 0', lineHeight: 1.6 }}>
  10% off across all plans. Code{' '}
- <strong style={{ color: '#0f0f0f', background: '#e8b96b', borderRadius: 6, padding: '2px 8px', fontWeight: 700 }}>applymate10</strong>{' '}
+ <strong style={{ color: 'var(--lp-text)', background: '#e8b96b', borderRadius: 6, padding: '2px 8px', fontWeight: 700 }}>applymate10</strong>{' '}
  ends in
  </p>
  <div style={{ marginTop: 18 }}><BlackFridayCountdown ms={bfLeft} size="lg" /></div>
@@ -910,7 +927,7 @@ export default function Landing() {
  )}
  </div>
  <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
- <button onClick={goSignUp} style={{ background: '#fff', color: '#0f0f0f', border: 'none', borderRadius: 10,
+ <button onClick={goSignUp} style={{ background: 'var(--lp-bg)', color: 'var(--lp-text)', border: 'none', borderRadius: 10,
  padding: '12px 22px', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter',sans-serif" }}>
  Start for free
  </button>
@@ -997,7 +1014,7 @@ export default function Landing() {
  </span>
  </div>
  <button onClick={goSignUp} style={{
- background: '#fff', color: '#0f0f0f', border: 'none',
+ background: 'var(--lp-bg)', color: 'var(--lp-text)', border: 'none',
  padding: '10px 28px', borderRadius: 8, fontSize: 14, fontWeight: 700,
  cursor: 'pointer', fontFamily: "'Inter',sans-serif", whiteSpace: 'nowrap',
  }}>
