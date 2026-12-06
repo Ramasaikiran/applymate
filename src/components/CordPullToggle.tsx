@@ -34,7 +34,7 @@ export default function CordPullToggle({ theme, onToggle }: { theme: 'light' | '
       aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
       title="Pull for dark mode"
       style={{
-        position: 'fixed', top: 0, right: 28, zIndex: 150,
+        position: 'fixed', top: 64, right: 28, zIndex: 150,
         background: 'none', border: 'none', cursor: 'pointer',
         display: 'flex', flexDirection: 'column', alignItems: 'center',
         padding: 0, WebkitTapHighlightColor: 'transparent',
