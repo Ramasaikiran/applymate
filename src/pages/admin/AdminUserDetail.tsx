@@ -37,6 +37,7 @@ export default function AdminUserDetail() {
 
  // Manual "Apply Job" modal
  const [showModal, setShowModal] = useState(false)
+ const [appSearch, setAppSearch] = useState('')
  const [form, setForm] = useState(BLANK_APPLY)
  const [submitting, setSubmitting] = useState(false)
  const [modalErr, setModalErr] = useState<string | null>(null)
@@ -506,19 +507,47 @@ export default function AdminUserDetail() {
  )}
 
  {/* ── APPLICATIONS TAB ──────────────────────────────── */}
- {tab === 'applications' && (
+ {tab === 'applications' && (() => {
+ const q = appSearch.trim().toLowerCase()
+ const filteredApps = q
+ ? apps.filter(app =>
+ (app.company ?? '').toLowerCase().includes(q) ||
+ (app.job_title ?? '').toLowerCase().includes(q))
+ : apps
+ return (
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
- <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 4 }}>
+ <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 4, flexWrap: 'wrap' }}>
+ <input
+ type="text"
+ value={appSearch}
+ onChange={e => setAppSearch(e.target.value)}
+ placeholder="Search by company or role…"
+ style={{
+ flex: '1 1 240px', minWidth: 200, padding: '8px 14px', borderRadius: 8,
+ border: '1.5px solid #e5e5e5', fontSize: 13, fontFamily: "'Inter',sans-serif",
+ outline: 'none',
+ }}
+ />
  <button onClick={() => setShowModal(true)} style={{
  padding: '8px 16px', background: '#0f0f0f', color: '#fff', border: 'none',
  borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter',sans-serif",
+ whiteSpace: 'nowrap',
  }}>+ Apply Job</button>
  </div>
+ {q && (
+ <p style={{ fontSize: 12, color: '#9b9b9b', margin: '-4px 0 0' }}>
+ {filteredApps.length} of {apps.length} applications match "{appSearch.trim()}"
+ </p>
+ )}
  {apps.length === 0 ? (
  <div style={{ textAlign: 'center', padding: '48px 0', fontSize: 14, color: '#b5b5b5' }}>
  No applications yet.
  </div>
- ) : apps.map(app => (
+ ) : filteredApps.length === 0 ? (
+ <div style={{ textAlign: 'center', padding: '48px 0', fontSize: 14, color: '#b5b5b5' }}>
+ No applications match "{appSearch.trim()}".
+ </div>
+ ) : filteredApps.map(app => (
  <div key={app.id} style={{
  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
  padding: '16px 20px', background: '#fff',
@@ -554,7 +583,8 @@ export default function AdminUserDetail() {
  </div>
  ))}
  </div>
- )}
+ )
+ })()}
  </div>
 
  {/* ── APPLY JOB MODAL ──────────────────────────────────── */}
