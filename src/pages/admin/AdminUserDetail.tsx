@@ -336,9 +336,10 @@ export default function AdminUserDetail() {
  )}
 
  {/* Stats strip */}
- <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 12, marginBottom: 24 }}>
+ <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 12, marginBottom: 24 }}>
  {[
  { v: stats?.total_applications ?? apps.length, l: 'Total applications', c: '#0f0f0f' },
+ { v: stats?.assessments ?? 0, l: 'Assessments', c: '#0891b2' },
  { v: stats?.interviews ?? 0, l: 'Interviews', c: '#7c3aed' },
  { v: stats?.rejections ?? 0, l: 'Rejections', c: '#dc2626' },
  { v: stats?.offers ?? 0, l: 'Offers', c: '#16a34a' },

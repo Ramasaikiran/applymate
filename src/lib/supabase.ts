@@ -297,6 +297,7 @@ export interface AdminDashboardStats {
 
 export interface UserAppStats {
   total_applications: number
+  assessments: number
   interviews: number
   rejections: number
   offers: number
