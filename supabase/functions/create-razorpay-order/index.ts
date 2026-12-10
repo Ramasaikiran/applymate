@@ -14,7 +14,7 @@ const PLANS_INDIA: Record<string, { amount: number; days: number }> = {
   maxpro: { amount: 299900, days: 30 },
 }
 const PLANS_INTL: Record<string, { amount: number; days: number }> = {
-  basic:  { amount: 1000, days: 30 },
+  basic:  { amount: 3000, days: 30 },
   pro:    { amount: 5000, days: 30 },
   maxpro: { amount: 7500, days: 30 },
 }
@@ -31,7 +31,7 @@ const TRIAL_PLANS_INDIA: Record<string, { amount: number; days: number }> = {
   maxpro: { amount: 99900, days: 7 },
 }
 const TRIAL_PLANS_INTL: Record<string, { amount: number; days: number }> = {
-  basic:  { amount: 600,  days: 7 },
+  basic:  { amount: 1000, days: 7 },
   pro:    { amount: 2000, days: 7 },
   maxpro: { amount: 2500, days: 7 },
 }
