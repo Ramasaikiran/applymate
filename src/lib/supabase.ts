@@ -208,6 +208,7 @@ export interface JobApplication {
   matched_skills: string[]
   applied_at: string
   notes: string | null
+  reached_assessment: boolean
 }
 
 export type HackathonStatus = 'draft' | 'published' | 'inactive'
