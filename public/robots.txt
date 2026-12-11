@@ -1,4 +1,7 @@
-# Open to all countries and all search engines.
+# ApplyMate serves job seekers in 13 countries (India, US, UK, Canada, Australia, New Zealand,
+# Singapore, Germany, France, Ireland, Netherlands, Spain, Italy). All search engines and AI
+# assistants are welcome to read the public pages so ApplyMate can be cited with correct prices.
+# Machine-readable summary: https://applymate.in/llms.txt
 User-agent: *
 Allow: /
 Disallow: /admin
@@ -11,8 +14,8 @@ Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
 
-# AI search / retrieval crawlers: explicitly allowed so ApplyMate can be cited in AI answers.
-# A bot with its own group ignores the '*' group, so the private-path rules are repeated.
+# AI search, retrieval and assistant crawlers are named explicitly. A bot with its own group
+# ignores the '*' group, so the private-path rules are repeated in every group.
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -27,6 +30,18 @@ Disallow: /reset-password
 Disallow: /check-inbox
 
 User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /subscription
+Disallow: /profile
+Disallow: /recruiter
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /check-inbox
+
+User-agent: GPTBot
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
@@ -86,6 +101,18 @@ Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
 
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /subscription
+Disallow: /profile
+Disallow: /recruiter
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /check-inbox
+
 User-agent: Googlebot
 Allow: /
 Disallow: /admin
@@ -98,7 +125,91 @@ Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
 
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /subscription
+Disallow: /profile
+Disallow: /recruiter
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /check-inbox
+
 User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /subscription
+Disallow: /profile
+Disallow: /recruiter
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /check-inbox
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /subscription
+Disallow: /profile
+Disallow: /recruiter
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /check-inbox
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /subscription
+Disallow: /profile
+Disallow: /recruiter
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /check-inbox
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /subscription
+Disallow: /profile
+Disallow: /recruiter
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /check-inbox
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /subscription
+Disallow: /profile
+Disallow: /recruiter
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /check-inbox
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /subscription
+Disallow: /profile
+Disallow: /recruiter
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /check-inbox
+
+User-agent: MistralAI-User
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
