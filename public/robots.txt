@@ -3,7 +3,6 @@
 # assistants are welcome to read the public pages so ApplyMate can be cited with correct prices.
 # Machine-readable summary: https://applymate.in/llms.txt
 User-agent: *
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -13,12 +12,12 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 # AI search, retrieval and assistant crawlers are named explicitly. A bot with its own group
 # ignores the '*' group, so the private-path rules are repeated in every group.
 
 User-agent: OAI-SearchBot
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -28,9 +27,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: ChatGPT-User
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -40,9 +39,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: GPTBot
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -52,9 +51,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: PerplexityBot
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -64,9 +63,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: Perplexity-User
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -76,9 +75,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: Claude-SearchBot
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -88,9 +87,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: Claude-User
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -100,9 +99,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: ClaudeBot
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -112,9 +111,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: Googlebot
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -124,9 +123,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: Google-Extended
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -136,9 +135,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: Bingbot
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -148,9 +147,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: Applebot
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -160,9 +159,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: Applebot-Extended
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -172,9 +171,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: DuckAssistBot
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -184,9 +183,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: Amazonbot
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -196,9 +195,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: Meta-ExternalAgent
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -208,9 +207,9 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 User-agent: MistralAI-User
-Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /onboarding
@@ -220,5 +219,6 @@ Disallow: /recruiter
 Disallow: /auth/
 Disallow: /reset-password
 Disallow: /check-inbox
+Allow: /
 
 Sitemap: https://applymate.in/sitemap.xml
