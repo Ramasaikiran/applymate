@@ -36,7 +36,7 @@ export default function ReceiptPrintOverlay({
   const lines = [
     'ApplyMate',
     '— — — — — — — — — —',
-    planLabel + (isTrial ? ' (7-day trial)' : ''),
+    planLabel + (isTrial ? ' (7-day plan)' : ''),
     amount,
     'Redirecting to secure payment…',
   ]

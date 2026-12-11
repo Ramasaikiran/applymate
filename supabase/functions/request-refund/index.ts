@@ -1,9 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-const RAZORPAY_FEE_PCT = 0.02
-const PLAN_DAYS = 30
-
 const ALLOWED_ORIGINS = new Set(['https://applymate.in'])
 function corsFor(req: Request) {
   const origin = req.headers.get('origin') ?? ''
@@ -69,10 +66,12 @@ serve(async (req) => {
     }
 
     // ── Days used, capped to plan length ──────────────────────────
+    const planDays = sub.duration_days ?? (sub.is_trial ? 7 : 30)
+    const currency = sub.currency ?? 'INR'
     const startsAt = new Date(sub.starts_at)
     const now = new Date()
-    const daysUsed = Math.min(PLAN_DAYS, Math.max(0, Math.ceil((now.getTime() - startsAt.getTime()) / 86400000)))
-    const daysRemaining = PLAN_DAYS - daysUsed
+    const daysUsed = Math.min(planDays, Math.max(0, Math.ceil((now.getTime() - startsAt.getTime()) / 86400000)))
+    const daysRemaining = planDays - daysUsed
 
     if (daysRemaining <= 0) {
       return new Response(JSON.stringify({ error: 'No remaining days left to refund' }), { status: 400, headers: corsHeaders })
@@ -95,10 +94,15 @@ serve(async (req) => {
 
     const totalPaise = sub.amount_paise
     // Unused portion, refunded gross
-    const grossPaise = Math.round((totalPaise * daysRemaining) / PLAN_DAYS)
-    // Razorpay's 2% gateway fee on the total paid amount is never refunded
-    const feePaise = Math.round(totalPaise * RAZORPAY_FEE_PCT)
+    const grossPaise = Math.round((totalPaise * daysRemaining) / planDays)
+    // Apply the withdrawal fee to the original amount in its billing currency.
+    const feePaise = Math.round(totalPaise * (currency === 'INR' ? 0.025 : 0.04))
     const netPaise = Math.max(0, grossPaise - feePaise)
+
+    if (netPaise === 0) {
+      return new Response(JSON.stringify({ error: 'No refundable balance remains after the processing fee' }),
+        { status: 400, headers: corsHeaders })
+    }
 
     // ── Atomic claim ────────────────────────────────────────────────
     // Flip active → refund_processing only if it's still 'active' right
@@ -161,6 +165,7 @@ serve(async (req) => {
 
     return new Response(JSON.stringify({
       success: true,
+      currency,
       days_used: daysUsed,
       days_remaining: daysRemaining,
       refund_gross_rupees: grossPaise / 100,

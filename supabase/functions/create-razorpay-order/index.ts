@@ -21,7 +21,7 @@ const PLANS_INTL: Record<string, { amount: number; days: number }> = {
 // Only used to validate the plan id.
 const PLANS = PLANS_INDIA
 
-// 7-day trial pricing. Same three plans, far lower price, far shorter
+// 7-day plan pricing. Same three plans, far lower price, far shorter
 // duration_days -- everything else (features unlocked, plan_visibility
 // on jobs) is identical to the full plan since it's still the same
 // `plan` value under the hood.
@@ -122,7 +122,7 @@ serve(async (req) => {
         .in('status', ['active', 'expired', 'cancelled', 'refunded', 'refund_processing'])
         .limit(1).maybeSingle()
       if (priorTrial) {
-        return new Response(JSON.stringify({ error: "You've already used your trial period." }), { status: 400, headers: cors })
+        return new Response(JSON.stringify({ error: "You've already used your 7-day plan." }), { status: 400, headers: cors })
       }
     }
 
@@ -130,7 +130,7 @@ serve(async (req) => {
       ? (isIndia ? TRIAL_PLANS_INDIA : TRIAL_PLANS_INTL)[plan]
       : (isIndia ? PLANS_INDIA : PLANS_INTL)[plan]
     const normalizedCoupon = typeof coupon === 'string' ? coupon.trim().toLowerCase() : ''
-    // Coupons also apply on top of 7-day trial pricing.
+    // Coupons also apply on top of 7-day plan pricing.
     const matchedCoupon = normalizedCoupon && couponActive(normalizedCoupon) ? normalizedCoupon : null
     // Site-wide promo also doesn't stack with trial or a manual coupon
     // — whichever discount applies, only one wins, promo takes the
@@ -193,7 +193,7 @@ serve(async (req) => {
       coupon_applied: matchedCoupon || (promoApplies ? 'promo10' : null),
       currency,
       name: 'ApplyMate',
-      description: `ApplyMate ${plan} plan${wantsTrial ? ' (7-day trial)' : ''}${discountPct ? ` (${discountPct}% off)` : ''}`,
+      description: `ApplyMate ${plan} plan${wantsTrial ? ' (7-day plan)' : ''}${discountPct ? ` (${discountPct}% off)` : ''}`,
       prefill: {
         name: profile?.full_name || '',
         email: profile?.email || user.email || '',

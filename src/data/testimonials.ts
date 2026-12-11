@@ -22,8 +22,6 @@ I truly appreciate the efforts of the entire ApplyMate team and would highly rec
     role: 'ApplyMate member',
     quote: `I came across ApplyMate through Google. Honestly, before joining, I wasn't very confident. I had the same doubts that most people have, whether it would actually be worth the money or just another service that takes payment without delivering the desired results.
 
-However, I decided to give them a try, and guess what? They surprised me right from the very first call by offering a 7-day trial at a much more affordable price.
-
 As the days passed, my confidence and trust in their service continued to grow. Today, I genuinely feel that I might have missed out on a great opportunity if I hadn't given them a chance.
 
 The team is putting in its best efforts by identifying and applying for suitable job opportunities based on my profile every day. What I appreciate even more is that they don't just apply on my behalf; they also guide me on where and how I can apply personally for opportunities that they cannot apply to directly.

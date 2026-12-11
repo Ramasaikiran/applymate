@@ -10,6 +10,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -25,6 +26,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -37,6 +39,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -49,6 +52,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -61,6 +65,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -73,6 +78,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -85,6 +91,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -97,6 +104,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -109,6 +117,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -121,6 +130,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -133,6 +143,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -145,6 +156,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -157,6 +169,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -169,6 +182,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -181,6 +195,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -193,6 +208,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -205,6 +221,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /
@@ -217,6 +234,7 @@ Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
 Disallow: /auth/
+Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /check-inbox
 Allow: /

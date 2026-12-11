@@ -138,12 +138,8 @@ export default function Landing() {
 
  const FAQS = [
  {
- q: 'Is this live? How do I know you\'ll actually apply?',
- a: 'Yes. ApplyMate is live and has paying members. Your dashboard shows every single application: company, role, date, matched skills, and status, so you can check our work any time.',
- },
- {
  q: 'How much does it cost?',
- a: 'There is a free plan where you apply yourself. Paid plans last 30 days. In India: Basic ₹399, Pro ₹1,999, Max Pro ₹2,999. In every other supported country you pay 30, 50 and 75 in your own currency, for example $30, $50 and $75 in the US or £30, £50 and £75 in the UK. A 7-day trial is available once per account (₹99 / ₹500 / ₹999 in India, 10 / 20 / 25 elsewhere).',
+ a: 'There is a free plan where you apply yourself. For 30 days in India: Basic ₹399, Pro ₹1,999, Max Pro ₹2,999. In every other supported country you pay 30, 50 and 75 in your own currency, for example $30, $50 and $75 in the US or £30, £50 and £75 in the UK. A 7-day plan is available once per account (₹99 / ₹500 / ₹999 in India, 10 / 20 / 25 elsewhere).',
  },
  {
  q: 'Is this a bot or auto-apply tool?',
@@ -175,7 +171,7 @@ export default function Landing() {
  },
  {
  q: 'What if I get a job, or want out?',
- a: 'Land a job on your plan? We keep applying to find you an even better offer, and unused days are not refunded once an offer is on record. Want out before that happens? We refund unused days, minus days used and the payment processing fee. The full terms are on our refund policy page.',
+ a: 'Land a job on your plan? We keep applying to find you an even better offer, and unused days are not refunded once an offer is on record. Want out before that happens? We refund unused days, minus a processing fee of 2.5% of the original INR payment or 4% of the original international payment. The full terms are on our refund policy page.',
  },
  ]
 
@@ -672,8 +668,8 @@ export default function Landing() {
  })()}
  </div>
  <p style={{ fontSize: 13, color: 'var(--lp-text-muted)', textAlign: 'center', margin: '24px auto 0', maxWidth: 620, lineHeight: 1.6 }}>
- Prices shown for India. Other countries pay the same number in their local currency, for example $50 for Pro in the US.
- 7-day trial available once per account. One-time payment, no auto-renewal.{' '}
+ Prices shown for India. Outside India, 30-day plans cost 30, 50 or 75 in the supported local currency.
+ The 7-day plan is available once per account. Pay once, with no auto-renewal. Eligible withdrawal refunds carry a processing deduction of 2.5% for INR payments or 4% for international payments.{' '}
  <a href="/pricing.html" style={{ color: 'var(--lp-text-muted)' }}>Full pricing and countries</a>
  </p>
  </section>

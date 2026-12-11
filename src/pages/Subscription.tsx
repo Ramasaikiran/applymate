@@ -290,7 +290,7 @@ export default function Subscription() {
  {[
  { label: 'Plan', value: plan.label },
  { label: 'Amount paid', value: money(amountPaid) },
- { label: 'Duration', value: isTrial ? '7 days (trial)' : plan.duration },
+ { label: 'Duration', value: isTrial ? '7 days' : plan.duration },
  ].map(({ label, value }) => (
  <div key={label} style={{ display: 'flex', justifyContent: 'space-between',
  paddingBottom: 12, marginBottom: 12, borderBottom: '1px solid #ebebeb' }}>
@@ -525,7 +525,7 @@ export default function Subscription() {
  background: isSelected && trialSelected ? 'rgba(255,255,255,0.22)' : (isSelected ? 'rgba(255,255,255,0.12)' : '#f3f4f6'),
  color: isSelected ? '#fff' : '#374151',
  }}>
- {isSelected && trialSelected ? '✓ 7-day trial selected' : `Try 7 days for ${money(plan.trialPrice)}`}
+ {isSelected && trialSelected ? '✓ 7-day plan selected' : `7-day plan for ${money(plan.trialPrice)}`}
  </span>
  )}
 
@@ -575,7 +575,7 @@ export default function Subscription() {
  <div>
  <p style={{ fontSize: 13, color: '#9b9b9b', marginBottom: 2 }}>Selected</p>
  <p style={{ fontSize: 15, fontWeight: 600, color: '#0f0f0f' }}>
- {selectedPlan.label}{isTrialActive ? ' (7-day trial)' : ''}: {couponLive ? (
+ {selectedPlan.label}{isTrialActive ? ' (7-day plan)' : ''}: {couponLive ? (
  <>
  <span style={{ textDecoration: 'line-through', color: '#b5b5b5', marginRight: 6 }}>
  {money(basePrice)}
@@ -671,7 +671,7 @@ export default function Subscription() {
  </>
  ) : (
  selectedPlan.id === 'free' ? 'Continue with Free' :
- `Pay ${money(effectivePrice)} for ${selectedPlan.label}${isTrialActive ? ' (7-day trial)' : ''}`
+ `Pay ${money(effectivePrice)} for ${selectedPlan.label}${isTrialActive ? ' (7-day plan)' : ''}`
  )}
  </button>
 

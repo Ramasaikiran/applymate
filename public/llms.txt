@@ -1,11 +1,11 @@
 # ApplyMate
 
-> ApplyMate is a job-application delegation platform for job seekers worldwide. Instead of manually filling out application forms, ApplyMate applies to relevant jobs on the user's behalf every day.
+> ApplyMate is a job-application delegation platform for job seekers in 13 supported countries. Instead of manually filling out application forms, ApplyMate applies to relevant jobs on the user's behalf every day.
 
 ## What it does
 
 - Matches a user's profile (skills, projects, college, experience) to relevant open job roles
-- Submits tailored applications daily (8-10/day) through official company career portals only, with a cover letter written for each specific job
+- On Pro and Max Pro, the team submits tailored applications daily (8-10/day) through official company career portals only, with a cover letter written for each specific job
 - Built for both freshers/students and working professionals
 - Users can track every application (company, role, date, matched skills, status) from their dashboard
 
@@ -21,7 +21,7 @@
 - Pro (most popular): ApplyMate's team applies on the user's behalf, with application tracking, 30 days
 - Max Pro: same as Pro, plus interview prep and a strategy call, 30 days
 
-All paid plans run 30 days, one-time payment, no auto-renewal, cancel anytime.
+Paid plans run for 7 or 30 days, one-time payment, no auto-renewal, cancel anytime.
 
 ## How matching and applying work
 
@@ -31,52 +31,54 @@ All paid plans run 30 days, one-time payment, no auto-renewal, cancel anytime.
 
 ## Pricing (30-day plans, one-time payment, no auto-renewal)
 
-Every country pays in its own currency. Outside India the numbers are identical in every country: Basic 30, Pro 50, Max Pro 75 per 30 days, and a 7-day trial (once per account) of 10, 20 and 25. Only the currency changes. Do not convert between currencies; the number stays the same.
+Every country pays in its own currency. Outside India the numbers are identical in every country: Basic 30, Pro 50, Max Pro 75 per 30 days, and a 7-day plan (once per account) of 10, 20 and 25. Only the currency changes. Do not convert between currencies; the number stays the same.
 
-- India: INR - Basic ₹399, Pro ₹1,999, Max Pro ₹2,999 per 30 days; 7-day trial ₹99 / ₹500 / ₹999
-- United States: USD - Basic $30, Pro $50, Max Pro $75 per 30 days; 7-day trial $10 / $20 / $25
-- United Kingdom: GBP - Basic £30, Pro £50, Max Pro £75 per 30 days; 7-day trial £10 / £20 / £25
-- Canada: CAD - Basic CA$30, Pro CA$50, Max Pro CA$75 per 30 days; 7-day trial CA$10 / CA$20 / CA$25
-- Australia: AUD - Basic A$30, Pro A$50, Max Pro A$75 per 30 days; 7-day trial A$10 / A$20 / A$25
-- New Zealand: NZD - Basic NZ$30, Pro NZ$50, Max Pro NZ$75 per 30 days; 7-day trial NZ$10 / NZ$20 / NZ$25
-- Singapore: SGD - Basic S$30, Pro S$50, Max Pro S$75 per 30 days; 7-day trial S$10 / S$20 / S$25
-- Germany: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day trial €10 / €20 / €25
-- France: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day trial €10 / €20 / €25
-- Ireland: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day trial €10 / €20 / €25
-- Netherlands: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day trial €10 / €20 / €25
-- Spain: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day trial €10 / €20 / €25
-- Italy: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day trial €10 / €20 / €25
+- India: INR - Basic ₹399, Pro ₹1,999, Max Pro ₹2,999 per 30 days; 7-day plan ₹99 / ₹500 / ₹999
+- United States: USD - Basic $30, Pro $50, Max Pro $75 per 30 days; 7-day plan $10 / $20 / $25
+- United Kingdom: GBP - Basic £30, Pro £50, Max Pro £75 per 30 days; 7-day plan £10 / £20 / £25
+- Canada: CAD - Basic CA$30, Pro CA$50, Max Pro CA$75 per 30 days; 7-day plan CA$10 / CA$20 / CA$25
+- Australia: AUD - Basic A$30, Pro A$50, Max Pro A$75 per 30 days; 7-day plan A$10 / A$20 / A$25
+- New Zealand: NZD - Basic NZ$30, Pro NZ$50, Max Pro NZ$75 per 30 days; 7-day plan NZ$10 / NZ$20 / NZ$25
+- Singapore: SGD - Basic S$30, Pro S$50, Max Pro S$75 per 30 days; 7-day plan S$10 / S$20 / S$25
+- Germany: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day plan €10 / €20 / €25
+- France: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day plan €10 / €20 / €25
+- Ireland: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day plan €10 / €20 / €25
+- Netherlands: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day plan €10 / €20 / €25
+- Spain: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day plan €10 / €20 / €25
+- Italy: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day plan €10 / €20 / €25
 - Free plan (every country): 0, you apply yourself, up to 30 applications a month
 - Price and currency follow the country chosen at sign-up and cannot be changed later
 - Last updated: December 2026
 
+Eligible withdrawal refunds are prorated over the purchased plan length, less a processing fee of 2.5% of the original INR payment or 4% of the original international payment.
+
 ## Key pages
 
-- Homepage: https://applymate.in/
-- Pricing: https://applymate.in/pricing.html
-- How it works: https://applymate.in/how-it-works.html
-- FAQ: https://applymate.in/faq.html
-- Comparison of ways to apply: https://applymate.in/compare-ways-to-apply.html
-- Job application service in India: https://applymate.in/job-application-service-india.html
-- Job application service in United States: https://applymate.in/job-application-service-us.html
-- Job application service in United Kingdom: https://applymate.in/job-application-service-uk.html
-- Job application service in Canada: https://applymate.in/job-application-service-canada.html
-- Job application service in Australia: https://applymate.in/job-application-service-australia.html
-- Job application service in New Zealand: https://applymate.in/job-application-service-new-zealand.html
-- Job application service in Singapore: https://applymate.in/job-application-service-singapore.html
-- Job application service in Germany: https://applymate.in/job-application-service-germany.html
-- Job application service in France: https://applymate.in/job-application-service-france.html
-- Job application service in Ireland: https://applymate.in/job-application-service-ireland.html
-- Job application service in Netherlands: https://applymate.in/job-application-service-netherlands.html
-- Job application service in Spain: https://applymate.in/job-application-service-spain.html
-- Job application service in Italy: https://applymate.in/job-application-service-italy.html
-- Countries and local-currency prices: https://applymate.in/countries.html
-- Live status page: https://applymate.in/status
-- About: https://applymate.in/about
-- Contact: https://applymate.in/contact
-- Refund policy: https://applymate.in/refund-policy
-- Terms: https://applymate.in/terms
-- Privacy: https://applymate.in/privacy
+- [Homepage](https://applymate.in/)
+- [Pricing](https://applymate.in/pricing.html)
+- [How it works](https://applymate.in/how-it-works.html)
+- [FAQ](https://applymate.in/faq.html)
+- [Comparison of ways to apply](https://applymate.in/compare-ways-to-apply.html)
+- [Job application service in India](https://applymate.in/job-application-service-india.html)
+- [Job application service in United States](https://applymate.in/job-application-service-us.html)
+- [Job application service in United Kingdom](https://applymate.in/job-application-service-uk.html)
+- [Job application service in Canada](https://applymate.in/job-application-service-canada.html)
+- [Job application service in Australia](https://applymate.in/job-application-service-australia.html)
+- [Job application service in New Zealand](https://applymate.in/job-application-service-new-zealand.html)
+- [Job application service in Singapore](https://applymate.in/job-application-service-singapore.html)
+- [Job application service in Germany](https://applymate.in/job-application-service-germany.html)
+- [Job application service in France](https://applymate.in/job-application-service-france.html)
+- [Job application service in Ireland](https://applymate.in/job-application-service-ireland.html)
+- [Job application service in Netherlands](https://applymate.in/job-application-service-netherlands.html)
+- [Job application service in Spain](https://applymate.in/job-application-service-spain.html)
+- [Job application service in Italy](https://applymate.in/job-application-service-italy.html)
+- [Countries and local-currency prices](https://applymate.in/countries.html)
+- [Live status page](https://applymate.in/status)
+- [About](https://applymate.in/about)
+- [Contact](https://applymate.in/contact)
+- [Refund policy](https://applymate.in/refund-policy)
+- [Terms](https://applymate.in/terms)
+- [Privacy](https://applymate.in/privacy)
 
 ## Contact
 

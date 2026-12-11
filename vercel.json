@@ -37,7 +37,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!.*\\.html$).*)",
+      "source": "/((?!.*\\.(?:html|txt|xml|js|css|png|svg|ico|webp|woff2?)$).*)",
       "destination": "/index.html"
     }
   ]
