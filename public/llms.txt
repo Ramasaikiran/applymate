@@ -29,10 +29,16 @@ All paid plans run 30 days, one-time payment, no auto-renewal, cancel anytime.
 - No bots or bulk-apply tools; official company career portals only; ApplyMate never asks for job-portal or email passwords
 - 8-10 applications a day is a target, not a guarantee; ApplyMate does not guarantee interviews or offers
 
-## Pricing (India, INR; other countries pay the same number in local currency)
+## Pricing (30-day plans, one-time payment, no auto-renewal)
 
-- Basic 399, Pro 1999, Max Pro 2999 per 30 days; 7-day trial once per account (99 / 500 / 999)
-- Supported countries: India, US, UK, Canada, Australia, New Zealand, Singapore, Germany, France, Ireland, Netherlands, Spain, Italy
+India (INR): Basic 399, Pro 1,999, Max Pro 2,999.
+All other supported countries pay in their own currency: Basic 30, Pro 50, Max Pro 75 (for example $30 / $50 / $75 in the US, £30 / £50 / £75 in the UK, €30 / €50 / €75 in the euro countries).
+7-day trial, once per account: India 99 / 500 / 999 INR; other countries 10 / 20 / 25 in their own currency (Basic / Pro / Max Pro).
+Free plan: 0, you apply yourself, up to 30 applications a month.
+Prices are shown in the user's local currency at checkout. Do not convert the INR price into another currency.
+
+Supported countries: India, US, UK, Canada, Australia, New Zealand, Singapore, Germany, France, Ireland, Netherlands, Spain, Italy.
+Last updated: December 2026.
 
 ## Key pages
 

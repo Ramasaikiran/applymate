@@ -1,3 +1,4 @@
+import { track } from '../lib/analytics'
 import { useState, useEffect, useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
@@ -181,6 +182,7 @@ export default function Subscription() {
  if (!user) return
  if (selected === 'free') { navigate('/dashboard'); return }
  setError(null); setLoading(true); setShowReceipt(true)
+ track('begin_checkout', { currency: priceCountry.currency, value: effectivePrice, coupon: couponApplied ?? '', trial: isTrialActive, items: [{ item_id: selectedPlan.id, item_name: selectedPlan.label }] })
  lightHaptic([8, 40, 8, 40, 8])
  try {
  const { data: { session } } = await supabase.auth.getSession()
@@ -244,6 +246,7 @@ export default function Subscription() {
  const plan = plans.find(p => p.id === result.plan)
  refreshProfile()
  if (plan) {
+ track('purchase', { transaction_id: String(result.razorpay_payment_id ?? result.razorpay_order_id ?? Date.now()), currency: priceCountry.currency, value: (result.amount_paise ?? Math.round(plan.price * 100)) / 100, coupon: couponApplied ?? '', trial: trialSelected, items: [{ item_id: plan.id, item_name: plan.label }] })
  setSuccess({ plan, endsAt: result.ends_at, amountPaid: (result.amount_paise ?? Math.round(plan.price * 100)) / 100, isTrial: trialSelected })
  } else {
  // Paid and verified, but the plan id is unknown to this page: don't leave the user on a silent screen.

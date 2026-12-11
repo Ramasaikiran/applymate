@@ -7,6 +7,12 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
+      try {
+        if (/[?&]internal=1/.test(location.search)) localStorage.setItem('am_internal', '1');
+        if (/[?&]internal=0/.test(location.search)) localStorage.removeItem('am_internal');
+        if (localStorage.getItem('am_internal') === '1') window['ga-disable-G-LNCR9S2WWD'] = true;
+      } catch (e) {}
+
 gtag('config', 'G-LNCR9S2WWD');
 </script>
 <meta charset="UTF-8" />
@@ -26,7 +32,7 @@ gtag('config', 'G-LNCR9S2WWD');
 <meta name="twitter:card" content="summary" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ApplyMate Pricing: Free, Basic ₹399, Pro ₹1,999, Max Pro ₹2,999", "url": "https://applymate.in/pricing.html", "description": "ApplyMate plans and prices: Free, Basic, Pro and Max Pro. 30-day one-time payments, no auto-renewal, 7-day trial, local-currency pricing in 13 countries.", "dateModified": "2026-10-23", "isPartOf": {"@type": "WebSite", "name": "ApplyMate", "url": "https://applymate.in/"}, "publisher": {"@type": "Organization", "name": "ApplyMate", "url": "https://applymate.in"}}</script>
-<script type="application/ld+json">{"@type": "Product", "name": "ApplyMate job application service", "description": "Job application delegation platform. Prices shown in INR for India; other countries pay the same number in their local currency.", "brand": {"@type": "Brand", "name": "ApplyMate"}, "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "INR", "description": "Daily matched job feed, you apply yourself, up to 30 applications per month", "url": "https://applymate.in/pricing.html"}, {"@type": "Offer", "name": "Basic", "price": "399", "priceCurrency": "INR", "description": "30 days. Daily matched job feed, you apply yourself", "url": "https://applymate.in/pricing.html"}, {"@type": "Offer", "name": "Pro", "price": "1999", "priceCurrency": "INR", "description": "30 days. ApplyMate's team applies on your behalf through official career portals", "url": "https://applymate.in/pricing.html"}, {"@type": "Offer", "name": "Max Pro", "price": "2999", "priceCurrency": "INR", "description": "30 days. Everything in Pro plus interview support", "url": "https://applymate.in/pricing.html"}]}</script>
+<script type="application/ld+json">{"@type": "Product", "name": "ApplyMate job application service", "description": "Job application delegation platform. Prices shown in INR for India; other countries pay 30, 50 and 75 for Basic, Pro and Max Pro in their own currency (7-day trial: 10, 20 and 25).", "brand": {"@type": "Brand", "name": "ApplyMate"}, "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "INR", "description": "Daily matched job feed, you apply yourself, up to 30 applications per month", "url": "https://applymate.in/pricing.html"}, {"@type": "Offer", "name": "Basic", "price": "399", "priceCurrency": "INR", "description": "30 days. Daily matched job feed, you apply yourself", "url": "https://applymate.in/pricing.html"}, {"@type": "Offer", "name": "Pro", "price": "1999", "priceCurrency": "INR", "description": "30 days. ApplyMate's team applies on your behalf through official career portals", "url": "https://applymate.in/pricing.html"}, {"@type": "Offer", "name": "Max Pro", "price": "2999", "priceCurrency": "INR", "description": "30 days. Everything in Pro plus interview support", "url": "https://applymate.in/pricing.html"}]}</script>
 <style>
 body{background:#fff;margin:0;font-family:'Inter',Arial,sans-serif;color:#3b3b3b;line-height:1.75}
 .wrap{max-width:760px;margin:0 auto;padding:32px 24px 80px}

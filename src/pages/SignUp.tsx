@@ -1,3 +1,4 @@
+import { track } from '../lib/analytics'
 import { useState, useEffect, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
@@ -134,6 +135,7 @@ export default function SignUp() {
     setLoading(false)
     if (error) { setFormError(error); return }
     recordAttempt()
+    track('sign_up', { method: 'email', country })
     fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/record-signup-attempt`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'apikey': import.meta.env.VITE_SUPABASE_ANON_KEY },
@@ -159,6 +161,7 @@ export default function SignUp() {
     if (!getCountry(country)) { setErrors(p => ({ ...p, country: 'Select your country first.' })); return }
     if (referralSource.trim().length < 2) { setErrors(p => ({ ...p, referralSource: 'Tell us how you heard about us.' })); return }
     if (!agreed) { setAgreedErr(true); return }
+    track('sign_up_google_click', { country })
     // Applied to the profile in AuthCallback once Google sign-in returns.
     try {
       localStorage.setItem('am_pricing_country', country)

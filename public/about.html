@@ -7,6 +7,12 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
+      try {
+        if (/[?&]internal=1/.test(location.search)) localStorage.setItem('am_internal', '1');
+        if (/[?&]internal=0/.test(location.search)) localStorage.removeItem('am_internal');
+        if (localStorage.getItem('am_internal') === '1') window['ga-disable-G-LNCR9S2WWD'] = true;
+      } catch (e) {}
+
 gtag('config', 'G-LNCR9S2WWD');
 </script>
 <meta charset="UTF-8" />

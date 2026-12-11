@@ -1,3 +1,4 @@
+import { track } from '../lib/analytics'
 import { useEffect, useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
@@ -119,7 +120,7 @@ export default function Landing() {
  return () => observer.disconnect()
  }, [])
 
- const goSignUp = () => navigate('/sign-up')
+ const goSignUp = () => { track('cta_click', { location: 'landing' }); navigate('/sign-up') }
 
  const COMPANIES = [
  { name: 'Nestack Technologies', logo: '/logos/nestack.png' },

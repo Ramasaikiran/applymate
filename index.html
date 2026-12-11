@@ -11,6 +11,12 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      try {
+        if (/[?&]internal=1/.test(location.search)) localStorage.setItem('am_internal', '1');
+        if (/[?&]internal=0/.test(location.search)) localStorage.removeItem('am_internal');
+        if (localStorage.getItem('am_internal') === '1') window['ga-disable-G-LNCR9S2WWD'] = true;
+      } catch (e) {}
+
 
       gtag('config', 'G-LNCR9S2WWD');
     </script>
@@ -91,7 +97,10 @@
         {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "INR"},
         {"@type": "Offer", "name": "Basic (30 days)", "price": "399", "priceCurrency": "INR"},
         {"@type": "Offer", "name": "Pro (30 days)", "price": "1999", "priceCurrency": "INR"},
-        {"@type": "Offer", "name": "Max Pro (30 days)", "price": "2999", "priceCurrency": "INR"}
+        {"@type": "Offer", "name": "Max Pro (30 days)", "price": "2999", "priceCurrency": "INR"},
+        {"@type": "Offer", "name": "Basic (30 days, outside India)", "price": "30", "priceCurrency": "USD", "description": "Billed in the local currency of the user's country at the same number"},
+        {"@type": "Offer", "name": "Pro (30 days, outside India)", "price": "50", "priceCurrency": "USD", "description": "Billed in the local currency of the user's country at the same number"},
+        {"@type": "Offer", "name": "Max Pro (30 days, outside India)", "price": "75", "priceCurrency": "USD", "description": "Billed in the local currency of the user's country at the same number"}
       ]
     }
     </script>
@@ -116,10 +125,22 @@
     <div id="root"></div>
     <noscript>
       <h1>ApplyMate: We Apply to Jobs for You, Every Day</h1>
-      <p>ApplyMate matches job seekers worldwide to 8–10 relevant jobs a day and applies on official company career portals. Free to start. Enable JavaScript to use the app.</p>
+      <p>ApplyMate matches job seekers worldwide to 8–10 relevant jobs a day and applies on official company career portals, with a tailored cover letter for each job. Free to start. Enable JavaScript to use the app.</p>
+      <h2>How it works</h2>
+      <ol>
+        <li>Create a free account and add your skills, experience and target roles.</li>
+        <li>ApplyMate matches you to relevant jobs on industry, skills and experience.</li>
+        <li>On Pro and Max Pro, ApplyMate's team applies for you every day on official career portals. Track every application on your dashboard.</li>
+      </ol>
       <ul>
-        <li>Jobs are matched on industry, skills and experience. No bots; official career portals only.</li>
-        <li>Plans: Free, Basic, Pro, Max Pro. 30-day one-time payments, no auto-renewal.</li>
+        <li>No bots and no bulk-apply tools. ApplyMate never asks for your job-portal or email passwords.</li>
+        <li>8–10 applications a day is a target, not a guarantee. ApplyMate does not guarantee interviews or offers.</li>
+      </ul>
+      <h2>Pricing (30 days, one-time payment, no auto-renewal)</h2>
+      <ul>
+        <li>Free: you apply yourself, up to 30 applications a month.</li>
+        <li>India: Basic ₹399, Pro ₹1,999, Max Pro ₹2,999. 7-day trial: ₹99 / ₹500 / ₹999.</li>
+        <li>Other countries (US, UK, Canada, Australia, New Zealand, Singapore, Germany, France, Ireland, Netherlands, Spain, Italy): Basic 30, Pro 50, Max Pro 75 in local currency, for example $30 / $50 / $75. 7-day trial: 10 / 20 / 25.</li>
       </ul>
       <nav>
         <a href="/pricing.html">Pricing</a> ·

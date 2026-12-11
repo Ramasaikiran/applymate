@@ -7,6 +7,12 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
+      try {
+        if (/[?&]internal=1/.test(location.search)) localStorage.setItem('am_internal', '1');
+        if (/[?&]internal=0/.test(location.search)) localStorage.removeItem('am_internal');
+        if (localStorage.getItem('am_internal') === '1') window['ga-disable-G-LNCR9S2WWD'] = true;
+      } catch (e) {}
+
 gtag('config', 'G-LNCR9S2WWD');
 </script>
 <meta charset="UTF-8" />
@@ -62,7 +68,7 @@ nav.related a{margin-right:14px}
 <tr><td><strong>Cover letter</strong></td><td>You write each one</td><td>Often templated</td><td>Written for each specific job</td></tr>
 <tr><td><strong>Your time</strong></td><td>Hours per day</td><td>Low after setup</td><td>About 4 minutes to fill a profile, then ongoing notifications</td></tr>
 <tr><td><strong>Control</strong></td><td>Full</td><td>Limited</td><td>You see every application and every skipped job in the dashboard</td></tr>
-<tr><td><strong>Cost</strong></td><td>Free</td><td>Varies</td><td>₹1,999 (Pro) or ₹2,999 (Max Pro) per 30 days in India; same number in local currency elsewhere</td></tr>
+<tr><td><strong>Cost</strong></td><td>Free</td><td>Varies</td><td>₹1,999 (Pro) or ₹2,999 (Max Pro) per 30 days in India; $50 (Pro) or $75 (Max Pro) elsewhere, in local currency</td></tr>
 </table>
 
 <h2>When applying yourself is the better choice</h2>
