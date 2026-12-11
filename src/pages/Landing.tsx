@@ -139,7 +139,19 @@ export default function Landing() {
  const FAQS = [
  {
  q: 'Is this live? How do I know you\'ll actually apply?',
- a: 'We\'re onboarding our first founding members right now. Once your profile is active, your dashboard shows every single application: company, role, date, matched skills, and status.',
+ a: 'Yes. ApplyMate is live and has paying members. Your dashboard shows every single application: company, role, date, matched skills, and status, so you can check our work any time.',
+ },
+ {
+ q: 'How much does it cost?',
+ a: 'There is a free plan where you apply yourself. Paid plans last 30 days. In India: Basic ₹399, Pro ₹1,999, Max Pro ₹2,999. In every other supported country you pay 30, 50 and 75 in your own currency, for example $30, $50 and $75 in the US or £30, £50 and £75 in the UK. A 7-day trial is available once per account (₹99 / ₹500 / ₹999 in India, 10 / 20 / 25 elsewhere).',
+ },
+ {
+ q: 'Is this a bot or auto-apply tool?',
+ a: 'No. We use no bots or bulk-apply tools. On Pro and Max Pro, ApplyMate\'s team applies for you through official company career portals, and every application is checked against your skills, industry and experience first.',
+ },
+ {
+ q: 'Do you need my job-portal or email passwords?',
+ a: 'Never. ApplyMate never asks for your job-portal or email passwords. You share your profile and resume, and we apply through official career portals.',
  },
  {
  q: 'Do you write generic cover letters or tailored ones?',
@@ -158,12 +170,12 @@ export default function Landing() {
  a: 'Built especially for freshers. We highlight your projects, college, skills, and internships, and target fresher-friendly roles at companies that actively hire from colleges.',
  },
  {
- q: 'Why join now instead of waiting?',
- a: 'We\'re limiting our first batch so every profile gets proper attention from our team.',
+ q: 'Which countries do you support?',
+ a: 'India, the US, UK, Canada, Australia, New Zealand, Singapore, Germany, France, Ireland, the Netherlands, Spain and Italy. You pay in your own country\'s currency, and your country is set when you sign up.',
  },
  {
  q: 'What if I get a job, or want out?',
- a: 'Land a job on your plan? We keep applying to find you an even better offer, and unused days are not refunded once an offer is on record. Want out before that happens? We refund unused days, minus days used and Razorpay\'s 2% fee.',
+ a: 'Land a job on your plan? We keep applying to find you an even better offer, and unused days are not refunded once an offer is on record. Want out before that happens? We refund unused days, minus days used and the payment processing fee. The full terms are on our refund policy page.',
  },
  ]
 

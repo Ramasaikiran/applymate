@@ -176,7 +176,7 @@ export default function SignUp() {
     <AuthLayout
       eyebrow="2 MINUTE SETUP"
       title="Start getting interviews"
-      subtitle="Be among our first founding members. Stop applying manually."
+      subtitle="Free to start. Stop applying manually."
       footer={
         <>
           Already have an account?{' '}
