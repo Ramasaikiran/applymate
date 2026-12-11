@@ -14,7 +14,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 function TrustStrip() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, marginTop: 16 }}>
-      {['Cancel anytime', 'Secure payment'].map((t, i) => (
+      {['Free account', 'No card required'].map((t, i) => (
         <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, color: '#b5b5b5' }}>
           
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -96,8 +96,8 @@ export default function SignUp() {
     if (!fullName.trim() || fullName.trim().length < 2) next.fullName = 'Enter your full name.'
     if (!EMAIL_RE.test(email.trim())) next.email = 'Enter a valid email address.'
     if (!getCountry(country)) next.country = 'Select your country.'
-    if (referralSource.trim().length < 2) next.referralSource = 'Tell us how you heard about us.'
     if (Object.keys(next).length > 0) { setErrors(next); return }
+    track('signup_details_started', { method: 'email' })
     setStep('details')
     setTimeout(() => document.getElementById('password-input')?.focus(), 100)
   }
@@ -106,7 +106,6 @@ export default function SignUp() {
     e.preventDefault()
     setFormError(null)
     if (!validateDetails()) return
-    if (referralSource.trim().length < 2) { setStep('email'); setErrors({ referralSource: 'Tell us how you heard about us.' }); return }
     if (!agreed) { setAgreedErr(true); return }
     if (blocked || secsLeft > 0) return
     setLoading(true)
@@ -133,7 +132,7 @@ export default function SignUp() {
 
     const { error } = await signUp(fullName.trim(), email.trim().toLowerCase(), password, undefined, country, referralSource)
     setLoading(false)
-    if (error) { setFormError(error); return }
+    if (error) { track('signup_error', { method: 'email' }); setFormError(error); return }
     recordAttempt()
     track('sign_up', { method: 'email', country })
     fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/record-signup-attempt`, {
@@ -159,7 +158,6 @@ export default function SignUp() {
 
   async function handleGoogle() {
     if (!getCountry(country)) { setErrors(p => ({ ...p, country: 'Select your country first.' })); return }
-    if (referralSource.trim().length < 2) { setErrors(p => ({ ...p, referralSource: 'Tell us how you heard about us.' })); return }
     if (!agreed) { setAgreedErr(true); return }
     track('sign_up_google_click', { country })
     // Applied to the profile in AuthCallback once Google sign-in returns.
@@ -202,8 +200,8 @@ export default function SignUp() {
 
       {/* Required: how the user found us (shown to admins) */}
       <div style={{ marginBottom: 16 }}>
-        <label className="oc-label" htmlFor="referral-source">How did you hear about us?</label>
-        <input id="referral-source" className={`oc-input${errors.referralSource ? ' error' : ''}`} type="text" maxLength={200} required
+        <label className="oc-label" htmlFor="referral-source">How did you hear about us? (optional)</label>
+        <input id="referral-source" className={`oc-input${errors.referralSource ? ' error' : ''}`} type="text" maxLength={200}
           value={referralSource}
           onChange={(e) => { setReferralSource(e.target.value); setErrors(p => ({ ...p, referralSource: '' })) }}
           placeholder="e.g. LinkedIn, a friend, Google" />

@@ -1,6 +1,6 @@
 # ApplyMate
 
-> ApplyMate is a job-application delegation platform for job seekers in 13 supported countries. Instead of manually filling out application forms, ApplyMate applies to relevant jobs on the user's behalf every day.
+> ApplyMate is a job-application delegation platform for job seekers in 13 supported countries. Free and Basic users apply themselves. On Pro and Max Pro, the team applies to relevant jobs on the user's behalf.
 
 ## What it does
 

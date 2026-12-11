@@ -138,6 +138,18 @@ export default function Landing() {
 
  const FAQS = [
  {
+ q: 'What do I get for free? Do I need a card?',
+ a: 'Your free account gives you a matched job feed and lets you save and track up to 30 applications a month. You submit the applications yourself. No card is required to create your account.',
+ },
+ {
+ q: 'What happens after I register?',
+ a: 'Verify your email if you register with email, complete your profile and add your resume, then choose your plan. Free and Basic users apply themselves. On Pro and Max Pro, our team applies on your behalf and you track progress in your dashboard.',
+ },
+ {
+ q: 'Will you guarantee an interview or a job?',
+ a: 'We cannot guarantee interviews or offers. Employers make hiring decisions. Our service finds relevant opportunities and, on Pro and Max Pro, handles applications for you.',
+ },
+ {
  q: 'How much does it cost?',
  a: 'There is a free plan where you apply yourself. For 30 days in India: Basic ₹399, Pro ₹1,999, Max Pro ₹2,999. In every other supported country you pay 30, 50 and 75 in your own currency, for example $30, $50 and $75 in the US or £30, £50 and £75 in the UK. A 7-day plan is available once per account (₹99 / ₹500 / ₹999 in India, 10 / 20 / 25 elsewhere).',
  },
@@ -243,6 +255,7 @@ export default function Landing() {
  </div>
  </nav>
  </div>
+ <main id="main-content">
 
  {/* ── HERO ──────────────────────────────────────────────── */}
  <section style={{ maxWidth: 780, margin: '0 auto', padding: '40px 24px 56px', textAlign: 'center' }}>
@@ -254,15 +267,15 @@ export default function Landing() {
  letterSpacing: '-0.03em', color: 'var(--lp-text)',
  marginBottom: 28,
  }}>
- Stop applying.<br />
- Start interviewing.<br />
+ Spend less time<br />
+ applying to jobs.<br />
  <span style={{ color: 'var(--lp-text-muted)' }}>We apply for you, daily</span>
  </h1>
 
  <p style={{ fontSize: 20, color: 'var(--lp-text-muted)', lineHeight: 1.65,
  maxWidth: 560, margin: '0 auto 44px', fontWeight: 400 }}>
- ApplyMate matches you to 8–10 relevant jobs a day and applies on official
- career portals. Fill a 4-minute profile, start free, or let our team apply for you.
+ Create a free account to find matched jobs and track applications yourself.
+ Choose Pro or Max Pro when you want our team to apply for you through official company career portals.
  </p>
 
  {/* Primary CTA */}
@@ -800,6 +813,7 @@ export default function Landing() {
  </section>
 
 {/* ── FOOTER ────────────────────────────────────────────── */}
+ </main>
  <footer style={{ background: '#0f0f0f', borderTop: '1px solid rgba(255,255,255,0.08)', padding: '56px 24px 88px', position: 'relative', overflow: 'hidden' }}>
  <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
