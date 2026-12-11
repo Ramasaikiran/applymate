@@ -204,10 +204,15 @@ export default function SignUp() {
       {/* Required: how the user found us (shown to admins) */}
       <div style={{ marginBottom: 16 }}>
         <label className="oc-label" htmlFor="referral-source">How did you hear about us?</label>
-        <input id="referral-source" className={`oc-input${errors.referralSource ? ' error' : ''}`} type="text" maxLength={200} required
+        <input id="referral-source" list="referral-suggestions" className={`oc-input${errors.referralSource ? ' error' : ''}`} type="text" maxLength={200} required
           value={referralSource}
           onChange={(e) => { setReferralSource(e.target.value); setErrors(p => ({ ...p, referralSource: '' })) }}
-          placeholder="e.g. LinkedIn, a friend, Google" />
+          placeholder="Choose or type where you found us" />
+        <datalist id="referral-suggestions">
+          {['Google Search', 'Instagram', 'LinkedIn', 'YouTube', 'WhatsApp', 'Friend or colleague', 'ChatGPT or another AI assistant'].map(source => (
+            <option key={source} value={source} />
+          ))}
+        </datalist>
         {errors.referralSource && <p className="oc-field-error">{errors.referralSource}</p>}
       </div>
 

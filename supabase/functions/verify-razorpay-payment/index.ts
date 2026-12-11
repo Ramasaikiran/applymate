@@ -83,6 +83,20 @@ serve(async (req) => {
       })
     }
 
+    const paymentResponse = await fetch(
+      `https://api.razorpay.com/v1/payments/${encodeURIComponent(razorpay_payment_id)}`,
+      { headers: { Authorization: `Basic ${btoa(`${Deno.env.get('RAZORPAY_KEY_ID')}:${keySecret}`)}` } },
+    )
+    if (!paymentResponse.ok) {
+      return new Response(JSON.stringify({ error: 'Could not confirm payment. Please retry shortly.' }), { status: 502, headers: cors })
+    }
+    const payment = await paymentResponse.json()
+    if (payment.status !== 'captured' || payment.order_id !== sub.razorpay_order_id ||
+        payment.amount !== sub.amount_paise || payment.currency !== (sub.currency ?? 'INR') ||
+        payment.amount_refunded > 0) {
+      return new Response(JSON.stringify({ error: 'Payment is awaiting confirmation or does not match this order. Please contact support if you were charged.' }), { status: 409, headers: cors })
+    }
+
     const now = new Date()
     const ends = new Date(now)
     ends.setDate(ends.getDate() + (sub.duration_days || PLAN_DAYS[sub.plan] || 30))

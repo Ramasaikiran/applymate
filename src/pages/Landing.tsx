@@ -712,6 +712,8 @@ export default function Landing() {
  <div key={i} style={{ borderBottom: '1px solid #ebebeb' }}>
  <button
  onClick={() => setOpenFaq(openFaq === i ? null : i)}
+ aria-expanded={openFaq === i}
+ aria-controls={`faq-answer-${i}`}
  style={{
  width: '100%', background: 'none', border: 'none', padding: '22px 0',
  display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -724,7 +726,7 @@ export default function Landing() {
  transform: openFaq === i ? 'rotate(45deg)' : 'none',
  transition: 'transform 0.2s', display: 'block' }}>+</span>
  </button>
- <div style={{
+ <div id={`faq-answer-${i}`} aria-hidden={openFaq !== i} style={{
  display: 'grid',
  gridTemplateRows: openFaq === i ? '1fr' : '0fr',
  transition: 'grid-template-rows 0.3s ease',

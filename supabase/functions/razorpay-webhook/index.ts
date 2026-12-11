@@ -108,7 +108,7 @@ serve(async (req) => {
       if (orderId) {
         await supabase.from('subscriptions').update({
           status: 'failed',
-        }).eq('razorpay_order_id', orderId).neq('status', 'active')
+        }).eq('razorpay_order_id', orderId).eq('status', 'pending')
       }
     }
 
