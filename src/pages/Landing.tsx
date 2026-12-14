@@ -1,11 +1,10 @@
 import { track } from '../lib/analytics'
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, Suspense, lazy } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
-import { supabase } from '../lib/supabase'
 import { recruiterHome } from '../lib/routing'
-import CallbackHighlights from '../components/CallbackHighlights'
-import Testimonials from '../components/Testimonials'
+const CallbackHighlights = lazy(() => import('../components/CallbackHighlights'))
+const Testimonials = lazy(() => import('../components/Testimonials'))
 import BlackFridayLogo from '../components/BlackFridayLogo'
 import BlackFridayCountdown from '../components/BlackFridayCountdown'
 import CordPullToggle from '../components/CordPullToggle'
@@ -47,10 +46,10 @@ function CompanyImg({ name, src, width, wordmark, dark }: { name: string; src: s
     return <span style={{ fontSize: 15, fontWeight: 600, color: dark ? '#fff' : '#2b2b2b', whiteSpace: 'nowrap' }}>{wordmark ? name : ''}</span>
   }
   return wordmark ? (
-    <img src={src} alt={`${name} logo`} loading="eager" decoding="async" width={width} height={28} onError={() => setFailed(true)}
+    <img src={src} alt={`${name} logo`} loading="lazy" decoding="async" fetchPriority="low" width={width} height={28} onError={() => setFailed(true)}
       style={{ height: 28, width: 'auto', maxWidth: 150, flexShrink: 0, objectFit: 'contain' }} />
   ) : (
-    <img src={src} alt={`${name} logo`} loading="eager" decoding="async" width={32} height={32} onError={() => setFailed(true)}
+    <img src={src} alt={`${name} logo`} loading="lazy" decoding="async" fetchPriority="low" width={32} height={32} onError={() => setFailed(true)}
       style={{ width: 32, height: 32, flexShrink: 0, objectFit: 'contain' }} />
   )
 }
@@ -123,17 +122,17 @@ export default function Landing() {
  const goSignUp = () => { track('cta_click', { location: 'landing' }); navigate('/sign-up') }
 
  const COMPANIES = [
- { name: 'Nestack Technologies', logo: '/logos/nestack.png' },
+ { name: 'Nestack Technologies', logo: '/logos/nestack.webp' },
  { name: 'Google', logo: '/logos/google.svg', color: '#4285F4' },
- { name: 'Amazon', logo: '/logos/amazon.png', wordmark: true, logoW: 114 },
- { name: 'Salesforce', logo: '/logos/salesforce.png', wordmark: true, logoW: 56 },
+ { name: 'Amazon', logo: '/logos/amazon.webp', wordmark: true, logoW: 114 },
+ { name: 'Salesforce', logo: '/logos/salesforce.webp', wordmark: true, logoW: 56 },
  { name: 'Wipro', logo: '/logos/wipro.svg', color: '#341C53' },
  { name: 'Stripe', logo: '/logos/stripe.svg', color: '#635BFF' },
- { name: 'Turing', logo: '/logos/turing.png', wordmark: true, dark: true, logoW: 200 },
- { name: 'micro1', logo: '/logos/micro1.png', wordmark: true, dark: true, logoW: 178 },
- { name: 'Growth School', logo: '/logos/growthschool.png', wordmark: true, logoW: 92 },
+ { name: 'Turing', logo: '/logos/turing.webp', wordmark: true, dark: true, logoW: 200 },
+ { name: 'micro1', logo: '/logos/micro1.webp', wordmark: true, dark: true, logoW: 178 },
+ { name: 'Growth School', logo: '/logos/growthschool.webp', wordmark: true, logoW: 92 },
  { name: 'Moodle', logo: '/logos/moodle.svg', color: '#F98012' },
- { name: 'Tross', logo: '/logos/tross.png', wordmark: true, logoW: 150 },
+ { name: 'Tross', logo: '/logos/tross.webp', wordmark: true, logoW: 150 },
  ]
 
  const FAQS = [
@@ -222,7 +221,7 @@ export default function Landing() {
  <div style={{ width: 38, height: 38, borderRadius: 10, background: 'var(--lp-surface-alt)',
  border: '1px solid #ececec', display: 'flex', alignItems: 'center', justifyContent: 'center',
  flexShrink: 0 }}>
- <img src="/logo-mark.png" alt="ApplyMate" style={{ width: 26, height: 26, objectFit: 'contain' }} />
+ <img src="/logo-mark-96.webp" alt="ApplyMate" width={26} height={26} decoding="async" style={{ width: 26, height: 26, objectFit: 'contain' }} />
  </div>
  <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: '-0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>ApplyMate</span>
  </div>
@@ -487,7 +486,7 @@ export default function Landing() {
  </section>
 
       {/* ── CALLBACK STATS (live, aggregate-only) ───────────── */}
- <CallbackHighlights />
+ <Suspense fallback={<div style={{ minHeight: 420 }} />}><CallbackHighlights /></Suspense>
 
  {/* ── STRAIGHT FROM THEIR INBOXES ──────────────────────── */}
  <section id="inbox-proof" style={{ background: '#0f0f0f', padding: '88px 0', overflow: 'hidden', scrollMarginTop: 72 }}>
@@ -536,7 +535,7 @@ export default function Landing() {
  </section>
 
  {/* ── TESTIMONIALS (hidden until real ones are added) ─── */}
- <Testimonials />
+ <Suspense fallback={<div style={{ minHeight: 520 }} />}><Testimonials /></Suspense>
 
  {/* ── WHY APPLYMATE (comparison table) ─────────────────── */}
  <section style={{ background: 'var(--lp-bg)', borderTop: '1px solid #f0f0f0', padding: '88px 0' }}>
@@ -894,7 +893,7 @@ export default function Landing() {
  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
  <div style={{ width: 26, height: 26, borderRadius: 7, background: 'rgba(255,255,255,0.08)',
  display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
- <img src="/logo-mark.png" alt="ApplyMate" style={{ width: 18, height: 18, objectFit: 'contain' }} />
+ <img src="/logo-mark-96.webp" alt="ApplyMate" width={18} height={18} loading="lazy" decoding="async" style={{ width: 18, height: 18, objectFit: 'contain' }} />
  </div>
  <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.6)' }}>ApplyMate</span>
  </div>

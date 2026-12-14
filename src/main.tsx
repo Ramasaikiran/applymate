@@ -1,10 +1,12 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { AuthProvider } from './contexts/AuthContext'
 import ErrorBoundary from './components/ErrorBoundary'
-import DebugConsole from './components/DebugConsole'
+// Debug panel only loads when ?debug=1 is in the URL, so it costs nothing for real visitors.
+const DebugConsole = lazy(() => import('./components/DebugConsole'))
+const debugOn = new URLSearchParams(window.location.search).get('debug') === '1'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -13,7 +15,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <AuthProvider>
           <App />
-          <DebugConsole />
+          {debugOn && <Suspense fallback={null}><DebugConsole /></Suspense>}
         </AuthProvider>
       </BrowserRouter>
     </ErrorBoundary>
