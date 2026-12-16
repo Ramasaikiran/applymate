@@ -102,6 +102,38 @@ serve(async (req) => {
       }
     }
 
+    // Mock interview payments: same safety net as subscriptions. If the
+    // customer paid but their browser never reached verify-mock-interview-payment
+    // (tab closed, network drop), this still marks the booking paid so they can
+    // pick their time. Amount and currency must match the order exactly.
+    if (event.event === 'payment.captured') {
+      const payment = event.payload?.payment?.entity
+      const orderId = payment?.order_id
+      if (orderId) {
+        const { data: mock } = await supabase.from('mock_interview_bookings')
+          .select('*').eq('razorpay_order_id', orderId).maybeSingle()
+        if (mock && mock.status === 'pending') {
+          const matches = payment.status === 'captured'
+            && payment.amount === mock.total_amount_minor
+            && payment.currency === mock.currency
+            && !(payment.amount_refunded > 0)
+          if (!matches) {
+            console.error('webhook: mock interview payment does not match booking', mock.id)
+          } else {
+            const { error: mockErr } = await supabase.from('mock_interview_bookings').update({
+              status: 'paid',
+              razorpay_payment_id: payment.id,
+              updated_at: new Date().toISOString(),
+            }).eq('id', mock.id).eq('status', 'pending')
+            if (mockErr) {
+              console.error('webhook: failed to activate mock interview', mockErr.message)
+              return new Response(JSON.stringify({ error: mockErr.message }), { status: 500 })
+            }
+          }
+        }
+      }
+    }
+
     if (event.event === 'payment.failed') {
       const payment = event.payload?.payment?.entity
       const orderId = payment?.order_id
