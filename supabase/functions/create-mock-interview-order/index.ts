@@ -10,6 +10,15 @@ const BASE_AMOUNT_INTL  = 1000   // cents
 const FEE_PCT_INDIA = 3
 const FEE_PCT_INTL  = 5
 
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
+// Light validation only — digits, spaces, +, -, () allowed, at least
+// 7 digits total. Full per-country format is validated client-side
+// (src/lib/phone.ts); this is just a floor against garbage input.
+function isPlausiblePhone(raw: string): boolean {
+  const digits = raw.replace(/\D/g, '')
+  return digits.length >= 7 && /^[0-9+\-() ]+$/.test(raw.trim())
+}
+
 const ALLOWED_ORIGINS = new Set(['https://applymate.in'])
 function corsFor(req: Request) {
   const origin = req.headers.get('origin') ?? ''
@@ -24,6 +33,16 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
 
   try {
+    const { contact_email, contact_phone } = await req.json().catch(() => ({}))
+    const email = typeof contact_email === 'string' ? contact_email.trim() : ''
+    const phone = typeof contact_phone === 'string' ? contact_phone.trim() : ''
+    if (!EMAIL_RE.test(email)) {
+      return new Response(JSON.stringify({ error: 'Enter a valid email address.' }), { status: 400, headers: cors })
+    }
+    if (!isPlausiblePhone(phone)) {
+      return new Response(JSON.stringify({ error: 'Enter a valid phone number.' }), { status: 400, headers: cors })
+    }
+
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -49,8 +68,13 @@ serve(async (req) => {
       .select('full_name, email, mobile_number, pricing_country').eq('id', user.id).single()
 
     // Country decides currency/price the same way it does for plans —
-    // locked server-side from the profile, never from the client.
-    const isIndia = profile?.pricing_country === 'IN'
+    // locked server-side from the profile, never from the client. Without
+    // one we don't know what currency to charge, so this has to block
+    // rather than silently default to international.
+    if (!profile?.pricing_country) {
+      return new Response(JSON.stringify({ error: 'Select your country before paying.' }), { status: 400, headers: cors })
+    }
+    const isIndia = profile.pricing_country === 'IN'
     const currency = isIndia ? 'INR' : 'USD'
     const baseAmount = isIndia ? BASE_AMOUNT_INDIA : BASE_AMOUNT_INTL
     const feePct = isIndia ? FEE_PCT_INDIA : FEE_PCT_INTL
@@ -89,6 +113,8 @@ serve(async (req) => {
       total_amount_minor: totalAmount,
       razorpay_order_id: order.id,
       status: 'pending',
+      contact_email: email,
+      contact_phone: phone,
     })
     if (insertErr) throw new Error(`Failed to record order: ${insertErr.message}`)
 
@@ -103,8 +129,8 @@ serve(async (req) => {
       description: 'ApplyMate Mock Interview (video, via Google Meet)',
       prefill: {
         name: profile?.full_name || '',
-        email: profile?.email || user.email || '',
-        contact: profile?.mobile_number || '',
+        email,
+        contact: phone,
       },
     }), {
       headers: { ...cors, 'Content-Type': 'application/json' },

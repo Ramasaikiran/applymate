@@ -3,6 +3,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import { openRazorpayCheckout } from '../lib/razorpay'
+import { validateMobile, normalizeMobile, mobileHint, mobilePlaceholder } from '../lib/phone'
+
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 
 interface Booking {
   id: string
@@ -37,6 +40,16 @@ export default function MockInterview() {
   const [schedulingId, setSchedulingId] = useState<string | null>(null)
   const [rescheduling, setRescheduling] = useState(false)
   const [err, setErr] = useState<string | null>(null)
+  const [contactEmail, setContactEmail] = useState('')
+  const [contactPhone, setContactPhone] = useState('')
+  const [contactErr, setContactErr] = useState<{ email?: string; phone?: string }>({})
+
+  useEffect(() => {
+    if (profile) {
+      setContactEmail(profile.email ?? user?.email ?? '')
+      setContactPhone(profile.mobile_number ?? '')
+    }
+  }, [profile, user])
 
   const isIndia = profile?.pricing_country === 'IN'
   const currency = isIndia ? 'INR' : 'USD'
@@ -68,12 +81,21 @@ export default function MockInterview() {
   }
 
   async function pay() {
+    const emailErr = EMAIL_RE.test(contactEmail.trim()) ? undefined : 'Enter a valid email address.'
+    const phoneErr = validateMobile(contactPhone, profile?.pricing_country) ?? undefined
+    if (emailErr || phoneErr) { setContactErr({ email: emailErr, phone: phoneErr }); return }
+    setContactErr({})
+
     setErr(null); setPaying(true)
     try {
       const { data: { session } } = await supabase.auth.getSession()
       const orderRes = await fetch(
         `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-mock-interview-order`,
-        { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token}` } },
+        { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token}` },
+          body: JSON.stringify({
+            contact_email: contactEmail.trim(),
+            contact_phone: normalizeMobile(contactPhone, profile?.pricing_country),
+          }) },
       )
       const order = await orderRes.json()
       if (!orderRes.ok) throw new Error(order.error || 'Could not start payment.')
@@ -151,6 +173,27 @@ export default function MockInterview() {
                 <span>{fmt(totalAmount, currency)}</span>
               </div>
             </div>
+            <div style={{ marginBottom: 16 }}>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Email</label>
+              <input type="email" value={contactEmail} onChange={e => { setContactEmail(e.target.value); setContactErr(p => ({ ...p, email: undefined })) }}
+                placeholder="you@example.com" style={{
+                  width: '100%', padding: '10px 12px', borderRadius: 8, fontSize: 14,
+                  border: `1px solid ${contactErr.email ? '#dc2626' : '#e5e5e5'}`,
+                }} />
+              {contactErr.email && <p style={{ fontSize: 12, color: '#dc2626', marginTop: 4 }}>{contactErr.email}</p>}
+            </div>
+            <div style={{ marginBottom: 16 }}>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Phone (for WhatsApp)</label>
+              <input type="tel" value={contactPhone} onChange={e => { setContactPhone(e.target.value); setContactErr(p => ({ ...p, phone: undefined })) }}
+                placeholder={mobilePlaceholder(profile?.pricing_country)} style={{
+                  width: '100%', padding: '10px 12px', borderRadius: 8, fontSize: 14,
+                  border: `1px solid ${contactErr.phone ? '#dc2626' : '#e5e5e5'}`,
+                }} />
+              {contactErr.phone
+                ? <p style={{ fontSize: 12, color: '#dc2626', marginTop: 4 }}>{contactErr.phone}</p>
+                : <p style={{ fontSize: 12, color: '#9ca3af', marginTop: 4 }}>{mobileHint(profile?.pricing_country)}</p>}
+            </div>
+
             <p style={{ fontSize: 12, color: '#b5b5b5', marginBottom: 20 }}>
               This is a non-refundable, one-time purchase. After payment, you'll pick an available slot.
               We'll send your Google Meet link on WhatsApp before the interview. You can change your slot

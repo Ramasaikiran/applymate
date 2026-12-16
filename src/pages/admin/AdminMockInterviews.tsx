@@ -21,9 +21,9 @@ interface Booking {
   meet_link_sent: boolean
   reschedule_count: number
   created_at: string
+  contact_email: string | null
+  contact_phone: string | null
   user_name?: string
-  user_email?: string
-  user_mobile?: string
   slot_time?: string
 }
 
@@ -52,7 +52,7 @@ export default function AdminMockInterviews() {
 
     const ids = Array.from(new Set((bookingRows ?? []).map(b => b.user_id)))
     const { data: people } = ids.length
-      ? await supabase.from('profiles').select('id, full_name, email, mobile_number').in('id', ids)
+      ? await supabase.from('profiles').select('id, full_name').in('id', ids)
       : { data: [] }
     const byId = new Map((people ?? []).map(p => [p.id, p]))
     const slotById = new Map((slotRows ?? []).map((s: Slot) => [s.id, s]))
@@ -60,9 +60,10 @@ export default function AdminMockInterviews() {
     setSlots((slotRows ?? []) as Slot[])
     setBookings((bookingRows ?? []).map((b: Booking) => ({
       ...b,
+      // Contact info comes from the booking itself (collected at
+      // checkout) — reliable even for a user who never completed
+      // onboarding and so has no profile.email/mobile_number yet.
       user_name: byId.get(b.user_id)?.full_name ?? 'Unknown',
-      user_email: byId.get(b.user_id)?.email ?? '',
-      user_mobile: byId.get(b.user_id)?.mobile_number ?? '',
       slot_time: b.slot_id ? slotById.get(b.slot_id)?.start_time : undefined,
     })))
     setLoading(false)
@@ -160,8 +161,8 @@ export default function AdminMockInterviews() {
                     <tr key={b.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
                       <td style={{ padding: '8px 6px' }}>{b.user_name}</td>
                       <td style={{ padding: '8px 6px' }}>
-                        <div>{b.user_email}</div>
-                        <div style={{ color: '#6b6b6b' }}>{b.user_mobile}</div>
+                        <div>{b.contact_email}</div>
+                        <div style={{ color: '#6b6b6b' }}>{b.contact_phone}</div>
                       </td>
                       <td style={{ padding: '8px 6px' }}>
                         {b.slot_time ? new Date(b.slot_time).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '—'}
