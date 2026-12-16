@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
+import { supabase } from '../../lib/supabase'
 
 const LINKS = [
  { to: '/admin', label: 'Overview' },
@@ -19,6 +21,21 @@ export default function AdminNav({ title }: { title?: string }) {
  const { signOut } = useAuth()
  const { pathname } = useLocation()
 
+ // Mock interviews booked and still waiting for their Meet link to be sent.
+ // Shown as a badge on every admin page, so a new booking is visible without email.
+ const [mockWaiting, setMockWaiting] = useState(0)
+ useEffect(() => {
+   let alive = true
+   const load = async () => {
+     const { count } = await supabase.from('mock_interview_bookings')
+       .select('id', { count: 'exact', head: true }).eq('status', 'booked').eq('meet_link_sent', false)
+     if (alive) setMockWaiting(count ?? 0)
+   }
+   load()
+   const id = setInterval(load, 60000)
+   return () => { alive = false; clearInterval(id) }
+ }, [])
+
  return (
  <div style={{ height: 60, display: 'flex', alignItems: 'center', padding: '0 24px',
  background: '#0f0f0f', gap: 8, overflowX: 'auto' }}>
@@ -32,7 +49,13 @@ export default function AdminNav({ title }: { title?: string }) {
  padding: '7px 13px', borderRadius: 8,
  background: pathname === l.to ? '#fff' : 'transparent',
  color: pathname === l.to ? '#0f0f0f' : 'rgba(255,255,255,0.65)',
- }}>{l.label}</Link>
+ }}>
+        {l.label}
+        {l.to === '/admin/mock-interviews' && mockWaiting > 0 && (
+          <span style={{ marginLeft: 6, background: '#ef4444', color: '#fff', borderRadius: 999,
+            padding: '1px 7px', fontSize: 11, fontWeight: 700 }}>{mockWaiting}</span>
+        )}
+      </Link>
  ))}
  <div style={{ marginLeft: 'auto', display: 'flex', gap: 12, alignItems: 'center', flexShrink: 0 }}>
  <Link to="/dashboard" style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>Exit admin</Link>

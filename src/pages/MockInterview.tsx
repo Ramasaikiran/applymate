@@ -111,19 +111,6 @@ export default function MockInterview() {
     }
   }
 
-  // Tell the admin team by email. Best effort: the in-app admin alert is
-  // created by the database itself, so a failure here never blocks the user.
-  async function notifyAdmin(bookingId: string) {
-    try {
-      const { data: { session } } = await supabase.auth.getSession()
-      await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/notify-mock-interview-booking`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token}` },
-        body: JSON.stringify({ booking_id: bookingId }),
-      })
-    } catch { /* ignore */ }
-  }
-
   const userTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone } catch { return null } })()
 
   async function bookTime(start: Date) {
@@ -134,7 +121,6 @@ export default function MockInterview() {
     })
     if (error) { setErr(error.message); setScheduling(false); return }
     track('mock_interview_booked', {})
-    void notifyAdmin(booking.id)
     await load()
     setScheduling(false)
   }
@@ -147,7 +133,6 @@ export default function MockInterview() {
     })
     if (error) { setErr(error.message); setScheduling(false); return }
     track('mock_interview_rescheduled', {})
-    void notifyAdmin(booking.id)
     setRescheduling(false)
     await load()
     setScheduling(false)
