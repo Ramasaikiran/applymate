@@ -120,6 +120,10 @@ export default function Landing() {
  }, [])
 
  const goSignUp = () => { track('cta_click', { location: 'landing' }); navigate('/sign-up') }
+ const goMockInterview = () => {
+   track('cta_click', { location: 'landing_mock_interview' })
+   navigate(session ? '/mock-interview' : '/sign-up')
+ }
 
  const COMPANIES = [
  { name: 'Nestack Technologies', logo: '/logos/nestack.webp' },
@@ -230,7 +234,7 @@ export default function Landing() {
  <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: '-0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>ApplyMate</span>
  </div>
  <div className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
- {[['How it works', 'how-it-works'], ['Pricing', 'pricing'], ['For recruiters', 'recruiters']].map(([label, id]) => (
+ {[['How it works', 'how-it-works'], ['Pricing', 'pricing'], ['Mock Interview', 'mock-interview'], ['For recruiters', 'recruiters']].map(([label, id]) => (
  <button key={id} onClick={() => scrollToId(id)} style={{ background: 'none', border: 'none', fontSize: 14,
  color: 'var(--lp-text-muted)', cursor: 'pointer', fontFamily: "'Inter',sans-serif", fontWeight: 500, padding: '8px 0' }}>{label}</button>
  ))}
@@ -688,6 +692,57 @@ export default function Landing() {
  The 7-day plan is available once per account. Pay once, with no auto-renewal. Eligible withdrawal refunds carry a processing deduction of 2.5% for INR payments or 4% for international payments.{' '}
  <a href="/pricing.html" style={{ color: 'var(--lp-text-muted)' }}>Full pricing and countries</a>
  </p>
+ </section>
+
+ {/* ── MOCK INTERVIEW (low-commitment option for people not ready for a plan) ── */}
+ <section id="mock-interview" style={{ maxWidth: 820, margin: '0 auto', padding: '0 24px 96px', scrollMarginTop: 72 }}>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+   '@context': 'https://schema.org', '@type': 'Product',
+   name: 'ApplyMate Mock Interview',
+   description: 'A 30-minute video mock interview over Google Meet with the ApplyMate team, plus feedback afterward.',
+   offers: [
+     { '@type': 'Offer', price: '99', priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
+     { '@type': 'Offer', price: '10', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+   ],
+ }) }} />
+ <div style={{ border: '1px solid #e5e5e5', borderRadius: 20, padding: '40px 32px', background: 'var(--lp-surface-alt)',
+   display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'center', justifyContent: 'space-between' }}>
+ <div style={{ flex: '1 1 380px' }}>
+ <span style={{ fontSize: 11, fontWeight: 700, color: '#15803d', background: '#f0fdf4', border: '1px solid #bbf7d0',
+   borderRadius: 999, padding: '3px 10px' }}>No subscription needed</span>
+ <h2 style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 32, fontWeight: 400,
+ color: 'var(--lp-text)', margin: '14px 0 10px', letterSpacing: '-0.02em' }}>
+ Just want a mock interview?
+ </h2>
+ <p style={{ fontSize: 15, color: 'var(--lp-text-muted)', lineHeight: 1.6, marginBottom: 18, maxWidth: 440 }}>
+ A real 30-minute video interview over Google Meet with our team, picked for your target role, plus honest feedback afterward. Pay once, book a slot that works for you.
+ </p>
+ <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px' }}>
+ {['Pick your own slot, change it up to 24 hours before', 'Meet link shared on WhatsApp ahead of time', 'Feedback on what to fix before your real interviews'].map(pt => (
+ <li key={pt} style={{ fontSize: 13.5, color: 'var(--lp-text-muted)', lineHeight: 1.5, marginBottom: 8, display: 'flex', gap: 8 }}>
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5" style={{ flexShrink: 0, marginTop: 3 }}><polyline points="20 6 9 17 4 12"/></svg>
+ {pt}
+ </li>
+ ))}
+ </ul>
+ <p style={{ fontSize: 12, color: 'var(--lp-text-muted)', marginBottom: 0 }}>
+ One-time, non-refundable. Plus a processing fee of 3% (India) or 5% (international).
+ </p>
+ </div>
+ <div style={{ flex: '0 0 auto', textAlign: 'center', background: 'var(--lp-bg)', border: '1px solid #e5e5e5',
+   borderRadius: 16, padding: '28px 32px', minWidth: 220 }}>
+ <p style={{ fontSize: 13, color: 'var(--lp-text-muted)', margin: '0 0 4px' }}>India</p>
+ <p style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 36, color: 'var(--lp-text)', margin: 0 }}>₹99</p>
+ <p style={{ fontSize: 12, color: 'var(--lp-text-muted)', margin: '14px 0 4px' }}>International</p>
+ <p style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 24, color: 'var(--lp-text)', margin: '0 0 18px' }}>$10</p>
+ <button onClick={goMockInterview} style={{
+ background: '#0f0f0f', color: '#fff', border: 'none', width: '100%',
+ padding: '13px 16px', borderRadius: 10, fontSize: 14, fontWeight: 700,
+ cursor: 'pointer', fontFamily: "'Inter',sans-serif" }}>
+ Book Mock Interview →
+ </button>
+ </div>
+ </div>
  </section>
 
  {/* ── FAQ ───────────────────────────────────────────────── */}
