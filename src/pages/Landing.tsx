@@ -190,7 +190,7 @@ export default function Landing() {
  },
  {
  q: 'Do you offer a standalone mock interview?',
- a: "Yes. A 30-minute video mock interview over Google Meet with our team, plus feedback afterward, for ₹99 in India or $10 internationally (plus a non-refundable processing fee of 3% India or 5% international). Pay once, then pick a slot that works for you. You can change your slot up to 24 hours before it starts. We'll send the Meet link on WhatsApp.",
+ a: "Yes. A one-hour video mock interview over Google Meet with our team, plus feedback afterward, for ₹99. Pay once, then pick a slot that works for you. You can change your slot up to 24 hours before it starts. We'll send the Meet link on WhatsApp.",
  },
  ]
 
@@ -699,10 +699,9 @@ export default function Landing() {
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
    '@context': 'https://schema.org', '@type': 'Product',
    name: 'ApplyMate Mock Interview',
-   description: 'A 30-minute video mock interview over Google Meet with the ApplyMate team, plus feedback afterward.',
+   description: 'A one-hour video mock interview over Google Meet with the ApplyMate team, plus feedback afterward.',
    offers: [
      { '@type': 'Offer', price: '99', priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
-     { '@type': 'Offer', price: '10', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
    ],
  }) }} />
  <div style={{ border: '1px solid #e5e5e5', borderRadius: 20, padding: '40px 32px', background: 'var(--lp-surface-alt)',
@@ -715,7 +714,7 @@ export default function Landing() {
  Just want a mock interview?
  </h2>
  <p style={{ fontSize: 15, color: 'var(--lp-text-muted)', lineHeight: 1.6, marginBottom: 18, maxWidth: 440 }}>
- A real 30-minute video interview over Google Meet with our team, picked for your target role, plus honest feedback afterward. Pay once, book a slot that works for you.
+ A real one-hour video interview over Google Meet with our team, picked for your target role, plus honest feedback afterward. Pay once, book a slot that works for you.
  </p>
  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px' }}>
  {['Pick your own slot, change it up to 24 hours before', 'Meet link shared on WhatsApp ahead of time', 'Feedback on what to fix before your real interviews'].map(pt => (
@@ -726,15 +725,12 @@ export default function Landing() {
  ))}
  </ul>
  <p style={{ fontSize: 12, color: 'var(--lp-text-muted)', marginBottom: 0 }}>
- One-time, non-refundable. Plus a processing fee of 3% (India) or 5% (international).
+ One-time, non-refundable.
  </p>
  </div>
  <div style={{ flex: '0 0 auto', textAlign: 'center', background: 'var(--lp-bg)', border: '1px solid #e5e5e5',
    borderRadius: 16, padding: '28px 32px', minWidth: 220 }}>
- <p style={{ fontSize: 13, color: 'var(--lp-text-muted)', margin: '0 0 4px' }}>India</p>
- <p style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 36, color: 'var(--lp-text)', margin: 0 }}>₹99</p>
- <p style={{ fontSize: 12, color: 'var(--lp-text-muted)', margin: '14px 0 4px' }}>International</p>
- <p style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 24, color: 'var(--lp-text)', margin: '0 0 18px' }}>$10</p>
+ <p style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 36, color: 'var(--lp-text)', margin: '0 0 18px' }}>₹99</p>
  <button onClick={goMockInterview} style={{
  background: '#0f0f0f', color: '#fff', border: 'none', width: '100%',
  padding: '13px 16px', borderRadius: 10, fontSize: 14, fontWeight: 700,

@@ -151,7 +151,7 @@ export default function MockInterview() {
           Mock Interview
         </h1>
         <p style={{ fontSize: 14, color: '#6b6b6b', marginBottom: 20 }}>
-          A real 30-minute video interview over Google Meet with our team, plus feedback afterward.
+          A real one-hour video interview over Google Meet with our team, plus feedback afterward.
         </p>
 
         {err && <p style={{ color: '#b91c1c', fontSize: 13, marginBottom: 16 }}>{err}</p>}

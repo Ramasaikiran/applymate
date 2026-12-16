@@ -73,7 +73,7 @@ export default function AdminMockInterviews() {
     setNewSlotErr(null)
     if (!newSlotTime) { setNewSlotErr('Pick a date and time.'); return }
     const iso = new Date(newSlotTime).toISOString()
-    const { error } = await supabase.rpc('admin_add_mock_interview_slot', { p_start_time: iso, p_duration_minutes: 30 })
+    const { error } = await supabase.rpc('admin_add_mock_interview_slot', { p_start_time: iso, p_duration_minutes: 60 })
     if (error) { setNewSlotErr(error.message); return }
     setNewSlotTime('')
     load()
@@ -115,7 +115,7 @@ export default function AdminMockInterviews() {
             <button onClick={addSlot}
               style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: '#0f0f0f', color: '#fff',
                 fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
-              Add slot (30 min)
+              Add slot (1 hour)
             </button>
           </div>
           {newSlotErr && <p style={{ color: '#b91c1c', fontSize: 13, marginTop: 8 }}>{newSlotErr}</p>}
