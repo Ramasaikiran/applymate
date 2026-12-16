@@ -48,6 +48,9 @@ export default function RefundPolicy() {
 
       <H2>7. No Guarantee of Results</H2>
       <P>We don't guarantee interviews or offers. Outcomes depend on factors beyond our control.</P>
+
+      <H2>8. Mock Interview</H2>
+      <P>The Mock Interview (₹99 India / $10 international, plus a non-refundable processing fee of 3% India or 5% international) is a one-time purchase and is non-refundable once paid, including if you don't book a slot, don't attend, or ask to cancel. You can change your booked slot up to 24 hours before it starts, at no extra cost.</P>
     </LegalPage>
   )
 }

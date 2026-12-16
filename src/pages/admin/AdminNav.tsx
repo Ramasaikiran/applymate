@@ -9,6 +9,7 @@ const LINKS = [
   { to: '/admin/job-approvals', label: 'Job approvals' },
  { to: '/admin/hackathons', label: 'Hackathons' },
  { to: '/admin/subscriptions',label: 'Subscriptions' },
+ { to: '/admin/mock-interviews', label: 'Mock interviews' },
  { to: '/admin/analytics', label: 'Analytics' },
  { to: '/admin/activity', label: 'Activity log' },
  { to: '/admin/status', label: 'Status page' },

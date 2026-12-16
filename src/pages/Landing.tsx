@@ -184,6 +184,10 @@ export default function Landing() {
  q: 'What if I get a job, or want out?',
  a: 'Land a job on your plan? We keep applying to find you an even better offer, and unused days are not refunded once an offer is on record. Want out before that happens? We refund unused days, minus a processing fee of 2.5% of the original INR payment or 4% of the original international payment. The full terms are on our refund policy page.',
  },
+ {
+ q: 'Do you offer a standalone mock interview?',
+ a: "Yes. A 30-minute video mock interview over Google Meet with our team, plus feedback afterward, for ₹99 in India or $10 internationally (plus a non-refundable processing fee of 3% India or 5% international). Pay once, then pick a slot that works for you. You can change your slot up to 24 hours before it starts. We'll send the Meet link on WhatsApp.",
+ },
  ]
 
  return (

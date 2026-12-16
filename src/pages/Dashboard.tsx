@@ -294,6 +294,10 @@ export default function Dashboard() {
  </Link>
  )}
  <NotificationBell />
+ <Link to="/mock-interview" style={{ fontSize: 13, fontWeight: 600, color: '#0f0f0f',
+ background: '#f5f5f5', padding: '6px 12px', borderRadius: 7, textDecoration: 'none' }}>
+ Mock Interview
+ </Link>
  <Link to="/profile" style={{ fontSize: 13, fontWeight: 600, color: '#0f0f0f',
  background: '#f5f5f5', padding: '6px 12px', borderRadius: 7, textDecoration: 'none' }}>
  My Profile
