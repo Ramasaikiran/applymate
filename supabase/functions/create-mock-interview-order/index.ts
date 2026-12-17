@@ -31,17 +31,20 @@ function corsFor(req: Request) {
 serve(async (req) => {
   const cors = corsFor(req)
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
+  // Every response (including errors) is JSON so the client can always read `error`.
+  const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
+    status, headers: { ...cors, 'Content-Type': 'application/json' },
+  })
 
   try {
     const { contact_email, contact_phone } = await req.json().catch(() => ({}))
     const email = typeof contact_email === 'string' ? contact_email.trim() : ''
     const phone = typeof contact_phone === 'string' ? contact_phone.trim() : ''
-    if (!EMAIL_RE.test(email)) {
-      return new Response(JSON.stringify({ error: 'Enter a valid email address.' }), { status: 400, headers: cors })
+    if (email.length > 254 || phone.length > 24) {
+      return json({ error: 'Email or phone number is too long.' }, 400)
     }
-    if (!isPlausiblePhone(phone)) {
-      return new Response(JSON.stringify({ error: 'Enter a valid phone number.' }), { status: 400, headers: cors })
-    }
+    if (!EMAIL_RE.test(email)) return json({ error: 'Enter a valid email address.' }, 400)
+    if (!isPlausiblePhone(phone)) return json({ error: 'Enter a valid phone number.' }, 400)
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
@@ -50,7 +53,7 @@ serve(async (req) => {
 
     const token = req.headers.get('Authorization')?.replace('Bearer ', '')
     const { data: { user }, error: authErr } = await supabase.auth.getUser(token!)
-    if (authErr || !user) return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: cors })
+    if (authErr || !user) return json({ error: 'Unauthorized' }, 401)
 
     const { data: allowed } = await supabase.rpc('check_rate_limit', {
       p_identifier:    user.id,
@@ -58,11 +61,7 @@ serve(async (req) => {
       p_max_hits:      10,
       p_window_minutes: 60,
     })
-    if (!allowed) {
-      return new Response(JSON.stringify({ error: 'Too many payment attempts. Please wait and try again.' }), {
-        status: 429, headers: cors,
-      })
-    }
+    if (!allowed) return json({ error: 'Too many payment attempts. Please wait and try again.' }, 429)
 
     const { data: profile } = await supabase.from('profiles')
       .select('full_name, email, mobile_number, pricing_country').eq('id', user.id).single()
@@ -71,9 +70,7 @@ serve(async (req) => {
     // locked server-side from the profile, never from the client. Without
     // one we don't know what currency to charge, so this has to block
     // rather than silently default to international.
-    if (!profile?.pricing_country) {
-      return new Response(JSON.stringify({ error: 'Select your country before paying.' }), { status: 400, headers: cors })
-    }
+    if (!profile?.pricing_country) return json({ error: 'Select your country before paying.' }, 400)
     const isIndia = profile.pricing_country === 'IN'
     const currency = isIndia ? 'INR' : 'USD'
     const baseAmount = isIndia ? BASE_AMOUNT_INDIA : BASE_AMOUNT_INTL
@@ -83,6 +80,40 @@ serve(async (req) => {
 
     const keyId     = Deno.env.get('RAZORPAY_KEY_ID')!
     const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET')!
+
+    // Never take a second payment while a paid or scheduled interview exists.
+    const { data: live } = await supabase.from('mock_interview_bookings')
+      .select('id, status').eq('user_id', user.id).in('status', ['paid', 'booked']).limit(1).maybeSingle()
+    if (live) {
+      return json({ error: live.status === 'paid'
+        ? 'You already paid for a mock interview. Pick your time on the Mock Interview page.'
+        : 'You already have a mock interview booked.' }, 409)
+    }
+
+    const checkoutPayload = (orderId: string) => ({
+      key: keyId,
+      order_id: orderId,
+      amount: totalAmount,
+      base_amount: baseAmount,
+      fee_pct: feePct,
+      currency,
+      name: 'ApplyMate',
+      description: 'ApplyMate Mock Interview (video, via Google Meet)',
+      prefill: { name: profile?.full_name || '', email, contact: phone },
+    })
+
+    // Reuse a recent abandoned order (same price) instead of piling up pending rows
+    // and Razorpay orders on every retry or double-click.
+    const recentCutoff = new Date(Date.now() - 30 * 60 * 1000).toISOString()
+    const { data: reusable } = await supabase.from('mock_interview_bookings')
+      .select('id, razorpay_order_id').eq('user_id', user.id).eq('status', 'pending')
+      .eq('total_amount_minor', totalAmount).eq('currency', currency)
+      .gte('created_at', recentCutoff).order('created_at', { ascending: false }).limit(1).maybeSingle()
+    if (reusable?.razorpay_order_id) {
+      const { error: updErr } = await supabase.from('mock_interview_bookings')
+        .update({ contact_email: email, contact_phone: phone }).eq('id', reusable.id).eq('status', 'pending')
+      if (!updErr) return json(checkoutPayload(reusable.razorpay_order_id))
+    }
 
     const receipt = `mi_${user.id.slice(0, 8)}_${Date.now()}`
 
@@ -99,9 +130,10 @@ serve(async (req) => {
         notes: { user_id: user.id, product: 'mock_interview' },
       }),
     })
-    const order = await orderRes.json()
+    const order = await orderRes.json().catch(() => ({}))
     if (!orderRes.ok || !order.id) {
-      throw new Error(order?.error?.description || 'Failed to create Razorpay order')
+      console.error('create-mock-interview-order: Razorpay order failed', JSON.stringify(order?.error ?? {}))
+      return json({ error: 'Could not start the payment. Please try again.' }, 502)
     }
 
     const { error: insertErr } = await supabase.from('mock_interview_bookings').insert({
@@ -116,26 +148,15 @@ serve(async (req) => {
       contact_email: email,
       contact_phone: phone,
     })
-    if (insertErr) throw new Error(`Failed to record order: ${insertErr.message}`)
+    if (insertErr) {
+      // The Razorpay order is unpaid and harmless; nothing was charged.
+      console.error('create-mock-interview-order: insert failed', insertErr.message)
+      return json({ error: 'Could not record your order. Please try again.' }, 500)
+    }
 
-    return new Response(JSON.stringify({
-      key: keyId,
-      order_id: order.id,
-      amount: totalAmount,
-      base_amount: baseAmount,
-      fee_pct: feePct,
-      currency,
-      name: 'ApplyMate',
-      description: 'ApplyMate Mock Interview (video, via Google Meet)',
-      prefill: {
-        name: profile?.full_name || '',
-        email,
-        contact: phone,
-      },
-    }), {
-      headers: { ...cors, 'Content-Type': 'application/json' },
-    })
+    return json(checkoutPayload(order.id))
   } catch (err) {
-    return new Response(JSON.stringify({ error: (err as Error).message }), { status: 500, headers: cors })
+    console.error('create-mock-interview-order:', (err as Error).message)
+    return json({ error: 'Something went wrong. Please try again.' }, 500)
   }
 })
