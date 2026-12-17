@@ -1,7 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-const ALLOWED_ORIGINS = new Set(['https://applymate.in'])
+const ALLOWED_ORIGINS = new Set(['https://applymate.in', 'https://www.applymate.in'])
 function corsFor(req: Request) {
   const origin = req.headers.get('origin') ?? ''
   return {
@@ -23,6 +23,13 @@ async function hmacSha256Hex(key: string, message: string): Promise<string> {
 // mock_interview_bookings (status -> 'paid') instead of subscriptions.
 // Booking a slot happens separately, after this, via
 // book_mock_interview_slot() once the client sees status === 'paid'.
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false
+  let diff = 0
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return diff === 0
+}
+
 serve(async (req) => {
   const cors = corsFor(req)
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
@@ -52,7 +59,7 @@ serve(async (req) => {
 
     const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET')!
     const expectedSignature = await hmacSha256Hex(keySecret, `${razorpay_order_id}|${razorpay_payment_id}`)
-    if (expectedSignature !== razorpay_signature) {
+    if (!timingSafeEqual(expectedSignature, razorpay_signature)) {
       return new Response(JSON.stringify({ error: 'Invalid signature' }), { status: 400, headers: cors })
     }
 

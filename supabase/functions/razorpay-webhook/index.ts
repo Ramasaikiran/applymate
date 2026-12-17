@@ -63,10 +63,15 @@ serve(async (req) => {
     // trail independent of subscription state, useful when a payment
     // comes in for an order_id we don't recognize yet or arrives out
     // of order relative to the client-side verify call.
-    await supabase.from('razorpay_webhook_events').insert({
+    // Dedupe by Razorpay event id. A duplicate (23505) is fine: handling below is
+    // idempotent, and a retry after an earlier failure must still be processed.
+    const eventId = req.headers.get('x-razorpay-event-id')
+    const { error: logErr } = await supabase.from('razorpay_webhook_events').insert({
       event_type: event.event,
       payload: event,
+      event_id: eventId,
     })
+    if (logErr && logErr.code !== '23505') console.error('webhook: failed to log event', logErr.message)
 
     if (event.event === 'payment.captured') {
       const payment = event.payload?.payment?.entity
@@ -79,7 +84,13 @@ serve(async (req) => {
       // Razorpay redelivers events (retries, manual replays). Only an order that
       // is still unpaid may be activated: re-running a captured event must not
       // revive an expired, cancelled or refunded subscription.
-      if (sub && (sub.status === 'pending' || sub.status === 'failed')) {
+      const subMatches = !sub || (
+        payment.amount === sub.amount_paise
+        && payment.currency === (sub.currency ?? 'INR')
+        && !(payment.amount_refunded > 0)
+      )
+      if (sub && !subMatches) console.error('webhook: subscription payment does not match order', sub.id)
+      if (sub && subMatches && (sub.status === 'pending' || sub.status === 'failed')) {
         const now = new Date()
         const ends = new Date(now)
         ends.setDate(ends.getDate() + (sub.duration_days || PLAN_DAYS[sub.plan] || 30))

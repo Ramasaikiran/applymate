@@ -1,7 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-const ALLOWED_ORIGINS = new Set(['https://applymate.in'])
+const ALLOWED_ORIGINS = new Set(['https://applymate.in', 'https://www.applymate.in'])
 function corsFor(req: Request) {
   const origin = req.headers.get('origin') ?? ''
   return {
@@ -123,18 +123,27 @@ serve(async (req) => {
     const keyId     = Deno.env.get('RAZORPAY_KEY_ID')!
     const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET')!
 
-    const razorpayRes = await fetch(`https://api.razorpay.com/v1/payments/${sub.razorpay_payment_id}/refund`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Basic ${btoa(`${keyId}:${keySecret}`)}`,
-      },
-      body: JSON.stringify({
-        amount: netPaise,
-        notes: { subscription_id: sub.id, reason },
-      }),
-    })
-    const razorpayData = await razorpayRes.json()
+    let razorpayRes: Response
+    let razorpayData: any
+    try {
+      razorpayRes = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(sub.razorpay_payment_id)}/refund`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Basic ${btoa(`${keyId}:${keySecret}`)}`,
+        },
+        body: JSON.stringify({
+          amount: netPaise,
+          notes: { subscription_id: sub.id, reason },
+        }),
+      })
+      razorpayData = await razorpayRes.json()
+    } catch (netErr) {
+      // Network failure before we know the outcome: release the claim so it is not stuck.
+      await supabase.from('subscriptions').update({ status: 'active' }).eq('id', sub.id).eq('status', 'refund_processing')
+      console.error('request-refund: Razorpay call failed', String(netErr))
+      return new Response(JSON.stringify({ error: 'Could not reach the payment provider. Please try again.' }), { status: 502, headers: corsHeaders })
+    }
 
     if (!razorpayRes.ok || !razorpayData.id) {
       await supabase.from('subscriptions').update({
@@ -147,11 +156,11 @@ serve(async (req) => {
         refund_net_paise: netPaise,
         refund_status: 'failed',
       }).eq('id', sub.id)
-      return new Response(JSON.stringify({ error: 'Razorpay refund failed', detail: razorpayData }),
+      return new Response(JSON.stringify({ error: 'Refund failed. Please try again or contact support.' }),
         { status: 502, headers: corsHeaders })
     }
 
-    await supabase.from('subscriptions').update({
+    const { error: finalErr } = await supabase.from('subscriptions').update({
       status: 'refunded',
       refund_requested_at: now.toISOString(),
       refund_reason: reason,
@@ -162,6 +171,19 @@ serve(async (req) => {
       razorpay_refund_id: razorpayData.id,
       refund_status: 'processed',
     }).eq('id', sub.id)
+    if (finalErr) {
+      // Money is already refunded. Row stays refund_processing so an admin can reconcile it.
+      console.error('request-refund: refund issued but DB update failed', sub.id, razorpayData.id, finalErr.message)
+    } else {
+      // Refunded plan no longer grants access: suspend unless another active plan exists.
+      const { data: otherActive } = await supabase.from('subscriptions').select('id')
+        .eq('user_id', user.id).eq('status', 'active').gt('ends_at', new Date().toISOString())
+        .limit(1).maybeSingle()
+      if (!otherActive) {
+        const { error: suspErr } = await supabase.from('profiles').update({ account_status: 'suspended' }).eq('id', user.id)
+        if (suspErr) console.error('request-refund: failed to suspend account', suspErr.message)
+      }
+    }
 
     return new Response(JSON.stringify({
       success: true,

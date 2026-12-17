@@ -57,7 +57,7 @@ const PROMO_PCT = 10
 const PROMO_END = new Date('2026-10-21T00:00:00+05:30')
 function promoActive() { return Date.now() < PROMO_END.getTime() }
 
-const ALLOWED_ORIGINS = new Set(['https://applymate.in'])
+const ALLOWED_ORIGINS = new Set(['https://applymate.in', 'https://www.applymate.in'])
 function corsFor(req: Request) {
   const origin = req.headers.get('origin') ?? ''
   return {
@@ -141,7 +141,7 @@ serve(async (req) => {
         .eq('coupon_code', matchedCoupon)
         .not('status', 'in', '(pending,failed)')
       if ((count ?? 0) >= COUPONS[matchedCoupon].cap!) {
-        throw new Error('This offer is fully redeemed (first 300 members only).')
+        return new Response(JSON.stringify({ error: 'This offer is fully redeemed (first 300 members only).' }), { status: 400, headers: cors })
       }
     }
     const promoApplies = !wantsTrial && !matchedCoupon && promoActive()

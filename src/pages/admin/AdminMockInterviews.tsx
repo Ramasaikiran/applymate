@@ -45,13 +45,17 @@ export default function AdminMockInterviews() {
   const [busyId, setBusyId] = useState<string | null>(null)
   const [links, setLinks] = useState<Record<string, string>>({})
   const [rowErr, setRowErr] = useState<Record<string, string>>({})
+  const [loadErr, setLoadErr] = useState<string | null>(null)
+  const [showAll, setShowAll] = useState(false)
 
   useEffect(() => { load() }, [])
 
   async function load() {
     setLoading(true)
-    const { data: bookingRows } = await supabase.from('mock_interview_bookings')
+    setLoadErr(null)
+    const { data: bookingRows, error: bookingsErr } = await supabase.from('mock_interview_bookings')
       .select('*').order('created_at', { ascending: false })
+    if (bookingsErr) { setLoadErr(bookingsErr.message); setLoading(false); return }
     const rows = (bookingRows ?? []) as Booking[]
 
     const ids = Array.from(new Set(rows.map(b => b.user_id)))
@@ -93,11 +97,18 @@ export default function AdminMockInterviews() {
     if (error) setRowErr(p => ({ ...p, [b.id]: error.message }))
     await load(); setBusyId(null)
   }
-  async function markSent(id: string) {
-    setBusyId(id); await supabase.rpc('admin_mark_meet_link_sent', { p_booking_id: id }); await load(); setBusyId(null)
+  async function markSent(b: Booking) {
+    if (!b.meet_link) { setRowErr(p => ({ ...p, [b.id]: 'Save the Meet link first.' })); return }
+    setBusyId(b.id); setRowErr(p => ({ ...p, [b.id]: '' }))
+    const { error } = await supabase.rpc('admin_mark_meet_link_sent', { p_booking_id: b.id })
+    if (error) setRowErr(p => ({ ...p, [b.id]: error.message }))
+    await load(); setBusyId(null)
   }
   async function setStatus(id: string, status: 'completed' | 'no_show' | 'cancelled') {
-    setBusyId(id); await supabase.rpc('admin_set_mock_interview_status', { p_booking_id: id, p_status: status }); await load(); setBusyId(null)
+    setBusyId(id); setRowErr(p => ({ ...p, [id]: '' }))
+    const { error } = await supabase.rpc('admin_set_mock_interview_status', { p_booking_id: id, p_status: status })
+    if (error) setRowErr(p => ({ ...p, [id]: error.message }))
+    await load(); setBusyId(null)
   }
 
   function whatsappUrl(b: Booking) {
@@ -110,7 +121,9 @@ export default function AdminMockInterviews() {
   }
 
   const now = Date.now()
-  const needLink = bookings.filter(b => b.status === 'booked' && !b.meet_link_sent)
+  // Only upcoming interviews need a link; past ones just need an outcome
+  const needLink = bookings.filter(b => b.status === 'booked' && !b.meet_link_sent && (!b.when || new Date(b.when).getTime() > now))
+  const visible = showAll ? bookings : bookings.filter(b => b.status !== 'pending')
   const th: React.CSSProperties = { padding: '8px 6px' }
   const td: React.CSSProperties = { padding: '10px 6px', verticalAlign: 'top' }
   const btn: React.CSSProperties = { border: '1px solid #e5e5e5', background: '#fff', borderRadius: 6, padding: '4px 9px', fontSize: 12, cursor: 'pointer' }
@@ -136,7 +149,11 @@ export default function AdminMockInterviews() {
         </div>
 
         <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 12 }}>Bookings</h2>
-        {loading ? <p>Loading…</p> : bookings.length === 0 ? <p style={{ fontSize: 13, color: '#9ca3af' }}>No bookings yet.</p> : (
+        <label style={{ fontSize: 12, color: '#6b6b6b', display: 'block', marginBottom: 8 }}>
+          <input type="checkbox" checked={showAll} onChange={e => setShowAll(e.target.checked)} /> Show unpaid (pending) orders
+        </label>
+        {loadErr && <p style={{ color: '#b91c1c', fontSize: 13 }}>Could not load bookings: {loadErr}</p>}
+        {loading ? <p>Loading…</p> : loadErr ? null : visible.length === 0 ? <p style={{ fontSize: 13, color: '#9ca3af' }}>No bookings yet.</p> : (
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
               <thead>
@@ -147,9 +164,10 @@ export default function AdminMockInterviews() {
                 </tr>
               </thead>
               <tbody>
-                {bookings.map(b => {
+                {visible.map(b => {
                   const sendBy = b.when ? new Date(b.when).getTime() - 24 * HOUR : null
-                  const overdue = b.status === 'booked' && !b.meet_link_sent && sendBy !== null && sendBy < now
+                  const isPast = !!b.when && new Date(b.when).getTime() <= now
+                  const overdue = b.status === 'booked' && !b.meet_link_sent && !isPast && sendBy !== null && sendBy < now
                   const isNew = b.status === 'booked' && !b.meet_link_sent && b.booked_at && now - new Date(b.booked_at).getTime() < 48 * HOUR
                   const wa = whatsappUrl(b)
                   const digits = (b.contact_phone ?? '').replace(/\D/g, '')
@@ -173,14 +191,14 @@ export default function AdminMockInterviews() {
                       </td>
                       <td style={td}>
                         {b.status === 'booked' && sendBy !== null
-                          ? (b.meet_link_sent
+                          ? (isPast ? <span style={{ color: '#9ca3af' }}>Interview time passed</span> : b.meet_link_sent
                               ? <span style={{ color: '#16a34a' }}>Sent ✓</span>
                               : <span style={{ color: overdue ? '#b91c1c' : '#0f0f0f', fontWeight: overdue ? 700 : 500 }}>
                                   {overdue ? 'Overdue: send now' : fmtIn(new Date(sendBy).toISOString(), 'Asia/Kolkata') + ' IST'}
                                 </span>)
                           : '—'}
                       </td>
-                      <td style={td}>{fmtAmount(b.total_amount_minor, b.currency)}</td>
+                      <td style={td}>{['paid', 'booked', 'completed', 'no_show'].includes(b.status) ? fmtAmount(b.total_amount_minor, b.currency) : '—'}</td>
                       <td style={td}>{b.status}</td>
                       <td style={{ ...td, minWidth: 260 }}>
                         {b.status === 'booked' && (
@@ -197,7 +215,7 @@ export default function AdminMockInterviews() {
                                 ? <a href={wa} target="_blank" rel="noopener noreferrer"
                                     style={{ ...btn, background: '#25d366', color: '#fff', border: 'none', textDecoration: 'none' }}>Send on WhatsApp</a>
                                 : <span style={{ fontSize: 11, color: '#9ca3af' }}>{digits ? 'Save the Meet link to enable WhatsApp' : 'No phone number'}</span>}
-                              {!b.meet_link_sent && <button onClick={() => markSent(b.id)} disabled={busyId === b.id} style={btn}>Mark sent</button>}
+                              {!b.meet_link_sent && <button onClick={() => markSent(b)} disabled={busyId === b.id || !b.meet_link} style={btn}>Mark sent</button>}
                             </div>
                           </>
                         )}
@@ -209,6 +227,7 @@ export default function AdminMockInterviews() {
                             <button onClick={() => setStatus(b.id, 'no_show')} disabled={busyId === b.id} style={btn}>No-show</button>
                           </div>
                         )}
+                        {b.status !== 'booked' && rowErr[b.id] && <div style={{ color: '#b91c1c', fontSize: 11 }}>{rowErr[b.id]}</div>}
                       </td>
                     </tr>
                   )

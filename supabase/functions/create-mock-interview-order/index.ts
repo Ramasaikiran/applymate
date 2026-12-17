@@ -19,7 +19,7 @@ function isPlausiblePhone(raw: string): boolean {
   return digits.length >= 7 && /^[0-9+\-() ]+$/.test(raw.trim())
 }
 
-const ALLOWED_ORIGINS = new Set(['https://applymate.in'])
+const ALLOWED_ORIGINS = new Set(['https://applymate.in', 'https://www.applymate.in'])
 function corsFor(req: Request) {
   const origin = req.headers.get('origin') ?? ''
   return {

@@ -22,11 +22,12 @@ serve(async (req) => {
   )
   const resendKey = Deno.env.get('RESEND_API_KEY')
 
-  const windowStart = new Date()
-  windowStart.setDate(windowStart.getDate() + 2)
-  windowStart.setHours(0, 0, 0, 0)
-  const windowEnd = new Date(windowStart)
-  windowEnd.setHours(23, 59, 59, 999)
+  // "In 2 days" is an IST calendar day (UTC+5:30), not the server's UTC day.
+  const IST_MS = 330 * 60 * 1000
+  const istNow = new Date(Date.now() + IST_MS)
+  const startUtcMs = Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate() + 2) - IST_MS
+  const windowStart = new Date(startUtcMs)
+  const windowEnd = new Date(startUtcMs + 24 * 3600 * 1000 - 1)
 
   const { data: expiring, error } = await supabase
     .from('subscriptions')
@@ -54,19 +55,25 @@ serve(async (req) => {
 
     const profile = sub.profiles as unknown as { email: string; full_name: string } | null
     if (profile?.email && resendKey) {
-      await fetch('https://api.resend.com/emails', {
+      const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+      const mailRes = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           from: 'ApplyMate <support@applymate.in>',
           to: profile.email,
           subject: 'Your plan expires in 2 days',
-          html: `<p>Hi ${profile.full_name || 'there'},</p>
-            <p>Your ${sub.plan} plan expires on ${new Date(sub.ends_at).toLocaleDateString('en-IN')}.</p>
+          html: `<p>Hi ${esc(profile.full_name || 'there')},</p>
+            <p>Your ${esc(String(sub.plan))} plan expires on ${new Date(sub.ends_at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}.</p>
             <p>Renew now to keep your jobs and applications active.</p>
             <p><a href="https://applymate.in/subscription">Renew now →</a></p>`,
         }),
       })
+      if (!mailRes.ok) {
+        // Not logged as sent, so the next daily run retries (window is 3 days).
+        console.error('send-renewal-reminders: Resend failed', mailRes.status)
+        continue
+      }
     }
 
     await supabase.from('renewal_reminders').insert({

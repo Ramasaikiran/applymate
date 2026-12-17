@@ -54,13 +54,17 @@ export default function MockInterview() {
   const feePct = isIndia ? 3 : 5
   const totalAmount = Math.round(baseAmount * (1 + feePct / 100))
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { load() }, [user?.id])
 
   async function load() {
-    if (!user) return
+    if (!user) { setLoading(false); return }
     setLoading(true)
-    const { data: latest } = await supabase.from('mock_interview_bookings')
-      .select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle()
+    const { data: rows } = await supabase.from('mock_interview_bookings')
+      .select('*').eq('user_id', user.id).order('created_at', { ascending: false })
+    // A paid/booked/finished booking always wins over a newer abandoned (pending) or
+    // cancelled row. Otherwise treat the user as having no live booking.
+    const live = ((rows ?? []) as Booking[]).find(r => ['paid', 'booked', 'completed', 'no_show'].includes(r.status)) ?? null
+    const latest = live
     setBooking(latest as Booking | null)
 
     if (latest?.slot_start) {
@@ -76,6 +80,7 @@ export default function MockInterview() {
   }
 
   async function pay() {
+    if (!profile?.pricing_country) { setErr('Select your country in your profile before paying.'); return }
     const emailErr = EMAIL_RE.test(contactEmail.trim()) ? undefined : 'Enter a valid email address.'
     const phoneErr = validateMobile(contactPhone, profile?.pricing_country) ?? undefined
     if (emailErr || phoneErr) { setContactErr({ email: emailErr, phone: phoneErr }); return }
@@ -159,8 +164,8 @@ export default function MockInterview() {
 
         {err && <p style={{ color: '#b91c1c', fontSize: 13, marginBottom: 16 }}>{err}</p>}
 
-        {/* No booking yet, or a previous one never completed payment: show pay screen */}
-        {(!booking || booking.status === 'cancelled') && (
+        {/* No live booking (none, cancelled, or an abandoned pending order): show pay screen */}
+        {(!booking || booking.status === 'cancelled' || booking.status === 'pending') && (
           <>
             <div style={{ background: '#f7f7f7', borderRadius: 12, padding: 18, marginBottom: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, marginBottom: 8 }}>
@@ -202,7 +207,7 @@ export default function MockInterview() {
               We'll send your Google Meet link on WhatsApp 24 hours before the interview. You can change your slot
               up to 24 hours before it starts.
             </p>
-            <button onClick={pay} disabled={paying} style={{
+            <button onClick={pay} disabled={paying || !profile?.pricing_country} style={{
               width: '100%', height: 48, background: '#0f0f0f', color: '#fff', border: 'none', borderRadius: 12,
               fontSize: 15, fontWeight: 600, cursor: paying ? 'default' : 'pointer', opacity: paying ? 0.6 : 1,
             }}>

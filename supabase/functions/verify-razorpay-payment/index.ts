@@ -5,7 +5,7 @@ const PLAN_DAYS: Record<string, number> = {
   basic: 30, pro: 30, maxpro: 30,
 }
 
-const ALLOWED_ORIGINS = new Set(['https://applymate.in'])
+const ALLOWED_ORIGINS = new Set(['https://applymate.in', 'https://www.applymate.in'])
 function corsFor(req: Request) {
   const origin = req.headers.get('origin') ?? ''
   return {
@@ -27,6 +27,13 @@ async function hmacSha256Hex(key: string, message: string): Promise<string> {
 // result here — the browser has no way to sign this call, so the
 // razorpay_order_id/payment_id/signature triple is re-validated purely
 // via the HMAC signature, never trusted as-is.
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false
+  let diff = 0
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return diff === 0
+}
+
 serve(async (req) => {
   const cors = corsFor(req)
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
@@ -58,7 +65,7 @@ serve(async (req) => {
 
     const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET')!
     const expectedSignature = await hmacSha256Hex(keySecret, `${razorpay_order_id}|${razorpay_payment_id}`)
-    if (expectedSignature !== razorpay_signature) {
+    if (!timingSafeEqual(expectedSignature, razorpay_signature)) {
       return new Response(JSON.stringify({ error: 'Invalid signature' }), { status: 400, headers: cors })
     }
 

@@ -37,9 +37,13 @@ serve(async (req) => {
   const userIds    = [...new Set(expired.map(s => s.user_id))]
 
   // 2. Mark subscriptions as expired
-  await supabase.from('subscriptions')
+  const { error: expErr } = await supabase.from('subscriptions')
     .update({ status: 'expired' })
     .in('id', expiredIds)
+  if (expErr) {
+    // Do not suspend accounts for subscriptions that were not marked expired.
+    return new Response(JSON.stringify({ error: expErr.message }), { status: 500 })
+  }
 
   // 3. Suspend user accounts (only if they have no OTHER active subscription)
   for (const userId of userIds) {
@@ -53,9 +57,10 @@ serve(async (req) => {
       .maybeSingle()
 
     if (!otherActive) {
-      await supabase.from('profiles')
+      const { error: suspErr } = await supabase.from('profiles')
         .update({ account_status: 'suspended' })
         .eq('id', userId)
+      if (suspErr) console.error('expire-subscriptions: failed to suspend', userId, suspErr.message)
     }
   }
 
