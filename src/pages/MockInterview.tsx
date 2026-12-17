@@ -7,7 +7,7 @@ import { validateMobile, normalizeMobile, mobileHint, mobilePlaceholder } from '
 import SlotCalendar from '../components/SlotCalendar'
 import { track } from '../lib/analytics'
 
-const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
+const EMAIL_RE = /^[a-z0-9._%+-]+@gmail\.com$/i
 
 interface Booking {
   id: string
@@ -81,7 +81,7 @@ export default function MockInterview() {
 
   async function pay() {
     if (!profile?.pricing_country) { setErr('Select your country in your profile before paying.'); return }
-    const emailErr = EMAIL_RE.test(contactEmail.trim()) ? undefined : 'Enter a valid email address.'
+    const emailErr = EMAIL_RE.test(contactEmail.trim()) ? undefined : 'Enter your Gmail address (name@gmail.com).'
     const phoneErr = validateMobile(contactPhone, profile?.pricing_country) ?? undefined
     if (emailErr || phoneErr) { setContactErr({ email: emailErr, phone: phoneErr }); return }
     setContactErr({})
@@ -93,7 +93,7 @@ export default function MockInterview() {
         `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-mock-interview-order`,
         { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token}` },
           body: JSON.stringify({
-            contact_email: contactEmail.trim(),
+            contact_email: contactEmail.trim().toLowerCase(),
             contact_phone: normalizeMobile(contactPhone, profile?.pricing_country),
           }) },
       )
@@ -184,7 +184,7 @@ export default function MockInterview() {
             <div style={{ marginBottom: 16 }}>
               <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Email</label>
               <input type="email" value={contactEmail} onChange={e => { setContactEmail(e.target.value); setContactErr(p => ({ ...p, email: undefined })) }}
-                placeholder="you@example.com" style={{
+                placeholder="you@gmail.com" style={{
                   width: '100%', padding: '10px 12px', borderRadius: 8, fontSize: 14,
                   border: `1px solid ${contactErr.email ? '#dc2626' : '#e5e5e5'}`,
                 }} />
