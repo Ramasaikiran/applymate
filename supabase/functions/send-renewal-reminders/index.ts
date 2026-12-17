@@ -26,7 +26,9 @@ serve(async (req) => {
   const IST_MS = 330 * 60 * 1000
   const istNow = new Date(Date.now() + IST_MS)
   const startUtcMs = Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate() + 2) - IST_MS
-  const windowStart = new Date(startUtcMs)
+  // Window runs from now to the end of that IST day, so a failed send is retried on
+  // the next daily run. The 3-day renewal_reminders check below prevents duplicates.
+  const windowStart = new Date()
   const windowEnd = new Date(startUtcMs + 24 * 3600 * 1000 - 1)
 
   const { data: expiring, error } = await supabase
@@ -70,7 +72,7 @@ serve(async (req) => {
         }),
       })
       if (!mailRes.ok) {
-        // Not logged as sent, so the next daily run retries (window is 3 days).
+        // Not logged as sent, so the next daily run retries.
         console.error('send-renewal-reminders: Resend failed', mailRes.status)
         continue
       }
