@@ -111,6 +111,7 @@ export default function AdminMockInterviews() {
 
   const now = Date.now()
   const needLink = bookings.filter(b => b.status === 'booked' && !b.meet_link_sent)
+  const paidNoSlot = bookings.filter(b => b.status === 'paid')
   const th: React.CSSProperties = { padding: '8px 6px' }
   const td: React.CSSProperties = { padding: '10px 6px', verticalAlign: 'top' }
   const btn: React.CSSProperties = { border: '1px solid #e5e5e5', background: '#fff', borderRadius: 6, padding: '4px 9px', fontSize: 12, cursor: 'pointer' }
@@ -132,6 +133,10 @@ export default function AdminMockInterviews() {
               {needLink.filter(b => b.when && new Date(b.when).getTime() - 24 * HOUR < now).length}
             </div>
             <div style={{ fontSize: 12, color: '#6b6b6b' }}>send-by time already passed</div>
+          </div>
+          <div style={{ background: '#fff', border: '1px solid #e8e8e8', borderRadius: 12, padding: '12px 18px' }}>
+            <div style={{ fontSize: 22, fontWeight: 700, color: '#b45309' }}>{paidNoSlot.length}</div>
+            <div style={{ fontSize: 12, color: '#6b6b6b' }}>paid, no slot booked yet</div>
           </div>
         </div>
 
@@ -204,9 +209,15 @@ export default function AdminMockInterviews() {
                       </td>
                       <td style={td}>
                         {b.status === 'booked' && (
-                          <div style={{ display: 'flex', gap: 6 }}>
+                          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                             <button onClick={() => setStatus(b.id, 'completed')} disabled={busyId === b.id} style={btn}>Completed</button>
                             <button onClick={() => setStatus(b.id, 'no_show')} disabled={busyId === b.id} style={btn}>No-show</button>
+                            <button onClick={() => setStatus(b.id, 'cancelled')} disabled={busyId === b.id} style={btn}>Cancel</button>
+                          </div>
+                        )}
+                        {b.status === 'paid' && (
+                          <div style={{ fontSize: 11, color: '#b45309' }}>
+                            Paid, no slot booked yet
                           </div>
                         )}
                       </td>

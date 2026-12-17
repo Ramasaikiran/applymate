@@ -22,8 +22,12 @@ function isPlausiblePhone(raw: string): boolean {
 const ALLOWED_ORIGINS = new Set(['https://applymate.in'])
 function corsFor(req: Request) {
   const origin = req.headers.get('origin') ?? ''
+  // Only ever echo back an origin that's actually on the allowlist. A
+  // hardcoded fallback here would claim a different origin than the one
+  // that called us, which the browser enforces against and just turns
+  // into a confusing CORS failure instead of a clean 403.
   return {
-    'Access-Control-Allow-Origin': ALLOWED_ORIGINS.has(origin) ? origin : 'https://applymate.in',
+    'Access-Control-Allow-Origin': ALLOWED_ORIGINS.has(origin) ? origin : 'null',
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   }
 }
@@ -52,12 +56,20 @@ serve(async (req) => {
     const { data: { user }, error: authErr } = await supabase.auth.getUser(token!)
     if (authErr || !user) return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: cors })
 
-    const { data: allowed } = await supabase.rpc('check_rate_limit', {
+    const { data: allowed, error: rateErr } = await supabase.rpc('check_rate_limit', {
       p_identifier:    user.id,
       p_action:        'mock_interview_order',
       p_max_hits:      10,
       p_window_minutes: 60,
     })
+    // A failed RPC call is not the same as "rate limited" — don't mask
+    // a real server error behind a misleading 429.
+    if (rateErr) {
+      console.error('create-mock-interview-order: check_rate_limit failed', rateErr.message)
+      return new Response(JSON.stringify({ error: 'Could not start payment. Please try again.' }), {
+        status: 500, headers: cors,
+      })
+    }
     if (!allowed) {
       return new Response(JSON.stringify({ error: 'Too many payment attempts. Please wait and try again.' }), {
         status: 429, headers: cors,
