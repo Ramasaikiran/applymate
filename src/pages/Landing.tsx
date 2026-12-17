@@ -701,7 +701,8 @@ export default function Landing() {
    name: 'ApplyMate Mock Interview',
    description: 'A one-hour video mock interview over Google Meet with the ApplyMate team, plus feedback afterward.',
    offers: [
-     { '@type': 'Offer', price: '99', priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
+     { '@type': 'Offer', price: '99', priceCurrency: 'INR', availability: 'https://schema.org/InStock', areaServed: 'IN' },
+     { '@type': 'Offer', price: '10', priceCurrency: 'USD', availability: 'https://schema.org/InStock', description: 'Price outside India; plus a 5% processing fee at checkout.' },
    ],
  }) }} />
  <div style={{ border: '1px solid #e5e5e5', borderRadius: 20, padding: '40px 32px', background: 'var(--lp-surface-alt)',
@@ -725,7 +726,7 @@ export default function Landing() {
  ))}
  </ul>
  <p style={{ fontSize: 12, color: 'var(--lp-text-muted)', marginBottom: 0 }}>
- One-time, non-refundable.
+ One-time, non-refundable. Price shown for India — $10 outside India, plus a processing fee at checkout.
  </p>
  </div>
  <div style={{ flex: '0 0 auto', textAlign: 'center', background: 'var(--lp-bg)', border: '1px solid #e5e5e5',

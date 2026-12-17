@@ -9,6 +9,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -25,6 +26,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -38,6 +40,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -51,6 +54,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -64,6 +68,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -77,6 +82,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -90,6 +96,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -103,6 +110,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -116,6 +124,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -129,6 +138,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -142,6 +152,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -155,6 +166,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -168,6 +180,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -181,6 +194,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -194,6 +208,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -207,6 +222,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -220,6 +236,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password
@@ -233,6 +250,7 @@ Disallow: /onboarding
 Disallow: /subscription
 Disallow: /profile
 Disallow: /recruiter
+Disallow: /mock-interview
 Disallow: /auth/
 Disallow: /forgot-password
 Disallow: /reset-password

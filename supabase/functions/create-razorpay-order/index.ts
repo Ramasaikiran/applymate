@@ -61,7 +61,7 @@ const ALLOWED_ORIGINS = new Set(['https://applymate.in'])
 function corsFor(req: Request) {
   const origin = req.headers.get('origin') ?? ''
   return {
-    'Access-Control-Allow-Origin': ALLOWED_ORIGINS.has(origin) ? origin : 'https://applymate.in',
+    'Access-Control-Allow-Origin': ALLOWED_ORIGINS.has(origin) ? origin : 'null',
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   }
 }
@@ -86,12 +86,16 @@ serve(async (req) => {
     if (authErr || !user) return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: cors })
 
     // Rate limit: max 20 order attempts per user per hour
-    const { data: allowed } = await supabase.rpc('check_rate_limit', {
+    const { data: allowed, error: rateErr } = await supabase.rpc('check_rate_limit', {
       p_identifier:    user.id,
       p_action:        'payment_order',
       p_max_hits:      20,
       p_window_minutes: 60,
     })
+    if (rateErr) {
+      console.error('create-razorpay-order: check_rate_limit failed', rateErr.message)
+      return new Response(JSON.stringify({ error: 'Could not start payment. Please try again.' }), { status: 500, headers: cors })
+    }
     if (!allowed) {
       return new Response(JSON.stringify({ error: 'Too many payment attempts. Please wait and try again.' }), {
         status: 429, headers: cors,

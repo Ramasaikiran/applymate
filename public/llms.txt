@@ -52,6 +52,15 @@ Every country pays in its own currency. Outside India the numbers are identical 
 
 Eligible withdrawal refunds are prorated over the purchased plan length, less a processing fee of 2.5% of the original INR payment or 4% of the original international payment.
 
+## Mock Interview (standalone add-on, no subscription needed)
+
+A real one-hour video interview over Google Meet with the ApplyMate team, plus feedback afterward. One-time, non-refundable purchase; not part of any plan.
+
+- Price: ₹99 in India (+3% processing fee), $10 everywhere else (+5% processing fee)
+- After payment, the user picks any available slot themselves — ApplyMate does not assign a slot
+- The slot can be changed up to 24 hours before it starts
+- The Google Meet link is sent on WhatsApp 24 hours before the interview
+
 ## Key pages
 
 - [Homepage](https://applymate.in/)

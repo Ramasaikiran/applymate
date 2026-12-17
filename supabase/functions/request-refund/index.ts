@@ -5,7 +5,7 @@ const ALLOWED_ORIGINS = new Set(['https://applymate.in'])
 function corsFor(req: Request) {
   const origin = req.headers.get('origin') ?? ''
   return {
-    'Access-Control-Allow-Origin': ALLOWED_ORIGINS.has(origin) ? origin : 'https://applymate.in',
+    'Access-Control-Allow-Origin': ALLOWED_ORIGINS.has(origin) ? origin : 'null',
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   }
 }
@@ -36,12 +36,16 @@ serve(async (req) => {
     // Rate limit: max 5 refund attempts per user per hour — this hits
     // Razorpay's API and does DB writes on every call, so it's a request-
     // flooding target even though it's auth-gated.
-    const { data: allowed } = await supabase.rpc('check_rate_limit', {
+    const { data: allowed, error: rateErr } = await supabase.rpc('check_rate_limit', {
       p_identifier:    user.id,
       p_action:        'refund_request',
       p_max_hits:      5,
       p_window_minutes: 60,
     })
+    if (rateErr) {
+      console.error('request-refund: check_rate_limit failed', rateErr.message)
+      return new Response(JSON.stringify({ error: 'Could not process refund request. Please try again.' }), { status: 500, headers: corsHeaders })
+    }
     if (!allowed) {
       return new Response(JSON.stringify({ error: 'Too many refund attempts. Please wait and try again.' }),
         { status: 429, headers: corsHeaders })
