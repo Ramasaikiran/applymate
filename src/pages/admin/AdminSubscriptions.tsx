@@ -46,30 +46,39 @@ export default function AdminSubscriptions() {
   const shown = subs.filter(s => tab === 'active' ? isActive(s) && !isExpiring(s) : tab === 'expiring' ? isExpiring(s) : isExpired(s))
 
   async function act(s: SubRow, action: 'renew' | 'cancel' | 'extend' | 'upgrade') {
-    setBusyId(s.id)
+    setBusyId(s.id); setLoadErr(null)
     try {
+      const fail = (error: { message: string } | null) => { if (error) throw new Error(error.message) }
       if (action === 'cancel') {
-        await supabase.from('subscriptions').update({ status: 'cancelled' }).eq('id', s.id)
+        const { error } = await supabase.from('subscriptions').update({ status: 'cancelled' }).eq('id', s.id)
+        fail(error)
       }
       if (action === 'renew') {
         const newEnd = new Date(); newEnd.setDate(newEnd.getDate() + 30)
-        await supabase.from('subscriptions').update({
+        const { error } = await supabase.from('subscriptions').update({
           status: 'active', starts_at: new Date().toISOString(), ends_at: newEnd.toISOString(),
         }).eq('id', s.id)
-        await supabase.from('profiles').update({ account_status: 'active' }).eq('id', s.user_id)
+        fail(error)
+        const { error: pErr } = await supabase.from('profiles').update({ account_status: 'active' }).eq('id', s.user_id)
+        fail(pErr)
       }
       if (action === 'extend') {
         const base = s.ends_at && new Date(s.ends_at) > new Date() ? new Date(s.ends_at) : new Date()
         base.setDate(base.getDate() + 30)
-        await supabase.from('subscriptions').update({ status: 'active', ends_at: base.toISOString() }).eq('id', s.id)
-        await supabase.from('profiles').update({ account_status: 'active' }).eq('id', s.user_id)
+        const { error } = await supabase.from('subscriptions').update({ status: 'active', ends_at: base.toISOString() }).eq('id', s.id)
+        fail(error)
+        const { error: pErr } = await supabase.from('profiles').update({ account_status: 'active' }).eq('id', s.user_id)
+        fail(pErr)
       }
       if (action === 'upgrade') {
         const order: SubscriptionPlan[] = ['basic', 'pro', 'maxpro']
         const next = order[Math.min(order.indexOf(s.plan) + 1, order.length - 1)]
-        await supabase.from('subscriptions').update({ plan: next }).eq('id', s.id)
+        const { error } = await supabase.from('subscriptions').update({ plan: next }).eq('id', s.id)
+        fail(error)
       }
       await load()
+    } catch (e) {
+      setLoadErr(`Action failed: ${(e as Error).message}`)
     } finally {
       setBusyId(null)
     }

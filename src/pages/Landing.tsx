@@ -194,11 +194,11 @@ export default function Landing() {
  },
  {
  q: 'Do you offer a standalone mock interview?',
- a: "Yes. A one-hour video mock interview over Google Meet with our team, plus feedback afterward, for ₹99. Pay once, then pick a slot that works for you. You can change your slot up to 24 hours before it starts. We'll send the Meet link on WhatsApp.",
+ a: "Yes. A one-hour video mock interview over Google Meet with our team, plus feedback afterward. Pay once, then pick a slot that works for you. You can change your slot up to 24 hours before it starts. We'll send the Meet link on WhatsApp.",
  },
  {
  q: 'Do you offer a standalone resume review?',
- a: 'Yes. Our team reviews the resume on your profile line by line and emails written feedback, usually within 24-48 hours. It costs ₹99 in India or $10 elsewhere, plus a small non-refundable processing fee (3% India, 5% international). No subscription needed. It is a one-time payment.',
+ a: 'Yes. Our team reviews the resume on your profile line by line and emails written feedback, usually within 24-48 hours. No subscription needed. It is a one-time, non-refundable payment. The price is shown at checkout.',
  },
  ]
 
@@ -709,10 +709,6 @@ export default function Landing() {
    name: 'ApplyMate Mock Interview',
    description: 'A one-hour video mock interview over Google Meet with the ApplyMate team, plus feedback afterward.',
    image: 'https://applymate.in/logo-mark.png',
-   offers: [
-     { '@type': 'Offer', price: '10', priceCurrency: 'USD', availability: 'https://schema.org/InStock', priceValidUntil: '2027-12-31' },
-     { '@type': 'Offer', price: '99', priceCurrency: 'INR', availability: 'https://schema.org/InStock', priceValidUntil: '2027-12-31' },
-   ],
  }) }} />
  <div style={{ border: '1px solid #e5e5e5', borderRadius: 20, padding: '40px 32px', background: 'var(--lp-surface-alt)',
    display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'center', justifyContent: 'space-between' }}>
@@ -740,7 +736,6 @@ export default function Landing() {
  </div>
  <div style={{ flex: '0 0 auto', textAlign: 'center', background: 'var(--lp-bg)', border: '1px solid #e5e5e5',
    borderRadius: 16, padding: '28px 32px', minWidth: 220 }}>
- <p style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 36, color: 'var(--lp-text)', margin: '0 0 18px' }}>₹99</p>
  <button onClick={goMockInterview} style={{
  background: '#0f0f0f', color: '#fff', border: 'none', width: '100%',
  padding: '13px 16px', borderRadius: 10, fontSize: 14, fontWeight: 700,
@@ -759,10 +754,6 @@ export default function Landing() {
    description: 'The ApplyMate team reviews the resume on your profile line by line and sends written feedback, typically within 24-48 hours.',
    image: 'https://applymate.in/logo-mark.png',
    brand: { '@type': 'Brand', name: 'ApplyMate' },
-   offers: [
-     { '@type': 'Offer', price: '10', priceCurrency: 'USD', availability: 'https://schema.org/InStock', priceValidUntil: '2027-12-31', url: 'https://applymate.in/resume-review.html' },
-     { '@type': 'Offer', price: '99', priceCurrency: 'INR', availability: 'https://schema.org/InStock', priceValidUntil: '2027-12-31', url: 'https://applymate.in/resume-review.html' },
-   ],
  }) }} />
  <div style={{ border: '1px solid #e5e5e5', borderRadius: 20, padding: '40px 32px', background: 'var(--lp-surface-alt)',
    display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'center', justifyContent: 'space-between' }}>
@@ -790,8 +781,6 @@ export default function Landing() {
  </div>
  <div style={{ flex: '0 0 auto', textAlign: 'center', background: 'var(--lp-bg)', border: '1px solid #e5e5e5',
    borderRadius: 16, padding: '28px 32px', minWidth: 220 }}>
- <p style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 36, color: 'var(--lp-text)', margin: '0 0 4px' }}>₹99</p>
- <p style={{ fontSize: 12, color: 'var(--lp-text-muted)', margin: '0 0 18px' }}>$10 outside India</p>
  <button onClick={goResumeReview} style={{
  background: '#0f0f0f', color: '#fff', border: 'none', width: '100%',
  padding: '13px 16px', borderRadius: 10, fontSize: 14, fontWeight: 700,

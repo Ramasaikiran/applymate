@@ -77,6 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .from('subscriptions')
       .select('*')
       .eq('user_id', userId)
+      .in('status', ['active'])
       .order('ends_at', { ascending: false, nullsFirst: false })
       .limit(1)
       .maybeSingle()

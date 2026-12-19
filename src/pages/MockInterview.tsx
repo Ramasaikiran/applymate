@@ -101,15 +101,23 @@ export default function MockInterview() {
       if (!orderRes.ok) throw new Error(order.error || 'Could not start payment.')
 
       await openRazorpayCheckout(order, async (payment) => {
-        const verifyRes = await fetch(
-          `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/verify-mock-interview-payment`,
-          { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token}` },
-            body: JSON.stringify(payment) },
-        )
-        const result = await verifyRes.json()
-        if (!verifyRes.ok) { setErr(result.error || 'Payment verification failed.'); setPaying(false); return }
-        setPaying(false)
-        await load()
+        try {
+          // Fresh token: the modal may have been open long enough for the old one to expire.
+          const { data: { session: verifySession } } = await supabase.auth.getSession()
+          if (!verifySession) throw new Error('Session expired. Sign in again. If you were charged, your payment is safe: contact support with your payment ID.')
+          const verifyRes = await fetch(
+            `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/verify-mock-interview-payment`,
+            { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${verifySession.access_token}` },
+              body: JSON.stringify(payment) },
+          )
+          const result = await verifyRes.json().catch(() => ({}))
+          if (!verifyRes.ok) throw new Error(result.error || 'Payment verification failed.')
+        } catch (e) {
+          setErr(((e as Error).message || 'Payment verification failed.') + ' If you were charged, it will be activated automatically within a few minutes, or contact support@applymate.in.')
+        } finally {
+          setPaying(false)
+          await load()
+        }
       }, () => setPaying(false))
     } catch (e) {
       setErr((e as Error).message); setPaying(false)

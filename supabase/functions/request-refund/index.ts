@@ -139,9 +139,28 @@ serve(async (req) => {
       })
       razorpayData = await razorpayRes.json()
     } catch (netErr) {
-      // Network failure before we know the outcome: release the claim so it is not stuck.
-      await supabase.from('subscriptions').update({ status: 'active' }).eq('id', sub.id).eq('status', 'refund_processing')
+      // Network failure before we know the outcome. Razorpay may already have accepted the
+      // refund, so releasing the claim blindly could let a retry refund twice. Look first.
       console.error('request-refund: Razorpay call failed', String(netErr))
+      try {
+        const listRes = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(sub.razorpay_payment_id)}/refunds`, {
+          headers: { 'Authorization': `Basic ${btoa(`${keyId}:${keySecret}`)}` },
+        })
+        const list = await listRes.json()
+        const existing = listRes.ok ? (list.items ?? []).find((r: any) => r?.notes?.subscription_id === sub.id) : null
+        if (existing) {
+          // Refund went through. Keep the row out of 'active' so it cannot be refunded again;
+          // an admin reconciles refund_processing rows.
+          return new Response(JSON.stringify({ error: 'Your refund is being processed. Please contact support if it does not arrive.' }), { status: 202, headers: corsHeaders })
+        }
+        if (!listRes.ok) {
+          // Outcome unknown: leave the claim in place rather than risk a double refund.
+          return new Response(JSON.stringify({ error: 'We could not confirm your refund status. Please contact support before retrying.' }), { status: 502, headers: corsHeaders })
+        }
+      } catch {
+        return new Response(JSON.stringify({ error: 'We could not confirm your refund status. Please contact support before retrying.' }), { status: 502, headers: corsHeaders })
+      }
+      await supabase.from('subscriptions').update({ status: 'active' }).eq('id', sub.id).eq('status', 'refund_processing')
       return new Response(JSON.stringify({ error: 'Could not reach the payment provider. Please try again.' }), { status: 502, headers: corsHeaders })
     }
 

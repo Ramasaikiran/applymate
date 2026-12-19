@@ -145,6 +145,43 @@ serve(async (req) => {
       }
     }
 
+    // Resume review payments: same safety net. Without it, a customer who paid but
+    // whose browser never reached verify-resume-review-payment stays 'pending' forever.
+    if (event.event === 'payment.captured') {
+      const payment = event.payload?.payment?.entity
+      const orderId = payment?.order_id
+      if (orderId) {
+        const { data: review } = await supabase.from('resume_review_orders')
+          .select('*').eq('razorpay_order_id', orderId).maybeSingle()
+        if (review && review.status === 'pending') {
+          const matches = payment.status === 'captured'
+            && payment.amount === review.total_amount_minor
+            && payment.currency === review.currency
+            && !(payment.amount_refunded > 0)
+          if (!matches) {
+            console.error('webhook: resume review payment does not match order', review.id)
+          } else {
+            const { data: activated, error: reviewErr } = await supabase.from('resume_review_orders').update({
+              status: 'paid',
+              razorpay_payment_id: payment.id,
+              updated_at: new Date().toISOString(),
+            }).eq('id', review.id).eq('status', 'pending').select('id')
+            if (reviewErr) {
+              console.error('webhook: failed to activate resume review', reviewErr.message)
+              return new Response(JSON.stringify({ error: reviewErr.message }), { status: 500 })
+            }
+            if (activated && activated.length > 0) {
+              const { data: p } = await supabase.from('profiles').select('full_name').eq('id', review.user_id).maybeSingle()
+              await supabase.rpc('_notify_admins_resume_review', {
+                p_title: 'New resume review paid',
+                p_message: `${p?.full_name ?? 'A user'} paid for a resume review. Open it in the resume reviews queue.`,
+              })
+            }
+          }
+        }
+      }
+    }
+
     if (event.event === 'payment.failed') {
       const payment = event.payload?.payment?.entity
       const orderId = payment?.order_id

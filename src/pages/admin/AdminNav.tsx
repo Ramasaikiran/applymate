@@ -52,8 +52,8 @@ export default function AdminNav({ title }: { title?: string }) {
  }, [])
 
  return (
- <div style={{ height: 60, display: 'flex', alignItems: 'center', padding: '0 24px',
- background: '#0f0f0f', gap: 8, overflowX: 'auto' }}>
+ <div style={{ minHeight: 60, display: 'flex', alignItems: 'center', flexWrap: 'wrap', padding: '8px 24px',
+ background: '#0f0f0f', gap: 8 }}>
  <Link to="/admin" style={{ fontSize: 14, fontWeight: 600, color: '#fff', textDecoration: 'none',
  marginRight: 16, flexShrink: 0 }}>
  {title || 'Admin'}
