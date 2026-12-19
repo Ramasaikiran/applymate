@@ -124,6 +124,10 @@ export default function Landing() {
    track('cta_click', { location: 'landing_mock_interview' })
    navigate(session ? '/mock-interview' : '/sign-up')
  }
+ const goResumeReview = () => {
+   track('cta_click', { location: 'landing_resume_review' })
+   navigate(session ? '/resume-review' : '/sign-up')
+ }
 
  const COMPANIES = [
  { name: 'Nestack Technologies', logo: '/logos/nestack.webp' },
@@ -192,6 +196,10 @@ export default function Landing() {
  q: 'Do you offer a standalone mock interview?',
  a: "Yes. A one-hour video mock interview over Google Meet with our team, plus feedback afterward, for ₹99. Pay once, then pick a slot that works for you. You can change your slot up to 24 hours before it starts. We'll send the Meet link on WhatsApp.",
  },
+ {
+ q: 'Do you offer a standalone resume review?',
+ a: 'Yes. Our team reviews the resume on your profile line by line and emails written feedback, usually within 24-48 hours. It costs ₹99 in India or $10 elsewhere, plus a small non-refundable processing fee (3% India, 5% international). No subscription needed. It is a one-time payment.',
+ },
  ]
 
  return (
@@ -234,7 +242,7 @@ export default function Landing() {
  <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: '-0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>ApplyMate</span>
  </div>
  <div className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
- {[['How it works', 'how-it-works'], ['Pricing', 'pricing'], ['Mock Interview', 'mock-interview'], ['For recruiters', 'recruiters']].map(([label, id]) => (
+ {[['How it works', 'how-it-works'], ['Pricing', 'pricing'], ['Mock Interview', 'mock-interview'], ['Resume Review', 'resume-review'], ['For recruiters', 'recruiters']].map(([label, id]) => (
  <button key={id} onClick={() => scrollToId(id)} style={{ background: 'none', border: 'none', fontSize: 14,
  color: 'var(--lp-text-muted)', cursor: 'pointer', fontFamily: "'Inter',sans-serif", fontWeight: 500, padding: '8px 0' }}>{label}</button>
  ))}
@@ -743,6 +751,57 @@ export default function Landing() {
  </div>
  </section>
 
+ {/* ── RESUME REVIEW (low-commitment option, sits after Mock Interview) ── */}
+ <section id="resume-review" aria-labelledby="resume-review-title" style={{ maxWidth: 820, margin: '0 auto', padding: '0 24px 96px', scrollMarginTop: 72 }}>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+   '@context': 'https://schema.org', '@type': 'Product',
+   name: 'ApplyMate Resume Review',
+   description: 'The ApplyMate team reviews the resume on your profile line by line and sends written feedback, typically within 24-48 hours.',
+   image: 'https://applymate.in/logo-mark.png',
+   brand: { '@type': 'Brand', name: 'ApplyMate' },
+   offers: [
+     { '@type': 'Offer', price: '10', priceCurrency: 'USD', availability: 'https://schema.org/InStock', priceValidUntil: '2027-12-31', url: 'https://applymate.in/resume-review.html' },
+     { '@type': 'Offer', price: '99', priceCurrency: 'INR', availability: 'https://schema.org/InStock', priceValidUntil: '2027-12-31', url: 'https://applymate.in/resume-review.html' },
+   ],
+ }) }} />
+ <div style={{ border: '1px solid #e5e5e5', borderRadius: 20, padding: '40px 32px', background: 'var(--lp-surface-alt)',
+   display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'center', justifyContent: 'space-between' }}>
+ <div style={{ flex: '1 1 380px' }}>
+ <span style={{ fontSize: 11, fontWeight: 700, color: '#15803d', background: '#f0fdf4', border: '1px solid #bbf7d0',
+   borderRadius: 999, padding: '3px 10px' }}>No subscription needed</span>
+ <h2 id="resume-review-title" style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 32, fontWeight: 400,
+ color: 'var(--lp-text)', margin: '14px 0 10px', letterSpacing: '-0.02em' }}>
+ Is your resume getting you rejected?
+ </h2>
+ <p style={{ fontSize: 15, color: 'var(--lp-text-muted)', lineHeight: 1.6, marginBottom: 18, maxWidth: 440 }}>
+ Our team reads your resume line by line and sends written, role-specific feedback. Fix what recruiters skip before you apply anywhere.
+ </p>
+ <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px' }}>
+ {['Line-by-line written feedback on content, wording and structure', 'Optional annotated copy of your resume', 'Delivered by email, usually within 24-48 hours'].map(pt => (
+ <li key={pt} style={{ fontSize: 13.5, color: 'var(--lp-text-muted)', lineHeight: 1.5, marginBottom: 8, display: 'flex', gap: 8 }}>
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5" style={{ flexShrink: 0, marginTop: 3 }}><polyline points="20 6 9 17 4 12"/></svg>
+ {pt}
+ </li>
+ ))}
+ </ul>
+ <p style={{ fontSize: 12, color: 'var(--lp-text-muted)', marginBottom: 0 }}>
+ One-time, non-refundable. Reviews the resume currently on your profile. <a href="/resume-review.html" style={{ color: 'inherit', textDecoration: 'underline' }}>Details</a>
+ </p>
+ </div>
+ <div style={{ flex: '0 0 auto', textAlign: 'center', background: 'var(--lp-bg)', border: '1px solid #e5e5e5',
+   borderRadius: 16, padding: '28px 32px', minWidth: 220 }}>
+ <p style={{ fontFamily: "'Instrument Serif',Georgia,serif", fontSize: 36, color: 'var(--lp-text)', margin: '0 0 4px' }}>₹99</p>
+ <p style={{ fontSize: 12, color: 'var(--lp-text-muted)', margin: '0 0 18px' }}>$10 outside India</p>
+ <button onClick={goResumeReview} style={{
+ background: '#0f0f0f', color: '#fff', border: 'none', width: '100%',
+ padding: '13px 16px', borderRadius: 10, fontSize: 14, fontWeight: 700,
+ cursor: 'pointer', fontFamily: "'Inter',sans-serif" }}>
+ Get my resume reviewed →
+ </button>
+ </div>
+ </div>
+ </section>
+
  {/* ── FAQ ───────────────────────────────────────────────── */}
  <section style={{ background: 'var(--lp-bg)', padding: '96px 24px' }}>
  <div style={{ maxWidth: 680, margin: '0 auto' }}>
@@ -910,7 +969,7 @@ export default function Landing() {
  {/* LINK COLUMNS */}
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 32, padding: '40px 0 32px' }}>
  {[
- { title: 'Product', links: [['Pricing', '/pricing.html'], ['How it works', '/how-it-works.html'], ['FAQ', '/faq.html'], ['Compare', '/compare-ways-to-apply.html']] },
+ { title: 'Product', links: [['Pricing', '/pricing.html'], ['How it works', '/how-it-works.html'], ['FAQ', '/faq.html'], ['Compare', '/compare-ways-to-apply.html'], ['Resume review', '/resume-review.html']] },
  { title: 'Explore', links: [['India', '/job-application-service-india.html'], ['Countries', '/countries.html'], ['Status', '/status']] },
  { title: 'Company', links: [['About', '/about'], ['Contact', '/contact'], ['For recruiters', '/#recruiters']] },
  { title: 'Legal', links: [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refund policy', '/refund-policy']] },
