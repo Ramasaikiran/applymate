@@ -700,8 +700,10 @@ export default function Landing() {
    '@context': 'https://schema.org', '@type': 'Product',
    name: 'ApplyMate Mock Interview',
    description: 'A one-hour video mock interview over Google Meet with the ApplyMate team, plus feedback afterward.',
+   image: 'https://applymate.in/logo-mark.png',
    offers: [
-     { '@type': 'Offer', price: '99', priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
+     { '@type': 'Offer', price: '10', priceCurrency: 'USD', availability: 'https://schema.org/InStock', priceValidUntil: '2027-12-31' },
+     { '@type': 'Offer', price: '99', priceCurrency: 'INR', availability: 'https://schema.org/InStock', priceValidUntil: '2027-12-31' },
    ],
  }) }} />
  <div style={{ border: '1px solid #e5e5e5', borderRadius: 20, padding: '40px 32px', background: 'var(--lp-surface-alt)',
