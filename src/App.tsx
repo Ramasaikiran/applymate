@@ -17,6 +17,7 @@ const SignIn         = lazy(() => import('./pages/SignIn'))
 const SignUp         = lazy(() => import('./pages/SignUp'))
 const Subscription   = lazy(() => import('./pages/Subscription'))
 const MockInterview  = lazy(() => import('./pages/MockInterview'))
+const ResumeReview   = lazy(() => import('./pages/ResumeReview'))
 const About          = lazy(() => import('./pages/About'))
 const Contact        = lazy(() => import('./pages/Contact'))
 const Terms          = lazy(() => import('./pages/Terms'))
@@ -38,6 +39,7 @@ const RecruiterJobs = lazy(() => import('./pages/recruiter/RecruiterJobs'))
 const AdminHackathons     = lazy(() => import('./pages/admin/AdminHackathons'))
 const AdminSubscriptions  = lazy(() => import('./pages/admin/AdminSubscriptions'))
 const AdminMockInterviews = lazy(() => import('./pages/admin/AdminMockInterviews'))
+const AdminResumeReviews  = lazy(() => import('./pages/admin/AdminResumeReviews'))
 const AdminAnalytics      = lazy(() => import('./pages/admin/AdminAnalytics'))
 const AdminActivityLog    = lazy(() => import('./pages/admin/AdminActivityLog'))
 const AdminStatus         = lazy(() => import('./pages/admin/AdminStatus'))
@@ -62,6 +64,7 @@ export default function App() {
         <Route path="/auth/callback"   element={<AuthCallback />} />
         <Route path="/subscription"    element={<ProtectedRoute><Subscription /></ProtectedRoute>} />
         <Route path="/mock-interview"  element={<ProtectedRoute><MockInterview /></ProtectedRoute>} />
+        <Route path="/resume-review"   element={<ProtectedRoute><ResumeReview /></ProtectedRoute>} />
         <Route path="/onboarding"      element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
         <Route path="/dashboard"       element={<ProtectedRoute requireSub><Dashboard /></ProtectedRoute>} />
         <Route path="/profile"         element={<ProtectedRoute requireSub><Profile /></ProtectedRoute>} />
@@ -80,6 +83,7 @@ export default function App() {
         <Route path="/admin/hackathons" element={<AdminRoute><AdminHackathons /></AdminRoute>} />
         <Route path="/admin/subscriptions" element={<AdminRoute><AdminSubscriptions /></AdminRoute>} />
         <Route path="/admin/mock-interviews" element={<AdminRoute><AdminMockInterviews /></AdminRoute>} />
+        <Route path="/admin/resume-reviews" element={<AdminRoute><AdminResumeReviews /></AdminRoute>} />
         <Route path="/admin/analytics"     element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
         <Route path="/admin/activity"      element={<AdminRoute><AdminActivityLog /></AdminRoute>} />
  <Route path="/admin/status"        element={<AdminRoute><AdminStatus /></AdminRoute>} />

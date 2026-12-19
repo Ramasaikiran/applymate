@@ -12,6 +12,7 @@ const LINKS = [
  { to: '/admin/hackathons', label: 'Hackathons' },
  { to: '/admin/subscriptions',label: 'Subscriptions' },
  { to: '/admin/mock-interviews', label: 'Mock interviews' },
+ { to: '/admin/resume-reviews', label: 'Resume reviews' },
  { to: '/admin/analytics', label: 'Analytics' },
  { to: '/admin/activity', label: 'Activity log' },
  { to: '/admin/status', label: 'Status page' },
@@ -36,6 +37,20 @@ export default function AdminNav({ title }: { title?: string }) {
    return () => { alive = false; clearInterval(id) }
  }, [])
 
+ // Resume reviews paid for but not yet reviewed.
+ const [reviewsWaiting, setReviewsWaiting] = useState(0)
+ useEffect(() => {
+   let alive = true
+   const load = async () => {
+     const { count } = await supabase.from('resume_review_orders')
+       .select('id', { count: 'exact', head: true }).eq('status', 'paid')
+     if (alive) setReviewsWaiting(count ?? 0)
+   }
+   load()
+   const id = setInterval(load, 60000)
+   return () => { alive = false; clearInterval(id) }
+ }, [])
+
  return (
  <div style={{ height: 60, display: 'flex', alignItems: 'center', padding: '0 24px',
  background: '#0f0f0f', gap: 8, overflowX: 'auto' }}>
@@ -54,6 +69,10 @@ export default function AdminNav({ title }: { title?: string }) {
         {l.to === '/admin/mock-interviews' && mockWaiting > 0 && (
           <span style={{ marginLeft: 6, background: '#ef4444', color: '#fff', borderRadius: 999,
             padding: '1px 7px', fontSize: 11, fontWeight: 700 }}>{mockWaiting}</span>
+        )}
+        {l.to === '/admin/resume-reviews' && reviewsWaiting > 0 && (
+          <span style={{ marginLeft: 6, background: '#ef4444', color: '#fff', borderRadius: 999,
+            padding: '1px 7px', fontSize: 11, fontWeight: 700 }}>{reviewsWaiting}</span>
         )}
       </Link>
  ))}

@@ -1,5 +1,5 @@
-# ApplyMate serves job seekers in 13 countries (India, US, UK, Canada, Australia, New Zealand,
-# Singapore, Germany, France, Ireland, Netherlands, Spain, Italy). All search engines and AI
+# ApplyMate serves job seekers in 13 countries (US, UK, Canada, Australia, New Zealand,
+# Singapore, Germany, France, Ireland, Netherlands, Spain, Italy, India). All search engines and AI
 # assistants are welcome to read the public pages so ApplyMate can be cited with correct prices.
 # Machine-readable summary: https://applymate.in/llms.txt
 User-agent: *

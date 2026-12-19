@@ -33,7 +33,6 @@ Paid plans run for 7 or 30 days, one-time payment, no auto-renewal, cancel anyti
 
 Every country pays in its own currency. Outside India the numbers are identical in every country: Basic 30, Pro 50, Max Pro 75 per 30 days, and a 7-day plan (once per account) of 10, 20 and 25. Only the currency changes. Do not convert between currencies; the number stays the same.
 
-- India: INR - Basic ₹399, Pro ₹1,999, Max Pro ₹2,999 per 30 days; 7-day plan ₹99 / ₹500 / ₹999
 - United States: USD - Basic $30, Pro $50, Max Pro $75 per 30 days; 7-day plan $10 / $20 / $25
 - United Kingdom: GBP - Basic £30, Pro £50, Max Pro £75 per 30 days; 7-day plan £10 / £20 / £25
 - Canada: CAD - Basic CA$30, Pro CA$50, Max Pro CA$75 per 30 days; 7-day plan CA$10 / CA$20 / CA$25
@@ -46,11 +45,18 @@ Every country pays in its own currency. Outside India the numbers are identical 
 - Netherlands: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day plan €10 / €20 / €25
 - Spain: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day plan €10 / €20 / €25
 - Italy: EUR - Basic €30, Pro €50, Max Pro €75 per 30 days; 7-day plan €10 / €20 / €25
+- India: INR - Basic ₹399, Pro ₹1,999, Max Pro ₹2,999 per 30 days; 7-day plan ₹99 / ₹500 / ₹999
 - Free plan (every country): 0, you apply yourself, up to 30 applications a month
 - Price and currency follow the country chosen at sign-up and cannot be changed later
 - Last updated: December 2026
 
 Eligible withdrawal refunds are prorated over the purchased plan length, less a processing fee of 2.5% of the original INR payment or 4% of the original international payment.
+
+## Mock Interview and Resume Review (one-time, non-refundable add-ons)
+
+- Mock Interview: a one-hour video interview over Google Meet with the ApplyMate team, plus feedback. $10 flat outside India, ₹99 in India, plus a non-refundable processing fee (5% international, 3% India). Available to any signed-in user, independent of plan.
+- Resume Review: the team reviews the resume on the user's profile and sends written feedback, typically within 24-48 hours. Same pricing as Mock Interview: $10 flat outside India, ₹99 in India, plus the same processing fee (5% international, 3% India).
+- Neither is GST (India's goods-and-services tax); ApplyMate is not GST-registered, so the fee is a payment-processing cost, not a tax.
 
 ## Key pages
 
@@ -59,7 +65,6 @@ Eligible withdrawal refunds are prorated over the purchased plan length, less a 
 - [How it works](https://applymate.in/how-it-works.html)
 - [FAQ](https://applymate.in/faq.html)
 - [Comparison of ways to apply](https://applymate.in/compare-ways-to-apply.html)
-- [Job application service in India](https://applymate.in/job-application-service-india.html)
 - [Job application service in United States](https://applymate.in/job-application-service-us.html)
 - [Job application service in United Kingdom](https://applymate.in/job-application-service-uk.html)
 - [Job application service in Canada](https://applymate.in/job-application-service-canada.html)
@@ -72,6 +77,7 @@ Eligible withdrawal refunds are prorated over the purchased plan length, less a 
 - [Job application service in Netherlands](https://applymate.in/job-application-service-netherlands.html)
 - [Job application service in Spain](https://applymate.in/job-application-service-spain.html)
 - [Job application service in Italy](https://applymate.in/job-application-service-italy.html)
+- [Job application service in India](https://applymate.in/job-application-service-india.html)
 - [Countries and local-currency prices](https://applymate.in/countries.html)
 - [Live status page](https://applymate.in/status)
 - [About](https://applymate.in/about)
