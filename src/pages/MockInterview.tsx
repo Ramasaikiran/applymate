@@ -6,6 +6,7 @@ import { openRazorpayCheckout } from '../lib/razorpay'
 import { validateMobile, normalizeMobile, mobileHint, mobilePlaceholder } from '../lib/phone'
 import SlotCalendar from '../components/SlotCalendar'
 import { track } from '../lib/analytics'
+import { validMeetLink } from '../lib/sessionBooking'
 
 const EMAIL_RE = /^[a-z0-9._%+-]+@gmail\.com$/i
 
@@ -19,6 +20,8 @@ interface Booking {
   total_amount_minor: number
   status: 'pending' | 'paid' | 'booked' | 'completed' | 'cancelled' | 'no_show'
   reschedule_count: number
+  meet_link: string | null
+  contact_phone: string | null
 }
 
 function fmt(minor: number, currency: string) {
@@ -36,6 +39,7 @@ export default function MockInterview() {
   const [paying, setPaying] = useState(false)
   const [scheduling, setScheduling] = useState(false)
   const [rescheduling, setRescheduling] = useState(false)
+  const [loadErr, setLoadErr] = useState<string | null>(null)
   const [err, setErr] = useState<string | null>(null)
   const [contactEmail, setContactEmail] = useState('')
   const [contactPhone, setContactPhone] = useState('')
@@ -59,8 +63,10 @@ export default function MockInterview() {
   async function load() {
     if (!user) { setLoading(false); return }
     setLoading(true)
-    const { data: rows } = await supabase.from('mock_interview_bookings')
+    setLoadErr(null)
+    const { data: rows, error } = await supabase.from('mock_interview_bookings')
       .select('*').eq('user_id', user.id).order('created_at', { ascending: false })
+    if (error) { setLoadErr('Could not load your booking. Retry before making another payment.'); setLoading(false); return }
     // A paid/booked/finished booking always wins over a newer abandoned (pending) or
     // cancelled row. Otherwise treat the user as having no live booking.
     const live = ((rows ?? []) as Booking[]).find(r => ['paid', 'booked', 'completed', 'no_show'].includes(r.status)) ?? null
@@ -172,8 +178,10 @@ export default function MockInterview() {
 
         {err && <p style={{ color: '#b91c1c', fontSize: 13, marginBottom: 16 }}>{err}</p>}
 
+        {loadErr && <div role="alert"><p>{loadErr}</p><button onClick={load}>Retry</button></div>}
+
         {/* No live booking (none, cancelled, or an abandoned pending order): show pay screen */}
-        {(!booking || booking.status === 'cancelled' || booking.status === 'pending') && (
+        {!loadErr && (!booking || booking.status === 'cancelled' || booking.status === 'pending') && (
           <>
             <div style={{ background: '#f7f7f7', borderRadius: 12, padding: 18, marginBottom: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, marginBottom: 8 }}>
@@ -225,10 +233,10 @@ export default function MockInterview() {
         )}
 
         {/* Paid, needs a slot (first booking, or rescheduling an existing one) */}
-        {booking && (booking.status === 'paid' || (booking.status === 'booked' && rescheduling)) && (
+        {!loadErr && booking && (booking.status === 'paid' || (booking.status === 'booked' && rescheduling)) && (
           <>
             <p style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>
-              {booking.status === 'paid' ? 'Pick any date and time that suits you' : 'Pick a new date and time'}
+              {booking.status === 'paid' ? 'Payment received — choose your date and time' : 'Pick a new date and time'}
             </p>
             <p style={{ fontSize: 12.5, color: '#9ca3af', marginBottom: 14 }}>
               Choose a time at least 24 hours from now. We'll send your Google Meet link on WhatsApp 24 hours before.
@@ -249,7 +257,7 @@ export default function MockInterview() {
         )}
 
         {/* Booked and not currently rescheduling */}
-        {booking && booking.status === 'booked' && !rescheduling && (
+        {!loadErr && booking && booking.status === 'booked' && !rescheduling && (
           <>
             <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, padding: 18, marginBottom: 16 }}>
               <p style={{ fontSize: 13, color: '#166534', fontWeight: 600, marginBottom: 4 }}>Slot confirmed</p>
@@ -260,6 +268,10 @@ export default function MockInterview() {
             <p style={{ fontSize: 13, color: '#6b6b6b', marginBottom: 16 }}>
               We'll send your Google Meet link on WhatsApp 24 hours before the interview.
             </p>
+            {booking.contact_phone && <p style={{ fontSize: 13, marginBottom: 12 }}>WhatsApp: {booking.contact_phone}</p>}
+            {booking.meet_link && validMeetLink(booking.meet_link) && <p style={{ marginBottom: 16 }}>
+              <a href={booking.meet_link} target="_blank" rel="noopener noreferrer">Join Google Meet</a>
+            </p>}
             {canReschedule ? (
               <button onClick={() => setRescheduling(true)} style={{
                 width: '100%', height: 44, background: '#fff', color: '#0f0f0f', border: '1px solid #e5e5e5', borderRadius: 12,

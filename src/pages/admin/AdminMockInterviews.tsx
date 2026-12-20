@@ -148,6 +148,8 @@ export default function AdminMockInterviews() {
           </div>
         </div>
 
+        <p style={{ fontSize: 12, color: '#6b6b6b', marginBottom: 12 }}>Save the Meet link, open the WhatsApp message, press Send in WhatsApp, then mark it sent here.</p>
+        <button onClick={load} disabled={loading} style={{ ...btn, marginBottom: 12 }}>Refresh bookings</button>
         <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 12 }}>Bookings</h2>
         <label style={{ fontSize: 12, color: '#6b6b6b', display: 'block', marginBottom: 8 }}>
           <input type="checkbox" checked={showAll} onChange={e => setShowAll(e.target.checked)} /> Show unpaid (pending) orders
@@ -213,7 +215,7 @@ export default function AdminMockInterviews() {
                             <div style={{ display: 'flex', gap: 6, marginTop: 6, flexWrap: 'wrap' }}>
                               {wa
                                 ? <a href={wa} target="_blank" rel="noopener noreferrer"
-                                    style={{ ...btn, background: '#25d366', color: '#fff', border: 'none', textDecoration: 'none' }}>Send on WhatsApp</a>
+                                    style={{ ...btn, background: '#25d366', color: '#fff', border: 'none', textDecoration: 'none' }}>Open WhatsApp message</a>
                                 : <span style={{ fontSize: 11, color: '#9ca3af' }}>{digits ? 'Save the Meet link to enable WhatsApp' : 'No phone number'}</span>}
                               {!b.meet_link_sent && <button onClick={() => markSent(b)} disabled={busyId === b.id || !b.meet_link} style={btn}>Mark sent</button>}
                             </div>
