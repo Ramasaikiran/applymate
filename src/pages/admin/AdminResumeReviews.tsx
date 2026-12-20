@@ -94,7 +94,8 @@ export default function AdminResumeReviews() {
     }
   }
 
-  const visible = showAll ? orders : orders.filter(o => o.status !== 'cancelled')
+  const now = Date.now()
+  const visible = showAll ? orders : orders.filter(o => o.status === 'paid' || o.status === 'reviewed')
 
   return (
     <div style={{ minHeight: '100vh', background: '#fafafa', fontFamily: "'Inter',sans-serif" }}>
@@ -104,7 +105,7 @@ export default function AdminResumeReviews() {
           <h1 style={{ fontSize: 20, fontWeight: 700 }}>Resume reviews</h1>
           <label style={{ fontSize: 13, color: '#6b6b6b', display: 'flex', alignItems: 'center', gap: 6 }}>
             <input type="checkbox" checked={showAll} onChange={e => setShowAll(e.target.checked)} />
-            Show cancelled
+            Show unpaid &amp; cancelled
           </label>
         </div>
 
@@ -142,7 +143,7 @@ export default function AdminResumeReviews() {
 
                 <AdminReviewSchedule order={o} onSaved={load} />
 
-                {o.status === 'paid' && (
+                {o.status === 'paid' && o.slot_start && new Date(o.slot_start).getTime() <= now && (
                   <>
                     <textarea value={notes[o.id] ?? ''} onChange={e => setNotes(p => ({ ...p, [o.id]: e.target.value }))}
                       placeholder="Session notes / key takeaways (shown to the candidate after the live session)" rows={3} style={{
@@ -163,6 +164,12 @@ export default function AdminResumeReviews() {
                     </div>
                     {rowErr[o.id] && <p style={{ fontSize: 12, color: '#dc2626', marginTop: 6 }}>{rowErr[o.id]}</p>}
                   </>
+                )}
+
+                {o.status === 'paid' && o.slot_start && new Date(o.slot_start).getTime() > now && (
+                  <p style={{ fontSize: 12, color: '#6b6b6b' }}>
+                    Session notes and completion unlock once the scheduled session time has arrived.
+                  </p>
                 )}
 
                 {o.status === 'reviewed' && (

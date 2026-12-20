@@ -223,11 +223,14 @@ export default function AdminMockInterviews() {
                         )}
                       </td>
                       <td style={td}>
-                        {b.status === 'booked' && (
+                        {b.status === 'booked' && isPast && (
                           <div style={{ display: 'flex', gap: 6 }}>
                             <button onClick={() => setStatus(b.id, 'completed')} disabled={busyId === b.id} style={btn}>Completed</button>
                             <button onClick={() => setStatus(b.id, 'no_show')} disabled={busyId === b.id} style={btn}>No-show</button>
                           </div>
+                        )}
+                        {b.status === 'booked' && !isPast && (
+                          <span style={{ fontSize: 12, color: '#9ca3af' }}>Available after session time</span>
                         )}
                         {b.status !== 'booked' && rowErr[b.id] && <div style={{ color: '#b91c1c', fontSize: 11 }}>{rowErr[b.id]}</div>}
                       </td>
