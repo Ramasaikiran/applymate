@@ -89,8 +89,6 @@ function ProgressBar({ step, total }: { step: number; total: number }) {
 const ROLES = ['SDE / Software Engineer','Frontend Engineer','Backend Engineer','Full Stack Engineer',
  'ML / AI Engineer','Data Scientist','Data Analyst','Other']
 
-// All countries we price for, plus UAE (kept so existing profiles still match) and Other.
-const COUNTRIES = [...PRICING_COUNTRIES.map(c => c.name), 'UAE', 'Other']
 // ── Draft persistence ───────────────────────────────────────────
 // Mobile browsers can fully reload a backgrounded tab (e.g. after the OS
 // file picker opens for resume upload), wiping all React state. Persisting
@@ -107,7 +105,7 @@ const RESUME_INFLIGHT_STALE_MS = 10 * 60 * 1000
 interface OnboardingDraft {
  step: number; role: UserType | null
  firstName: string; lastName: string; mobile: string
- country: string; address: string; roleInts: string[]; otherRole: string; passoutYear: string
+ country: string; roleInts: string[]; otherRole: string; passoutYear: string
  resumePath: string | null; resumeName: string | null
  details: CandidateDetails
 }
@@ -156,8 +154,16 @@ export default function Onboarding() {
  const [firstName, setFirstName] = useState(draft.firstName ?? '')
  const [lastName, setLastName] = useState(draft.lastName ?? '')
  const [mobile, setMobile] = useState(draft.mobile ?? '')
+ // Country was already collected at signup (profiles.pricing_country) —
+ // carry it over silently instead of asking again here. Kept as internal
+ // state (not shown) because mobile placeholder/hint/validation and the
+ // profiles.country column still key off it.
  const [country, setCountry] = useState(draft.country ?? '')
- const [address, setAddress] = useState(draft.address ?? '')
+ useEffect(() => {
+ if (country || !profile?.pricing_country) return
+ const match = PRICING_COUNTRIES.find(c => c.code === profile.pricing_country)
+ if (match) setCountry(match.name)
+ }, [profile, country])
  const [roleInts, setRoleInts] = useState<string[]>(draft.roleInts ?? [])
  const [otherRole, setOtherRole] = useState(draft.otherRole ?? '')
  const [passoutYear, setPassoutYear] = useState(draft.passoutYear ?? '')
@@ -197,11 +203,11 @@ export default function Onboarding() {
  // ── Persist draft on every relevant change ──────────────────────
  useEffect(() => {
  const d: OnboardingDraft = {
- step, role, firstName, lastName, mobile, country, address,
+ step, role, firstName, lastName, mobile, country,
  roleInts, otherRole, passoutYear, resumePath, resumeName, details,
  }
  try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)) } catch { /* noop */ }
- }, [step, role, firstName, lastName, mobile, country, address,
+ }, [step, role, firstName, lastName, mobile, country,
  roleInts, otherRole, passoutYear, resumePath, resumeName, details])
 
  async function handleResumeSelect(file: File | null) {
@@ -270,7 +276,6 @@ export default function Onboarding() {
  if (!lastName.trim()) errs.lastName = 'Required'
  { const mErr = validateMobile(mobile, country); if (mErr) errs.mobile = mErr }
  if (roleInts.length === 0) errs.roleInts = 'Select at least one role'
- if (!country.trim()) errs.country = 'Select your country'
  if (role === 'student' && !passoutYear.trim()) errs.passoutYear = 'Required'
  Object.assign(errs, validateDetails(role, details))
  setErrors(errs)
@@ -315,7 +320,6 @@ export default function Onboarding() {
  full_name: `${firstName.trim()} ${lastName.trim()}`,
  mobile_number: normalizeMobile(mobile, country),
  country,
- address: address.trim() || null,
  role_interests: roleInts.includes('Other') && otherRole.trim()
  ? roleInts.filter(r => r !== 'Other').concat(otherRole.trim())
  : roleInts,
@@ -499,20 +503,6 @@ export default function Onboarding() {
  placeholder={mobilePlaceholder(country)} />
  {!errors.mobile && <span style={{ display: 'block', fontSize: 12, color: '#9b9b9b', marginTop: 4 }}>{mobileHint(country)}</span>}
  </Field>
-
- <div style={grid2}>
- <Field label="Country" error={errors.country}>
- <select value={country} onChange={e => { setCountry(e.target.value); setErrors(p => ({...p, country:''})) }}
- style={{ ...inp(errors.country), appearance: 'none' as const }}>
- <option value="">Select country</option>
-            {COUNTRIES.map(c => <option key={c}>{c}</option>)}
- </select>
- </Field>
- <Field label="City / Address">
- <input style={inp()} value={address} onChange={e => setAddress(e.target.value)}
- placeholder="Hyderabad, Telangana" />
- </Field>
- </div>
 
  {role === 'student' && (
  <Field label="Passed out year" error={errors.passoutYear}>
