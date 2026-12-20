@@ -704,12 +704,6 @@ export default function Landing() {
 
  {/* ── MOCK INTERVIEW (low-commitment option for people not ready for a plan) ── */}
  <section id="mock-interview" style={{ maxWidth: 820, margin: '0 auto', padding: '0 24px 96px', scrollMarginTop: 72 }}>
- <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-   '@context': 'https://schema.org', '@type': 'Product',
-   name: 'ApplyMate Mock Interview',
-   description: 'A one-hour video mock interview over Google Meet with the ApplyMate team, plus feedback afterward.',
-   image: 'https://applymate.in/logo-mark.png',
- }) }} />
  <div style={{ border: '1px solid #e5e5e5', borderRadius: 20, padding: '40px 32px', background: 'var(--lp-surface-alt)',
    display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'center', justifyContent: 'space-between' }}>
  <div style={{ flex: '1 1 380px' }}>
@@ -748,13 +742,6 @@ export default function Landing() {
 
  {/* ── RESUME REVIEW (low-commitment option, sits after Mock Interview) ── */}
  <section id="resume-review" aria-labelledby="resume-review-title" style={{ maxWidth: 820, margin: '0 auto', padding: '0 24px 96px', scrollMarginTop: 72 }}>
- <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-   '@context': 'https://schema.org', '@type': 'Product',
-   name: 'ApplyMate Resume Review',
-   description: 'The ApplyMate team reviews the resume on your profile line by line and sends written feedback, typically within 24-48 hours.',
-   image: 'https://applymate.in/logo-mark.png',
-   brand: { '@type': 'Brand', name: 'ApplyMate' },
- }) }} />
  <div style={{ border: '1px solid #e5e5e5', borderRadius: 20, padding: '40px 32px', background: 'var(--lp-surface-alt)',
    display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'center', justifyContent: 'space-between' }}>
  <div style={{ flex: '1 1 380px' }}>
