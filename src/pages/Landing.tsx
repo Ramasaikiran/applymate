@@ -198,7 +198,7 @@ export default function Landing() {
  },
  {
  q: 'Do you offer a standalone resume review?',
- a: 'Yes. Our team reviews the resume on your profile line by line and emails written feedback, usually within 24-48 hours. No subscription needed. It is a one-time, non-refundable payment. The price is shown at checkout.',
+ a: 'Yes. It is a live 1:1 session: our team goes through the resume on your profile with you, and contacts you by email to schedule it after payment. No subscription needed. It is a one-time, non-refundable payment. The price is shown at checkout.',
  },
  ]
 
@@ -752,10 +752,10 @@ export default function Landing() {
  Is your resume getting you rejected?
  </h2>
  <p style={{ fontSize: 15, color: 'var(--lp-text-muted)', lineHeight: 1.6, marginBottom: 18, maxWidth: 440 }}>
- Our team reads your resume line by line and sends written, role-specific feedback. Fix what recruiters skip before you apply anywhere.
+ Get a live 1:1 session with our team. We go through your resume together and fix what recruiters skip before you apply anywhere.
  </p>
  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px' }}>
- {['Line-by-line written feedback on content, wording and structure', 'Optional annotated copy of your resume', 'Delivered by email, usually within 24-48 hours'].map(pt => (
+ {['A live 1:1 session with our team', 'We go through content, wording and structure together', 'We email you to schedule it after payment'].map(pt => (
  <li key={pt} style={{ fontSize: 13.5, color: 'var(--lp-text-muted)', lineHeight: 1.5, marginBottom: 8, display: 'flex', gap: 8 }}>
  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5" style={{ flexShrink: 0, marginTop: 3 }}><polyline points="20 6 9 17 4 12"/></svg>
  {pt}
@@ -772,7 +772,7 @@ export default function Landing() {
  background: '#0f0f0f', color: '#fff', border: 'none', width: '100%',
  padding: '13px 16px', borderRadius: 10, fontSize: 14, fontWeight: 700,
  cursor: 'pointer', fontFamily: "'Inter',sans-serif" }}>
- Get my resume reviewed →
+ Book my live resume review →
  </button>
  </div>
  </div>

@@ -67,7 +67,7 @@ export default function AdminResumeReviews() {
 
   async function complete(o: Order, feedbackFilePath: string | null) {
     const text = (notes[o.id] ?? '').trim()
-    if (!text) { setRowErr(p => ({ ...p, [o.id]: 'Enter feedback notes first.' })); return }
+    if (!text) { setRowErr(p => ({ ...p, [o.id]: 'Enter session notes first.' })); return }
     setBusyId(o.id); setRowErr(p => ({ ...p, [o.id]: '' }))
     const { error } = await supabase.rpc('admin_complete_resume_review', {
       p_order_id: o.id, p_feedback_notes: text, p_feedback_file_url: feedbackFilePath,
@@ -136,7 +136,7 @@ export default function AdminResumeReviews() {
                 {o.status === 'paid' && (
                   <>
                     <textarea value={notes[o.id] ?? ''} onChange={e => setNotes(p => ({ ...p, [o.id]: e.target.value }))}
-                      placeholder="Feedback notes (sent to the candidate)" rows={3} style={{
+                      placeholder="Session notes / key takeaways (shown to the candidate after the live session)" rows={3} style={{
                         width: '100%', padding: '8px 10px', borderRadius: 8, fontSize: 13,
                         border: '1px solid #e5e5e5', marginBottom: 8, fontFamily: "'Inter',sans-serif",
                       }} />

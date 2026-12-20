@@ -101,7 +101,7 @@ export default function ResumeReview() {
           Resume Review
         </h1>
         <p style={{ fontSize: 14, color: '#6b6b6b', marginBottom: 20 }}>
-          Our team reviews the resume on your profile line by line and sends written feedback.
+          A live 1:1 session with our team. We go through the resume on your profile together.
         </p>
 
         {err && <p style={{ color: '#b91c1c', fontSize: 13, marginBottom: 16 }}>{err}</p>}
@@ -123,7 +123,7 @@ export default function ResumeReview() {
               </div>
             </div>
             <div style={{ marginBottom: 16 }}>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Email for feedback</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Email to schedule your session</label>
               <input type="email" value={contactEmail} onChange={e => setContactEmail(e.target.value)}
                 placeholder="you@example.com" style={{
                   width: '100%', padding: '10px 12px', borderRadius: 8, fontSize: 14, border: '1px solid #e5e5e5',
@@ -131,8 +131,8 @@ export default function ResumeReview() {
             </div>
             <p style={{ fontSize: 12, color: '#b5b5b5', marginBottom: 20 }}>
               This is a non-refundable, one-time purchase. We review the resume currently on your
-              profile — upload the version you want reviewed there first. Feedback typically arrives
-              within 24-48 hours by email.
+              profile — upload the version you want reviewed there first. After payment, our team
+              contacts you by email to schedule your live session.
             </p>
             <button onClick={pay} disabled={paying || !profile?.pricing_country} style={{
               width: '100%', height: 48, background: '#0f0f0f', color: '#fff', border: 'none', borderRadius: 12,
@@ -147,7 +147,7 @@ export default function ResumeReview() {
           <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 12, padding: 18 }}>
             <p style={{ fontSize: 13, color: '#92400e', fontWeight: 600, marginBottom: 4 }}>Payment received</p>
             <p style={{ fontSize: 13, color: '#6b6b6b' }}>
-              Our team is reviewing your resume. Feedback usually arrives within 24-48 hours by email.
+              Our team will contact you by email to schedule your live 1:1 session.
             </p>
           </div>
         )}
@@ -155,7 +155,7 @@ export default function ResumeReview() {
         {order && order.status === 'reviewed' && (
           <>
             <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, padding: 18, marginBottom: 16 }}>
-              <p style={{ fontSize: 13, color: '#166534', fontWeight: 600, marginBottom: 8 }}>Feedback is ready</p>
+              <p style={{ fontSize: 13, color: '#166534', fontWeight: 600, marginBottom: 8 }}>Session complete</p>
               <p style={{ fontSize: 14, whiteSpace: 'pre-wrap' }}>{order.feedback_notes}</p>
             </div>
             {order.feedback_file_url && (
@@ -166,7 +166,7 @@ export default function ResumeReview() {
                 width: '100%', height: 44, background: '#fff', color: '#0f0f0f', border: '1px solid #e5e5e5',
                 borderRadius: 12, fontSize: 14, fontWeight: 600, cursor: 'pointer',
               }}>
-                Download annotated resume
+                Download resume notes
               </button>
             )}
           </>
