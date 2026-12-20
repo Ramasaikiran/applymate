@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { isSessionTime } from '../lib/sessionHours'
 
 // Free-choice booking calendar. The user picks ANY day and time between
 // `minStart` and `maxStart` (in their own time zone, 30-minute steps).
@@ -25,8 +26,15 @@ export default function SlotCalendar({ minStart, maxStart, busy, confirmLabel, o
   const [day, setDay] = useState<Date | null>(null)
   const [picked, setPicked] = useState<Date | null>(null)
 
-  const dayAllowed = (d: Date) =>
-    new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 45) >= minStart && startOfDay(d) <= maxStart
+  // A day is pickable only if at least one session time on it is inside the allowed window.
+  const dayAllowed = (d: Date) => {
+    if (new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 45) < minStart || startOfDay(d) > maxStart) return false
+    for (let h = 0; h < 24; h++) for (const m of [0, 30]) {
+      const t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m)
+      if (t >= minStart && t <= maxStart && isSessionTime(t)) return true
+    }
+    return false
+  }
 
   const cells: (Date | null)[] = []
   const first = new Date(view.getFullYear(), view.getMonth(), 1)
@@ -37,7 +45,8 @@ export default function SlotCalendar({ minStart, maxStart, busy, confirmLabel, o
   const times: Date[] = []
   if (day) {
     for (let h = 0; h < 24; h++) for (const m of [0, 30]) {
-      times.push(new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m))
+      const t = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m)
+      if (isSessionTime(t)) times.push(t)
     }
   }
 
@@ -104,7 +113,9 @@ export default function SlotCalendar({ minStart, maxStart, busy, confirmLabel, o
         </div>
       )}
 
-      {tz && <p style={{ fontSize: 12, color: '#9ca3af', marginTop: 12 }}>Times are in your time zone: {tz}</p>}
+      <p style={{ fontSize: 12, color: '#9ca3af', marginTop: 12 }}>
+        Sessions run Monday to Saturday, 10 AM to 8 PM IST.{tz ? ` Times shown in your time zone: ${tz}.` : ''}
+      </p>
       <button type="button" disabled={!picked || busy} onClick={() => picked && onConfirm(picked)}
         style={{ width: '100%', height: 46, marginTop: 14, background: '#0f0f0f', color: '#fff', border: 'none', borderRadius: 12,
           fontSize: 14.5, fontWeight: 600, cursor: picked && !busy ? 'pointer' : 'default', opacity: picked && !busy ? 1 : 0.4 }}>
