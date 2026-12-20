@@ -102,7 +102,9 @@ export default function AdminUsers() {
  || (subFilter === 'expired' && !u.sub_active && u.sub_plan)
  || (subFilter === 'none' && !u.sub_plan)
 
- return matchesSearch && matchesRole && matchesSub
+ // A pending deletion request needs admin action regardless of the
+ // user's subscription state — never let the subscription filter hide it.
+ return matchesSearch && matchesRole && (matchesSub || u.deletion_pending)
  })
 
  const inp: React.CSSProperties = {
