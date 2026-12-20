@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { uploadResumeWithProgress } from '../../lib/uploadResume'
 import AdminNav from './AdminNav'
+import AdminReviewSchedule from '../../components/AdminReviewSchedule'
+import { type ReviewSchedule } from '../../lib/sessionBooking'
 
-interface Order {
+interface Order extends ReviewSchedule {
   id: string
   user_id: string
   resume_url: string | null
@@ -53,6 +55,9 @@ export default function AdminResumeReviews() {
     merged.sort((a, b) => {
       if (a.status === 'paid' && b.status !== 'paid') return -1
       if (b.status === 'paid' && a.status !== 'paid') return 1
+      if (a.status === 'paid' && b.status === 'paid' && (a.slot_start || b.slot_start)) {
+        return (a.slot_start ? new Date(a.slot_start).getTime() : Infinity) - (b.slot_start ? new Date(b.slot_start).getTime() : Infinity)
+      }
       return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
     })
     setOrders(merged)
@@ -103,6 +108,8 @@ export default function AdminResumeReviews() {
           </label>
         </div>
 
+        <p style={{ fontSize: 13, color: '#6b6b6b', marginBottom: 16 }}>Send each scheduled review’s Google Meet link on WhatsApp at least 24 hours before the selected time. Scheduled reviews appear first, earliest first.</p>
+        <button onClick={load} disabled={loading} style={{ marginBottom: 16 }}>Refresh bookings</button>
         {loadErr && <p style={{ color: '#b91c1c', fontSize: 13 }}>{loadErr}</p>}
         {loading ? <p style={{ fontSize: 13, color: '#9ca3af' }}>Loading…</p> : visible.length === 0 ? (
           <p style={{ fontSize: 13, color: '#9ca3af' }}>No resume reviews yet.</p>
@@ -132,6 +139,8 @@ export default function AdminResumeReviews() {
                     View submitted resume
                   </button>
                 )}
+
+                <AdminReviewSchedule order={o} onSaved={load} />
 
                 {o.status === 'paid' && (
                   <>
