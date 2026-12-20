@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { isChunkLoadError, reloadOnceForNewDeploy } from '../lib/chunkReload'
 
 export default class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null }
@@ -9,6 +10,7 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, { 
 
   componentDidCatch(error: Error, info: { componentStack: string }) {
     console.error('App crashed:', error, info.componentStack)
+    if (isChunkLoadError(error.message)) reloadOnceForNewDeploy()
   }
 
   render() {

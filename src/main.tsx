@@ -8,6 +8,13 @@ import ErrorBoundary from './components/ErrorBoundary'
 const DebugConsole = lazy(() => import('./components/DebugConsole'))
 const debugOn = new URLSearchParams(window.location.search).get('debug') === '1'
 import './index.css'
+import { reloadOnceForNewDeploy } from './lib/chunkReload'
+
+// Vite fires this when a lazy chunk or its CSS fails to load (usually: new deploy).
+window.addEventListener('vite:preloadError', (e) => {
+  e.preventDefault()
+  reloadOnceForNewDeploy()
+})
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
