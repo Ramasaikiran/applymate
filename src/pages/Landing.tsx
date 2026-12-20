@@ -149,56 +149,28 @@ export default function Landing() {
  a: 'Your free account gives you a matched job feed and lets you save and track up to 30 applications a month. You submit the applications yourself. No card is required to create your account.',
  },
  {
- q: 'What happens after I register?',
- a: 'Verify your email if you register with email, complete your profile and add your resume, then choose your plan. Free and Basic users apply themselves. On Pro and Max Pro, our team applies on your behalf and you track progress in your dashboard.',
+ q: 'How much does it cost?',
+ a: 'There is a free plan where you apply yourself. For 30 days in India: Basic ₹399, Pro ₹1,999, Max Pro ₹2,999. In every other supported country you pay 30, 50 and 75 in your own currency, for example $30, $50 and $75 in the US or £30, £50 and £75 in the UK. A 7-day plan is available once per account (₹99 / ₹500 / ₹999 in India, 10 / 20 / 25 elsewhere).',
+ },
+ {
+ q: 'Is this a bot? Do you need my passwords?',
+ a: "No bots and no bulk-apply tools. On Pro and Max Pro, ApplyMate's team applies for you through official company career portals, and every application is checked against your skills, industry and experience first. We never ask for your job-portal or email passwords. You share only your profile and resume.",
+ },
+ {
+ q: 'How many applications per day, and are they tailored?',
+ a: 'Our target is 8–10 applications a day once your profile is active. It is a target, not a guarantee. The real number depends on how many suitable, open jobs match your profile. Every application is tailored to the job description, with a cover letter written for that company. We never apply to unsuitable jobs just to hit a number.',
  },
  {
  q: 'Will you guarantee an interview or a job?',
  a: 'We cannot guarantee interviews or offers. Employers make hiring decisions. Our service finds relevant opportunities and, on Pro and Max Pro, handles applications for you.',
  },
  {
- q: 'How much does it cost?',
- a: 'There is a free plan where you apply yourself. For 30 days in India: Basic ₹399, Pro ₹1,999, Max Pro ₹2,999. In every other supported country you pay 30, 50 and 75 in your own currency, for example $30, $50 and $75 in the US or £30, £50 and £75 in the UK. A 7-day plan is available once per account (₹99 / ₹500 / ₹999 in India, 10 / 20 / 25 elsewhere).',
+ q: 'Can I cancel or get a refund?',
+ a: 'Yes. There is no auto-renewal and no lock-in. Plans are one-time payments. Want out early? We refund unused days, minus a processing fee of 2.5% of the original INR payment or 4% of the original international payment. If you land a job offer on your plan, we keep applying for an even better one and unused days are not refunded. The full terms are on our refund policy page.',
  },
  {
- q: 'Is this a bot or auto-apply tool?',
- a: 'No. We use no bots or bulk-apply tools. On Pro and Max Pro, ApplyMate\'s team applies for you through official company career portals, and every application is checked against your skills, industry and experience first.',
- },
- {
- q: 'Do you need my job-portal or email passwords?',
- a: 'Never. ApplyMate never asks for your job-portal or email passwords. You share your profile and resume, and we apply through official career portals.',
- },
- {
- q: 'Do you write generic cover letters or tailored ones?',
- a: 'Every application is tailored to the JD. We match your skills, highlight relevant projects, and write a cover letter specific to that company.',
- },
- {
- q: 'How many applications per day?',
- a: 'Our target is 8–10 tailored applications a day once your profile is active. It is a target, not a guarantee. The real number depends on how many suitable, open jobs match your profile, and it can be lower on weekends, holidays, or when few good roles are open. We never apply to unsuitable jobs just to hit a number.',
- },
- {
- q: 'Can I cancel anytime?',
- a: 'Yes. No auto-renewal, no lock-in. Plans are one-time payments. When your period ends, you decide if you want to continue.',
- },
- {
- q: 'I\'m a fresher with no experience. Will this work?',
- a: 'Built especially for freshers. We highlight your projects, college, skills, and internships, and target fresher-friendly roles at companies that actively hire from colleges.',
- },
- {
- q: 'Which countries do you support?',
- a: 'India, the US, UK, Canada, Australia, New Zealand, Singapore, Germany, France, Ireland, the Netherlands, Spain and Italy. You pay in your own country\'s currency, and your country is set when you sign up.',
- },
- {
- q: 'What if I get a job, or want out?',
- a: 'Land a job on your plan? We keep applying to find you an even better offer, and unused days are not refunded once an offer is on record. Want out before that happens? We refund unused days, minus a processing fee of 2.5% of the original INR payment or 4% of the original international payment. The full terms are on our refund policy page.',
- },
- {
- q: 'Do you offer a standalone mock interview?',
- a: "Yes. A one-hour video mock interview over Google Meet with our team, plus feedback afterward. Pay once, then pick a slot that works for you. You can change your slot up to 24 hours before it starts. We'll send the Meet link on WhatsApp.",
- },
- {
- q: 'Do you offer a standalone resume review?',
- a: 'Yes. It is a live 1:1 session: our team goes through the resume on your profile with you, and contacts you by email to schedule it after payment. No subscription needed. It is a one-time, non-refundable payment. The price is shown at checkout.',
+ q: 'Do you offer a mock interview or resume review?',
+ a: "Yes. Both are one-time purchases with no subscription needed. Mock Interview is a one-hour video interview over Google Meet with our team, plus feedback. Pick any slot at least 24 hours ahead and change it up to 24 hours before. We send the Meet link on WhatsApp. Resume Review is a live 1:1 session where we go through your resume together. We email you to schedule it. Both are non-refundable. The price is shown at checkout.",
  },
  ]
 
@@ -831,6 +803,9 @@ export default function Landing() {
  </div>
  </div>
  ))}
+ <p style={{ marginTop: 24, fontSize: 14, color: 'var(--lp-text-muted)' }}>
+ More questions? <a href="/faq.html" style={{ color: 'inherit', textDecoration: 'underline' }}>See all FAQs</a>
+ </p>
 
  <div style={{ textAlign: 'center', marginTop: 48 }}>
  <button onClick={goSignUp} style={{
