@@ -34,6 +34,7 @@ export default function MockInterview() {
   const navigate = useNavigate()
   const { user, profile } = useAuth()
   const [booking, setBooking] = useState<Booking | null>(null)
+  const [lastFinished, setLastFinished] = useState<Booking | null>(null)
   const [bookedSlotTime, setBookedSlotTime] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [paying, setPaying] = useState(false)
@@ -67,11 +68,14 @@ export default function MockInterview() {
     const { data: rows, error } = await supabase.from('mock_interview_bookings')
       .select('*').eq('user_id', user.id).order('created_at', { ascending: false })
     if (error) { setLoadErr('Could not load your booking. Retry before making another payment.'); setLoading(false); return }
-    // A paid/booked/finished booking always wins over a newer abandoned (pending) or
-    // cancelled row. Otherwise treat the user as having no live booking.
-    const live = ((rows ?? []) as Booking[]).find(r => ['paid', 'booked', 'completed', 'no_show'].includes(r.status)) ?? null
+    // Only an active (paid or booked) session blocks a new purchase; once completed
+    // or no-show, the user can book another mock interview.
+    const allRows = (rows ?? []) as Booking[]
+    const live = allRows.find(r => ['paid', 'booked'].includes(r.status)) ?? null
+    const finished = live ? null : (allRows.find(r => ['completed', 'no_show'].includes(r.status)) ?? null)
     const latest = live
     setBooking(latest as Booking | null)
+    setLastFinished(finished)
 
     if (latest?.slot_start) {
       setBookedSlotTime(latest.slot_start)
@@ -180,7 +184,22 @@ export default function MockInterview() {
 
         {loadErr && <div role="alert"><p>{loadErr}</p><button onClick={load}>Retry</button></div>}
 
-        {/* No live booking (none, cancelled, or an abandoned pending order): show pay screen */}
+        {/* Terminal notice for most recent finished session (still allows booking another) */}
+        {!loadErr && !booking && lastFinished?.status === 'completed' && (
+          <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, padding: 14, marginBottom: 16 }}>
+            <p style={{ fontSize: 14, color: '#166534', fontWeight: 600 }}>Interview completed. Thanks for taking it!</p>
+            <p style={{ fontSize: 13, color: '#166534', marginTop: 4 }}>You can book another mock interview below.</p>
+          </div>
+        )}
+        {!loadErr && !booking && lastFinished?.status === 'no_show' && (
+          <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 12, padding: 14, marginBottom: 16 }}>
+            <p style={{ fontSize: 14, color: '#b91c1c' }}>
+              Marked as a no-show for your previous slot. Contact support if this is a mistake, or book another session below.
+            </p>
+          </div>
+        )}
+
+        {/* No live booking (none, cancelled, completed, or an abandoned pending order): show pay screen */}
         {!loadErr && (!booking || booking.status === 'cancelled' || booking.status === 'pending') && (
           <>
             <div style={{ background: '#f7f7f7', borderRadius: 12, padding: 18, marginBottom: 20 }}>
@@ -287,7 +306,7 @@ export default function MockInterview() {
           </>
         )}
 
-        {/* Terminal states */}
+        {/* Terminal states (fallback) */}
         {booking && booking.status === 'completed' && (
           <p style={{ fontSize: 14, color: '#16a34a', fontWeight: 600 }}>Interview completed. Thanks for taking it!</p>
         )}

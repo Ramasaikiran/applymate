@@ -29,6 +29,7 @@ function fmt(minor: number, currency: string) {
 export default function ResumeReview() {
   const { user, profile } = useAuth()
   const [order, setOrder] = useState<Order | null>(null)
+  const [lastReviewed, setLastReviewed] = useState<Order | null>(null)
   const [loading, setLoading] = useState(true)
   const [paying, setPaying] = useState(false)
   const [err, setErr] = useState<string | null>(null)
@@ -56,8 +57,12 @@ export default function ResumeReview() {
     const { data: rows, error } = await supabase.from('resume_review_orders')
       .select('*').eq('user_id', user.id).order('created_at', { ascending: false })
     if (error) { setLoadErr('Could not load your payment. Please retry before making another payment.'); setLoading(false); return }
-    const live = ((rows ?? []) as Order[]).find(r => ['paid', 'reviewed'].includes(r.status)) ?? null
+    // Only an active paid order blocks a new purchase; once reviewed, the user can book another.
+    const allRows = (rows ?? []) as Order[]
+    const live = allRows.find(r => r.status === 'paid') ?? null
+    const reviewed = live ? null : (allRows.find(r => r.status === 'reviewed') ?? null)
     setOrder(live)
+    setLastReviewed(reviewed)
     setContactPhone(live?.contact_phone ?? profile?.mobile_number ?? '')
     setLoading(false)
   }
@@ -136,6 +141,26 @@ export default function ResumeReview() {
         {err && <p style={{ color: '#b91c1c', fontSize: 13, marginBottom: 16 }}>{err}</p>}
 
         {loadErr && <div role="alert"><p>{loadErr}</p><button onClick={load}>Retry</button></div>}
+
+        {!loadErr && !order && lastReviewed && (
+          <div style={{ marginBottom: 20 }}>
+            <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, padding: 18, marginBottom: 12 }}>
+              <p style={{ fontSize: 13, color: '#166534', fontWeight: 600, marginBottom: 8 }}>Session complete</p>
+              <p style={{ fontSize: 14, whiteSpace: 'pre-wrap' }}>{lastReviewed.feedback_notes}</p>
+            </div>
+            {lastReviewed.feedback_file_url && (
+              <button onClick={async () => {
+                const { data } = await supabase.storage.from('resumes').createSignedUrl(lastReviewed.feedback_file_url!, 3600)
+                if (data?.signedUrl) window.open(data.signedUrl, '_blank')
+              }} style={{
+                width: '100%', height: 44, background: '#fff', color: '#0f0f0f', border: '1px solid #e5e5e5',
+                borderRadius: 12, fontSize: 14, fontWeight: 600, cursor: 'pointer',
+              }}>
+                Download resume notes
+              </button>
+            )}
+          </div>
+        )}
 
         {!loadErr && (!order || order.status === 'cancelled') && (
           <>

@@ -30,3 +30,9 @@ it('does not offer payment when loading fails', async () => {
  await screen.findByRole('alert')
  expect(screen.queryByRole('button', { name: /^Pay / })).not.toBeInTheDocument()
 })
+it('allows booking another mock interview after a completed one', async () => {
+ m.query.mockResolvedValue({ data: [{ id: 'b-old', status: 'completed', slot_start: '2026-12-25T10:00:00Z' }], error: null })
+ renderPage()
+ expect(await screen.findByText('Interview completed. Thanks for taking it!')).toBeInTheDocument()
+ expect(screen.getByRole('button', { name: /^Pay / })).toBeInTheDocument()
+})

@@ -60,6 +60,13 @@ describe('Resume review booking', () => {
     expect(screen.getByText(/WhatsApp: \+919876543210/)).toBeInTheDocument()
     expect(screen.queryByText('Confirm selected time')).not.toBeInTheDocument()
   })
+  it('allows booking another resume review after a reviewed one while showing past feedback', async () => {
+    mocks.query.mockResolvedValue({ data: [{ ...booked, status: 'reviewed', feedback_notes: 'Great structure!' }], error: null })
+    page()
+    expect(await screen.findByText('Session complete')).toBeInTheDocument()
+    expect(screen.getByText('Great structure!')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Pay / })).toBeInTheDocument()
+  })
 })
 
 describe('Admin session controls', () => {
