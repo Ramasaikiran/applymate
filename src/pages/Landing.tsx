@@ -170,7 +170,7 @@ export default function Landing() {
  },
  {
  q: 'Do you offer a mock interview or resume review?',
- a: "Yes. Both are one-time purchases with no subscription needed. Mock Interview is a one-hour video interview over Google Meet with our team, plus feedback. Pick any slot at least 24 hours ahead and change it up to 24 hours before. We send the Meet link on WhatsApp. Resume Review is a live 1:1 session where we go through your resume together. We email you to schedule it. Both are non-refundable. The price is shown at checkout.",
+ a: "Yes. Both are one-time purchases with no subscription needed, and both work the same way: pay once, then pick a date and time and book the slot. We send your Google Meet link on WhatsApp before 24 hours of the session. Mock Interview is a one-hour video interview with our team, plus feedback. Resume Review is a live 1:1 session where we go through your resume together. Both are non-refundable. The price is shown at checkout.",
  },
  ]
 
@@ -689,7 +689,7 @@ export default function Landing() {
  A real one-hour video interview over Google Meet with our team, picked for your target role, plus honest feedback afterward. Pay once, book a slot that works for you.
  </p>
  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px' }}>
- {['Pick your own slot, change it up to 24 hours before', 'Meet link shared on WhatsApp ahead of time', 'Feedback on what to fix before your real interviews'].map(pt => (
+ {['Pay once, then pick a date and time and book the slot', 'Google Meet link sent on WhatsApp before 24 hours of the session', 'Feedback on what to fix before your real interviews'].map(pt => (
  <li key={pt} style={{ fontSize: 13.5, color: 'var(--lp-text-muted)', lineHeight: 1.5, marginBottom: 8, display: 'flex', gap: 8 }}>
  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5" style={{ flexShrink: 0, marginTop: 3 }}><polyline points="20 6 9 17 4 12"/></svg>
  {pt}
@@ -727,7 +727,7 @@ export default function Landing() {
  Get a live 1:1 session with our team. We go through your resume together and fix what recruiters skip before you apply anywhere.
  </p>
  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px' }}>
- {['A live 1:1 session with our team', 'We go through content, wording and structure together', 'We email you to schedule it after payment'].map(pt => (
+ {['A live 1:1 session with our team', 'Pay once, then pick a date and time and book the slot', 'Google Meet link sent on WhatsApp before 24 hours of the session'].map(pt => (
  <li key={pt} style={{ fontSize: 13.5, color: 'var(--lp-text-muted)', lineHeight: 1.5, marginBottom: 8, display: 'flex', gap: 8 }}>
  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5" style={{ flexShrink: 0, marginTop: 3 }}><polyline points="20 6 9 17 4 12"/></svg>
  {pt}
