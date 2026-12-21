@@ -55,7 +55,7 @@ Eligible withdrawal refunds are prorated over the purchased plan length, less a 
 ## Mock Interview and Resume Review (one-time, non-refundable add-ons)
 
 - Mock Interview: a one-hour video interview over Google Meet with the ApplyMate team, plus feedback. $10 flat outside India, ₹99 in India, plus a non-refundable processing fee (5% international, 3% India). Available to any signed-in user, independent of plan.
-- Resume Review ([details](https://applymate.in/resume-review.html)): a live 1:1 session in which the team goes through the resume on the user's profile with them. The team contacts the user by email to schedule it after payment. Available to any signed-in user, independent of plan. Same pricing as Mock Interview: $10 flat outside India, ₹99 in India, plus the same processing fee (5% international, 3% India).
+- Resume Review ([details](https://applymate.in/resume-review.html)): a live 1:1 session in which the team goes through the resume on the user's profile with them. After payment, the user chooses their own time in ApplyMate; the team sends the Google Meet link on WhatsApp before the session. Available to any signed-in user, independent of plan. Same pricing as Mock Interview: $10 flat outside India, ₹99 in India, plus the same processing fee (5% international, 3% India).
 - Neither is GST (India's goods-and-services tax); ApplyMate is not GST-registered, so the fee is a payment-processing cost, not a tax.
 
 ## Key pages
