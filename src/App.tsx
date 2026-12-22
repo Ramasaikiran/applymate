@@ -4,6 +4,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import AdminRoute from './components/AdminRoute'
 import RecruiterRoute from './components/RecruiterRoute'
 import Landing        from './pages/Landing'
+import NotFound       from './pages/NotFound'
 import RouteMeta      from './components/RouteMeta'
 
 const AuthCallback   = lazy(() => import('./pages/AuthCallback'))
@@ -87,7 +88,7 @@ export default function App() {
         <Route path="/admin/analytics"     element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
         <Route path="/admin/activity"      element={<AdminRoute><AdminActivityLog /></AdminRoute>} />
  <Route path="/admin/status"        element={<AdminRoute><AdminStatus /></AdminRoute>} />
-        <Route path="*"                element={<Navigate to="/" replace />} />
+        <Route path="*"                element={<NotFound />} />
       </Routes>
     </Suspense>
   )

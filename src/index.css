@@ -2,30 +2,95 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Landing page theme tokens (cord-pull dark mode toggle). Scoped to
-   .landing-root so the rest of the app, which isn't theme-aware yet,
-   is unaffected. Dark values keep a 12:1+ contrast ratio against the
-   dark background so text and headings stay clearly readable. */
+/* Landing page theme tokens (landing-page-design system). Scoped to
+   .landing-root so the rest of the app is unaffected. Dark mode uses only
+   approved surfaces: #000000, #181818, #1F1F1F, #272727, #313131, #131209. */
 .landing-root {
   --lp-bg: #ffffff;
-  --lp-text: #0f0f0f;
-  --lp-text-muted: #6b6b6b;
-  --lp-surface-alt: #fafafa;
-  --lp-accent-bg: #0f0f0f;
+  --lp-text: #000000;
+  --lp-text-muted: #525252;
+  --lp-surface-alt: #f5f5f5;
+  --lp-surface-elevated: #ffffff;
+  --lp-accent-bg: #000000;
   --lp-accent-text: #ffffff;
   --lp-border: #e5e5e5;
+  --lp-nav-bg: rgba(255, 255, 255, 0.82);
+  --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: 'Geist', sans-serif;
 }
 .landing-root[data-theme='dark'] {
-  --lp-bg: #0f0f0f;
-  --lp-text: #f5f5f5;
-  --lp-text-muted: #b5b5b5;
-  --lp-surface-alt: #1a1a1a;
-  --lp-border: #2e2e2e;
-  /* Inverted so primary CTAs stay visible against the now-dark page
-     background instead of a black button disappearing into it. */
+  --lp-bg: #000000;
+  --lp-text: #ffffff;
+  --lp-text-muted: #a3a3a3;
+  --lp-surface-alt: #181818;
+  --lp-surface-elevated: #1F1F1F;
+  --lp-border: #272727;
   --lp-accent-bg: #ffffff;
-  --lp-accent-text: #0f0f0f;
+  --lp-accent-text: #000000;
+  --lp-nav-bg: rgba(24, 24, 24, 0.82);
   color-scheme: dark;
+}
+
+/* Named text styles (B1) */
+.heading-1 { font-size: 3.75rem; line-height: 1; font-weight: 600; text-wrap: balance; }
+.heading-2 { font-size: 3rem; line-height: 1; font-weight: 600; text-wrap: balance; }
+.heading-3 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; text-wrap: balance; }
+.heading-4 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; text-wrap: balance; }
+.heading-5 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; text-wrap: balance; }
+.heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; text-wrap: balance; }
+
+@media (max-width: 640px) {
+  .heading-1 { font-size: 2.25rem; line-height: 2.5rem; }
+  .heading-2 { font-size: 1.875rem; line-height: 2.25rem; }
+  .heading-3 { font-size: 1.5rem; line-height: 2rem; }
+}
+
+.title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
+.title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+.title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+.title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+
+.body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; text-wrap: pretty; }
+.body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; text-wrap: pretty; }
+.body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; text-wrap: pretty; }
+.body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; text-wrap: pretty; }
+.body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; text-wrap: pretty; }
+.body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; text-wrap: pretty; }
+
+.button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+.button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+.button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+
+.caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+.caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
+
+.hero-text-gradient {
+  background: linear-gradient(90deg, #000000 0%, #666666 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.landing-root[data-theme='dark'] .hero-text-gradient {
+  background: linear-gradient(90deg, #FFFFFF 0%, #9B9B9B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp-btn {
+  transition: transform 300ms var(--lp-ease), opacity 300ms var(--lp-ease), background-color 300ms var(--lp-ease);
+}
+.lp-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.lp-btn:active { transform: scale(0.98) translateY(1px); }
+.lp-btn:focus-visible { outline: 2px solid var(--lp-text); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-btn, .lp-reveal { transition: opacity 200ms ease !important; transform: none !important; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
