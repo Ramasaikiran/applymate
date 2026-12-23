@@ -1,7 +1,7 @@
 // Static callback figures shown on the landing page.
 // Edit the numbers below, nothing else needs to change.
 const SCREENING = [
-  { label: '1 month users', pct: 65 },
+  { label: '1 month users', pct: 55 },
   { label: '2 months users', pct: 68 },
   { label: '3 months users', pct: 80 },
 ]
