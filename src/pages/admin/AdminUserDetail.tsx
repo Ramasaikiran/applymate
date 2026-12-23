@@ -5,6 +5,7 @@ import {
  supabase, type Profile, type StudentDetails, type ProfessionalDetails,
  type Job, type JobApplication, type Subscription, type UserAppStats, PLANS,
 } from '../../lib/supabase'
+import { isJobEligibleByExperience } from '../../lib/jobMatching'
 
 type TabType = 'profile' | 'subscription' | 'jobs' | 'applications'
 
@@ -77,10 +78,14 @@ export default function AdminUserDetail() {
  setJobs(allJobs as Job[])
  const skillsRes = p?.user_type === 'student'
  ? await supabase.from('student_details').select('technical_skills').eq('id', uid).single()
- : await supabase.from('professional_details').select('technical_skills').eq('id', uid).single()
+ : await supabase.from('professional_details').select('technical_skills, years_experience').eq('id', uid).single()
  const userSkills: string[] = skillsRes.data?.technical_skills ?? []
+ const yearsExperience: number | null = p?.user_type === 'professional'
+ ? (skillsRes.data as { years_experience?: number | null } | null)?.years_experience ?? null
+ : null
  const matchedJobs = (allJobs as Job[]).filter(j =>
  j.required_skills.some(s => userSkills.map(u => u.toLowerCase()).includes(s.toLowerCase()))
+ && isJobEligibleByExperience(j, yearsExperience)
  )
  setMatched(matchedJobs)
  }
