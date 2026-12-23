@@ -878,7 +878,7 @@ export default function Landing() {
                   </p>
                 </div>
                 <div className="flex items-center justify-between gap-4 pt-4 border-t" style={{ borderColor: 'var(--lp-border)' }}>
-                  <span className="caption-2" style={{ color: 'var(--lp-text-muted)' }}>₹99 India / $10 international + fee</span>
+                  <span className="caption-2" style={{ color: 'var(--lp-text-muted)' }}>₹99</span>
                   <button
                     type="button"
                     onClick={goMockInterview}
@@ -901,7 +901,7 @@ export default function Landing() {
                   </p>
                 </div>
                 <div className="flex items-center justify-between gap-4 pt-4 border-t" style={{ borderColor: 'var(--lp-border)' }}>
-                  <span className="caption-2" style={{ color: 'var(--lp-text-muted)' }}>₹99 India / $10 international + fee</span>
+                  <span className="caption-2" style={{ color: 'var(--lp-text-muted)' }}>₹99</span>
                   <button
                     type="button"
                     onClick={goResumeReview}
