@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase, type Job, type JobStatus, type SubscriptionPlan } from '../../lib/supabase'
 import { useAuth } from '../../contexts/AuthContext'
 import AdminNav from './AdminNav'
+import { validateJobForm } from '../../lib/jobForm'
 
 const BLANK: Omit<Job,'id'|'posted_at'|'updated_at'> = {
   title: '', company: '', description: '', required_skills: [],
@@ -32,6 +33,7 @@ export default function AdminJobs() {
   const [showForm,setShowForm]= useState(false)
   const [editId,  setEditId]  = useState<string | null>(null)
   const [error,   setError]   = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [loadErr, setLoadErr] = useState<string | null>(null)
   const [search,  setSearch]  = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | JobStatus>('all')
@@ -60,7 +62,7 @@ export default function AdminJobs() {
   }, {})
 
   function openNew() {
-    setForm(BLANK); setSkillsInput(''); setGradYearsInput(''); setEditId(null); setError(null); setShowForm(true)
+    setForm(BLANK); setSkillsInput(''); setGradYearsInput(''); setEditId(null); setError(null); setFieldErrors({}); setShowForm(true)
   }
 
   function openEdit(job: Job) {
@@ -76,11 +78,23 @@ export default function AdminJobs() {
     })
     setSkillsInput(job.required_skills.join(', '))
     setGradYearsInput((job.graduation_years ?? []).join(', '))
-    setEditId(job.id); setError(null); setShowForm(true)
+    setEditId(job.id); setError(null); setFieldErrors({}); setShowForm(true)
   }
 
   async function handleSave(publishNow?: boolean) {
-    if (!form.title.trim() || !form.company.trim()) { setError('Title and company are required.'); return }
+    const errs = validateJobForm({
+      title: form.title, company: form.company, location: form.location, country: form.country,
+      apply_url: form.apply_url, role_category: form.role_category, job_type: form.job_type,
+      work_mode: form.work_mode, description: form.description, last_date: form.last_date,
+      required_experience_max: form.required_experience_max, salary_min: form.salary_min,
+      salary_max: form.salary_max, skillsInput,
+    })
+    if (Object.keys(errs).length > 0) {
+      setFieldErrors(errs)
+      setError('Fill in all required fields before saving.')
+      return
+    }
+    setFieldErrors({})
     setSaving(true); setError(null)
     const payload = {
       ...form,
@@ -162,26 +176,30 @@ export default function AdminJobs() {
                 {[
                   { label: 'Job title *',  key: 'title',    ph: 'Software Engineer' },
                   { label: 'Company *',    key: 'company',  ph: 'Accenture' },
-                  { label: 'Location',     key: 'location', ph: 'Hyderabad / Remote' },
-                  { label: 'Country',      key: 'country',  ph: 'India' },
-                  { label: 'Apply URL',    key: 'apply_url',ph: 'https://careers.company.com/job/123' },
-                  { label: 'Role category',key: 'role_category', ph: 'SDE / ML / Data' },
+                  { label: 'Location *',   key: 'location', ph: 'Hyderabad / Remote' },
+                  { label: 'Country *',    key: 'country',  ph: 'India' },
+                  { label: 'Apply URL *',  key: 'apply_url',ph: 'https://careers.company.com/job/123' },
+                  { label: 'Role category *',key: 'role_category', ph: 'SDE / ML / Data' },
                 ].map(({ label, key, ph }) => (
                   <div key={key}>
                     <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>{label}</label>
-                    <input style={inp} value={(form as Record<string,unknown>)[key] as string ?? ''}
-                      onChange={e => setForm(p => ({ ...p, [key]: e.target.value }))}
+                    <input style={{ ...inp, border: `1.5px solid ${fieldErrors[key] ? '#ef4444' : '#e5e5e5'}` }}
+                      value={(form as Record<string,unknown>)[key] as string ?? ''}
+                      onChange={e => { setForm(p => ({ ...p, [key]: e.target.value })); setFieldErrors(p => ({ ...p, [key]: '' })) }}
                       placeholder={ph} />
+                    {fieldErrors[key] && <p style={{ marginTop: 5, fontSize: 12, color: '#ef4444' }}>{fieldErrors[key]}</p>}
                   </div>
                 ))}
 
                 <div>
                   <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>
-                    Required skills / tags (comma-separated)
+                    Required skills / tags (comma-separated) *
                   </label>
-                  <input style={inp} value={skillsInput}
-                    onChange={e => setSkillsInput(e.target.value)}
+                  <input style={{ ...inp, border: `1.5px solid ${fieldErrors.skills ? '#ef4444' : '#e5e5e5'}` }}
+                    value={skillsInput}
+                    onChange={e => { setSkillsInput(e.target.value); setFieldErrors(p => ({ ...p, skills: '' })) }}
                     placeholder="Java, Spring Boot, React, SQL" />
+                  {fieldErrors.skills && <p style={{ marginTop: 5, fontSize: 12, color: '#ef4444' }}>{fieldErrors.skills}</p>}
                 </div>
 
                 <div>
@@ -204,69 +222,80 @@ export default function AdminJobs() {
                   </div>
                   <div>
                     <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>
-                      Max experience (yrs)
+                      Max experience (yrs) *
                     </label>
-                    <input style={inp} type="number" step="0.5" min="0"
+                    <input style={{ ...inp, border: `1.5px solid ${fieldErrors.required_experience_max ? '#ef4444' : '#e5e5e5'}` }}
+                      type="number" step="0.5" min="0"
                       value={form.required_experience_max ?? ''}
-                      onChange={e => setForm(p => ({ ...p, required_experience_max: e.target.value ? parseFloat(e.target.value) : null }))} />
+                      onChange={e => { setForm(p => ({ ...p, required_experience_max: e.target.value ? parseFloat(e.target.value) : null })); setFieldErrors(p => ({ ...p, required_experience_max: '' })) }} />
+                    {fieldErrors.required_experience_max && <p style={{ marginTop: 5, fontSize: 12, color: '#ef4444' }}>{fieldErrors.required_experience_max}</p>}
                   </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                   <div>
                     <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>
-                      Min salary (₹)
+                      Min salary (₹) *
                     </label>
-                    <input style={inp} type="number"
+                    <input style={{ ...inp, border: `1.5px solid ${fieldErrors.salary_min ? '#ef4444' : '#e5e5e5'}` }}
+                      type="number"
                       value={form.salary_min ?? ''}
-                      onChange={e => setForm(p => ({ ...p, salary_min: e.target.value ? parseFloat(e.target.value) : null }))} />
+                      onChange={e => { setForm(p => ({ ...p, salary_min: e.target.value ? parseFloat(e.target.value) : null })); setFieldErrors(p => ({ ...p, salary_min: '' })) }} />
+                    {fieldErrors.salary_min && <p style={{ marginTop: 5, fontSize: 12, color: '#ef4444' }}>{fieldErrors.salary_min}</p>}
                   </div>
                   <div>
                     <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>
-                      Max salary (₹)
+                      Max salary (₹) *
                     </label>
-                    <input style={inp} type="number"
+                    <input style={{ ...inp, border: `1.5px solid ${fieldErrors.salary_max ? '#ef4444' : '#e5e5e5'}` }}
+                      type="number"
                       value={form.salary_max ?? ''}
-                      onChange={e => setForm(p => ({ ...p, salary_max: e.target.value ? parseFloat(e.target.value) : null }))} />
+                      onChange={e => { setForm(p => ({ ...p, salary_max: e.target.value ? parseFloat(e.target.value) : null })); setFieldErrors(p => ({ ...p, salary_max: '' })) }} />
+                    {fieldErrors.salary_max && <p style={{ marginTop: 5, fontSize: 12, color: '#ef4444' }}>{fieldErrors.salary_max}</p>}
                   </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>Job type</label>
+                    <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>Job type *</label>
                     <select value={form.job_type ?? 'full-time'}
-                      onChange={e => setForm(p => ({ ...p, job_type: e.target.value }))}
-                      style={{ ...inp, appearance: 'none' as const }}>
+                      onChange={e => { setForm(p => ({ ...p, job_type: e.target.value })); setFieldErrors(p => ({ ...p, job_type: '' })) }}
+                      style={{ ...inp, appearance: 'none' as const, border: `1.5px solid ${fieldErrors.job_type ? '#ef4444' : '#e5e5e5'}` }}>
                       {['full-time','internship','contract','part-time'].map(t => <option key={t}>{t}</option>)}
                     </select>
+                    {fieldErrors.job_type && <p style={{ marginTop: 5, fontSize: 12, color: '#ef4444' }}>{fieldErrors.job_type}</p>}
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>Work mode</label>
+                    <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>Work mode *</label>
                     <select value={form.work_mode ?? ''}
-                      onChange={e => setForm(p => ({ ...p, work_mode: (e.target.value || null) as typeof form.work_mode }))}
-                      style={{ ...inp, appearance: 'none' as const }}>
-                      <option value="">Not specified</option>
+                      onChange={e => { setForm(p => ({ ...p, work_mode: (e.target.value || null) as typeof form.work_mode })); setFieldErrors(p => ({ ...p, work_mode: '' })) }}
+                      style={{ ...inp, appearance: 'none' as const, border: `1.5px solid ${fieldErrors.work_mode ? '#ef4444' : '#e5e5e5'}` }}>
+                      <option value="">Select work mode</option>
                       <option value="remote">Remote</option>
                       <option value="hybrid">Hybrid</option>
                       <option value="onsite">Onsite</option>
                     </select>
+                    {fieldErrors.work_mode && <p style={{ marginTop: 5, fontSize: 12, color: '#ef4444' }}>{fieldErrors.work_mode}</p>}
                   </div>
                 </div>
 
                 <div>
                   <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>
-                    Last date to apply
+                    Last date to apply *
                   </label>
-                  <input style={inp} type="date" value={form.last_date ?? ''}
-                    onChange={e => setForm(p => ({ ...p, last_date: e.target.value || null }))} />
+                  <input style={{ ...inp, border: `1.5px solid ${fieldErrors.last_date ? '#ef4444' : '#e5e5e5'}` }}
+                    type="date" value={form.last_date ?? ''}
+                    onChange={e => { setForm(p => ({ ...p, last_date: e.target.value || null })); setFieldErrors(p => ({ ...p, last_date: '' })) }} />
+                  {fieldErrors.last_date && <p style={{ marginTop: 5, fontSize: 12, color: '#ef4444' }}>{fieldErrors.last_date}</p>}
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>Description</label>
+                  <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: '#6b6b6b', marginBottom: 5 }}>Description *</label>
                   <textarea rows={4} value={form.description ?? ''}
-                    onChange={e => setForm(p => ({ ...p, description: e.target.value }))}
+                    onChange={e => { setForm(p => ({ ...p, description: e.target.value })); setFieldErrors(p => ({ ...p, description: '' })) }}
                     placeholder="Job description, responsibilities, requirements…"
-                    style={{ ...inp, height: 'auto', padding: '10px 14px', resize: 'vertical', lineHeight: 1.6 }} />
+                    style={{ ...inp, height: 'auto', padding: '10px 14px', resize: 'vertical', lineHeight: 1.6, border: `1.5px solid ${fieldErrors.description ? '#ef4444' : '#e5e5e5'}` }} />
+                  {fieldErrors.description && <p style={{ marginTop: 5, fontSize: 12, color: '#ef4444' }}>{fieldErrors.description}</p>}
                 </div>
 
                 <div>
