@@ -136,12 +136,17 @@ $$;
 grant execute on function public.get_my_application_usage() to authenticated;
 
 -- 'viewed' is a new status introduced by this migration (record_jd_view
--- inserts it), but the original check constraint on job_applications.status
--- only allowed the pre-existing statuses (applied, shortlisted, interview,
--- rejected, hired). Widen it to include 'viewed'.
+-- inserts it). First attempt at widening the check constraint only
+-- listed the dashboard's 5 statuses and missed the admin pipeline's
+-- extra stages (assessment, hr_round, offer, joined -- see
+-- AdminUserDetail.tsx STATUS_OPTS), which broke on existing rows.
+-- Full list now matches every status value actually used in the app.
 alter table public.job_applications
   drop constraint if exists job_applications_status_check;
 
 alter table public.job_applications
   add constraint job_applications_status_check
-  check (status in ('viewed', 'applied', 'shortlisted', 'interview', 'rejected', 'hired'));
+  check (status in (
+    'viewed', 'applied', 'shortlisted', 'assessment', 'interview',
+    'hr_round', 'rejected', 'offer', 'joined', 'hired'
+  ));
