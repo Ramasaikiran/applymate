@@ -134,3 +134,14 @@ end;
 $$;
 
 grant execute on function public.get_my_application_usage() to authenticated;
+
+-- 'viewed' is a new status introduced by this migration (record_jd_view
+-- inserts it), but the original check constraint on job_applications.status
+-- only allowed the pre-existing statuses (applied, shortlisted, interview,
+-- rejected, hired). Widen it to include 'viewed'.
+alter table public.job_applications
+  drop constraint if exists job_applications_status_check;
+
+alter table public.job_applications
+  add constraint job_applications_status_check
+  check (status in ('viewed', 'applied', 'shortlisted', 'interview', 'rejected', 'hired'));
