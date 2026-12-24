@@ -93,7 +93,11 @@ export default function Dashboard() {
    supabase.rpc('get_my_application_usage').then(({ data }) => { if (data) setUsage(data) })
  }, [profile, apps.length])
 
- async function handleApply(job: Job) {
+ function viewJD(job: Job) {
+   if (job.apply_url) window.open(job.apply_url, '_blank', 'noreferrer')
+ }
+
+ async function markApplied(job: Job) {
    if (usage?.limit != null && usage.used >= usage.limit) {
      setApplyError(`Free plan limit reached (${usage.limit}/month). Upgrade to apply to more jobs.`)
      return
@@ -104,7 +108,6 @@ export default function Dashboard() {
      if (error) throw error
      if (!data?.ok) { setApplyError(data?.error ?? 'Could not record application'); return }
      setUsage(u => u ? { ...u, used: u.used + 1 } : u)
-     if (job.apply_url) window.open(job.apply_url, '_blank', 'noreferrer')
    } catch (err) {
      setApplyError((err as Error).message)
    } finally {
@@ -550,12 +553,16 @@ export default function Dashboard() {
  fontFamily: "'Inter',sans-serif",
  }}>{savedIds.has(job.id) ? 'Saved' : 'Save'}</button>
  {job.apply_url && (
- <button onClick={() => handleApply(job)} disabled={applying === job.id} style={{
+ <button onClick={() => viewJD(job)} style={{
+ padding: '7px 12px', background: '#f5f5f5', color: '#0f0f0f', borderRadius: 7, border: 'none', cursor: 'pointer',
+ fontSize: 12, fontWeight: 600, fontFamily: "'Inter',sans-serif",
+ }}>View JD →</button>
+ )}
+ <button onClick={() => markApplied(job)} disabled={applying === job.id} style={{
  padding: '7px 14px', background: '#0f0f0f', color: '#fff', borderRadius: 7, border: 'none', cursor: 'pointer',
  fontSize: 12, fontWeight: 600, fontFamily: "'Inter',sans-serif",
  opacity: applying === job.id ? 0.6 : 1,
- }}>{applying === job.id ? 'Applying…' : 'Apply →'}</button>
- )}
+ }}>{applying === job.id ? 'Marking…' : 'Mark as Applied'}</button>
  </div>
  </div>
  ))}
