@@ -41,9 +41,6 @@ export default function SaleBanner() {
       >
         {copied ? 'Copied' : SALE_CODE}
       </button>
-      <span style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.6)' }}>
-        10% off monthly plans · ends 26 Dec, 12 PM IST
-      </span>
     </div>
   )
 }
