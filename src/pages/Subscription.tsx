@@ -116,13 +116,15 @@ export default function Subscription() {
  const COUPON_DISCOUNTS: Record<string, number> = {
  applymate10: 10,
  }
- // applymate10: Black Friday offer, 10% off all plans, until 28-11-2026 12:00 AM IST.
- const COUPON_END: Record<string, Date> = {
- applymate10: new Date('2026-11-28T00:00:00+05:30'),
- }
+ // applymate10: 10% off the monthly Basic, Pro and Max Pro plans. No expiry.
+ // Optional expiry dates go here, keyed by code (none for applymate10).
+ const COUPON_END: Record<string, Date> = {}
  function applyCoupon() {
  const code = couponInput.trim().toLowerCase()
- if (COUPON_DISCOUNTS[code] && COUPON_END[code] && Date.now() >= COUPON_END[code].getTime()) {
+ if (COUPON_DISCOUNTS[code] && trialSelected) {
+ setCouponApplied(null)
+ setCouponError('This coupon is valid on monthly plans only, not the 7-day plan.')
+ } else if (COUPON_DISCOUNTS[code] && COUPON_END[code] && Date.now() >= COUPON_END[code].getTime()) {
  setCouponApplied(null)
  setCouponError('This coupon has expired.')
  } else if (COUPON_DISCOUNTS[code]) {
@@ -138,7 +140,7 @@ export default function Subscription() {
  if (!user) return
  if (selected === 'free') { navigate('/dashboard'); return }
  setError(null); setLoading(true); setShowReceipt(true)
- track('begin_checkout', { currency: priceCountry.currency, value: effectivePrice, coupon: couponApplied ?? '', trial: isTrialActive, items: [{ item_id: selectedPlan.id, item_name: selectedPlan.label }] })
+ track('begin_checkout', { currency: priceCountry.currency, value: effectivePrice, coupon: (couponApplied && !trialSelected) ? couponApplied : '', trial: isTrialActive, items: [{ item_id: selectedPlan.id, item_name: selectedPlan.label }] })
  lightHaptic([8, 40, 8, 40, 8])
  try {
  const { data: { session } } = await supabase.auth.getSession()
@@ -160,7 +162,7 @@ export default function Subscription() {
  'Authorization': `Bearer ${session.access_token}`,
  'apikey': import.meta.env.VITE_SUPABASE_ANON_KEY,
  },
- body: JSON.stringify({ plan: selected, coupon: couponApplied || undefined, trial: trialSelected || undefined }),
+ body: JSON.stringify({ plan: selected, coupon: (couponApplied && !trialSelected) ? couponApplied : undefined, trial: trialSelected || undefined }),
  }
  )
  } catch {
@@ -202,7 +204,7 @@ export default function Subscription() {
  const plan = plans.find(p => p.id === result.plan)
  refreshProfile()
  if (plan) {
- track('purchase', { transaction_id: String(result.razorpay_payment_id ?? result.razorpay_order_id ?? Date.now()), currency: priceCountry.currency, value: (result.amount_paise ?? Math.round(plan.price * 100)) / 100, coupon: couponApplied ?? '', trial: trialSelected, items: [{ item_id: plan.id, item_name: plan.label }] })
+ track('purchase', { transaction_id: String(result.razorpay_payment_id ?? result.razorpay_order_id ?? Date.now()), currency: priceCountry.currency, value: (result.amount_paise ?? Math.round(plan.price * 100)) / 100, coupon: (couponApplied && !trialSelected) ? couponApplied : '', trial: trialSelected, items: [{ item_id: plan.id, item_name: plan.label }] })
  setSuccess({ plan, endsAt: result.ends_at, amountPaid: (result.amount_paise ?? Math.round(plan.price * 100)) / 100, isTrial: trialSelected })
  } else {
  // Paid and verified, but the plan id is unknown to this page: don't leave the user on a silent screen.
@@ -312,7 +314,7 @@ export default function Subscription() {
  /* ── Main ────────────────────────────────────────────────────── */
  const selectedPlan = plans.find(p => p.id === selected)!
  const isTrialActive = trialSelected && !!selectedPlan.trialPrice
- const couponLive = !!couponApplied && selectedPlan.id !== 'free'
+ const couponLive = !!couponApplied && selectedPlan.id !== 'free' && !isTrialActive
  const basePrice = isTrialActive ? selectedPlan.trialPrice! : selectedPlan.price
  const promoLive = !!countdown && selectedPlan.id !== 'free' && !isTrialActive && !couponLive
  const effectivePrice = couponLive
@@ -590,6 +592,11 @@ export default function Subscription() {
  }}>Apply</button>
  </div>
  {couponError && <p style={{ fontSize: 12, color: '#dc2626', marginTop: 6 }}>{couponError}</p>}
+ {couponApplied && isTrialActive && (
+ <p style={{ fontSize: 12, color: '#92400e', marginTop: 6 }}>
+ "{couponApplied.toUpperCase()}" applies to monthly plans only, so it is not used on the 7-day plan.
+ </p>
+ )}
  </div>
  )}
  </div>

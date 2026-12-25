@@ -39,14 +39,16 @@ const TRIAL_PLANS_INTL: Record<string, { amount: number; days: number }> = {
 // Coupon codes are validated here only — never trust a discount amount
 // sent from the client, since that's editable in the browser before
 // the request is sent.
-// `end` is exclusive. `cap` = max paid redemptions, counted server-side.
-// applymate10: Black Friday offer, 10% off all plans, valid until 28-11-2026 12:00 AM (IST). No redemption cap.
-const COUPONS: Record<string, { pct: number; end: Date; cap?: number }> = {
-  applymate10: { pct: 10, end: new Date('2026-11-28T00:00:00+05:30') },
+// `end` (optional) is exclusive; no `end` means the code never expires.
+// `cap` = max paid redemptions, counted server-side.
+// `monthlyOnly` = not valid on the 7-day plans.
+// applymate10: 10% off the monthly Basic, Pro and Max Pro plans. No expiry, no cap.
+const COUPONS: Record<string, { pct: number; end?: Date; cap?: number; monthlyOnly?: boolean }> = {
+  applymate10: { pct: 10, monthlyOnly: true },
 }
 function couponActive(code: string) {
   const c = COUPONS[code]
-  return !!c && Date.now() < c.end.getTime()
+  return !!c && (!c.end || Date.now() < c.end.getTime())
 }
 
 // Site-wide 10% off promo, auto-applied (no code needed) to any
@@ -130,7 +132,9 @@ serve(async (req) => {
       ? (isIndia ? TRIAL_PLANS_INDIA : TRIAL_PLANS_INTL)[plan]
       : (isIndia ? PLANS_INDIA : PLANS_INTL)[plan]
     const normalizedCoupon = typeof coupon === 'string' ? coupon.trim().toLowerCase() : ''
-    // Coupons also apply on top of 7-day plan pricing.
+    if (normalizedCoupon && wantsTrial && couponActive(normalizedCoupon) && COUPONS[normalizedCoupon].monthlyOnly) {
+      return new Response(JSON.stringify({ error: 'This coupon is valid on monthly plans only, not the 7-day plan.' }), { status: 400, headers: cors })
+    }
     const matchedCoupon = normalizedCoupon && couponActive(normalizedCoupon) ? normalizedCoupon : null
     // Site-wide promo also doesn't stack with trial or a manual coupon
     // — whichever discount applies, only one wins, promo takes the
