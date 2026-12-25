@@ -1,26 +1,22 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
-import SaleBanner from '../components/SaleBanner'
-
-afterEach(() => vi.useRealTimers())
+import { describe, it, expect, vi } from 'vitest'
+import { render, screen, fireEvent } from '@testing-library/react'
+import SaleBanner, { SALE_CODE, SALE_END } from '../components/SaleBanner'
 
 describe('SaleBanner', () => {
-  it('shows the message and an hours/minutes/seconds countdown that ticks', () => {
-    vi.useFakeTimers()
-    vi.setSystemTime(new Date('2026-12-25T10:30:00+05:30')) // 7h 30m before 6 PM IST
-    render(<SaleBanner target={new Date('2026-12-25T18:00:00+05:30')} />)
-    expect(screen.getByText(/biggest sale drops at 6 PM IST today/i)).toBeTruthy()
-    const timer = screen.getByRole('timer')
-    expect(timer.textContent).toContain('07')
-    expect(timer.textContent).toContain('30')
-    expect(timer.textContent).toContain('00')
-    act(() => { vi.advanceTimersByTime(1000) })
-    expect(screen.getByRole('timer').textContent).toContain('59') // 07:29:59
+  it('says the sale is live and shows the coupon code', () => {
+    render(<SaleBanner />)
+    expect(screen.getByText(/sale is live/i)).toBeTruthy()
+    expect(screen.getByRole('button', { name: /copy coupon code/i }).textContent).toBe('APPLYMATE10')
   })
-  it('never goes negative', () => {
-    vi.useFakeTimers()
-    vi.setSystemTime(new Date('2026-12-25T19:00:00+05:30'))
-    render(<SaleBanner target={new Date('2026-12-25T18:00:00+05:30')} />)
-    expect(screen.getByRole('timer').textContent).toBe('00Hours00Mins00Secs')
+  it('copies the code and confirms', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.assign(navigator, { clipboard: { writeText } })
+    render(<SaleBanner />)
+    fireEvent.click(screen.getByRole('button', { name: /copy coupon code/i }))
+    expect(writeText).toHaveBeenCalledWith(SALE_CODE)
+    expect(await screen.findByText('Copied')).toBeTruthy()
+  })
+  it('ends when the coupon ends (26 Dec 2026, 12:00 PM IST)', () => {
+    expect(SALE_END.toISOString()).toBe('2026-12-26T06:30:00.000Z')
   })
 })

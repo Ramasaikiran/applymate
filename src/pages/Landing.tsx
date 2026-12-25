@@ -20,7 +20,7 @@ import inboxProof9 from '../assets/inbox-proof/proof-9.webp'
 import inboxProof10 from '../assets/inbox-proof/proof-10.webp'
 import inboxProof11 from '../assets/inbox-proof/proof-11.webp'
 import inboxProof12 from '../assets/inbox-proof/proof-12.webp'
-import SaleBanner, { SALE_AT } from '../components/SaleBanner'
+import SaleBanner, { SALE_END } from '../components/SaleBanner'
 
 const INBOX_PROOFS = [
   inboxProof1, inboxProof2, inboxProof3, inboxProof4, inboxProof5, inboxProof6,
@@ -231,10 +231,10 @@ export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [activeNav, setActiveNav] = useState<string>('how-it-works')
-  // Sale banner: shown until SALE_AT, then removed (the page layout shifts back).
-  const [saleBanner, setSaleBanner] = useState(() => Date.now() < SALE_AT.getTime())
+  // Sale banner: shown until SALE_END, then removed (the page layout shifts back).
+  const [saleBanner, setSaleBanner] = useState(() => Date.now() < SALE_END.getTime())
   useEffect(() => {
-    const ms = SALE_AT.getTime() - Date.now()
+    const ms = SALE_END.getTime() - Date.now()
     if (ms <= 0) { setSaleBanner(false); return }
     const id = window.setTimeout(() => setSaleBanner(false), ms)
     return () => window.clearTimeout(id)
