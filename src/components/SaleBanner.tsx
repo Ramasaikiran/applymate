@@ -4,7 +4,7 @@ import { useState } from 'react'
 // time (see COUPONS in supabase/functions/create-razorpay-order). The landing
 // page hides the banner once it passes.
 export const SALE_END = new Date('2026-12-26T12:00:00+05:30')
-export const SALE_CODE = 'APPLYMATE10'
+export const SALE_CODE = 'applymate10'
 
 export default function SaleBanner() {
   const [copied, setCopied] = useState(false)

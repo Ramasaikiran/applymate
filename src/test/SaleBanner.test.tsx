@@ -6,7 +6,7 @@ describe('SaleBanner', () => {
   it('says the sale is live and shows the coupon code', () => {
     render(<SaleBanner />)
     expect(screen.getByText(/sale is live/i)).toBeTruthy()
-    expect(screen.getByRole('button', { name: /copy coupon code/i }).textContent).toBe('APPLYMATE10')
+    expect(screen.getByRole('button', { name: /copy coupon code/i }).textContent).toBe('applymate10')
   })
   it('copies the code and confirms', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
