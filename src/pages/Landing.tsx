@@ -20,6 +20,7 @@ import inboxProof9 from '../assets/inbox-proof/proof-9.webp'
 import inboxProof10 from '../assets/inbox-proof/proof-10.webp'
 import inboxProof11 from '../assets/inbox-proof/proof-11.webp'
 import inboxProof12 from '../assets/inbox-proof/proof-12.webp'
+import SaleBanner, { SALE_AT } from '../components/SaleBanner'
 
 const INBOX_PROOFS = [
   inboxProof1, inboxProof2, inboxProof3, inboxProof4, inboxProof5, inboxProof6,
@@ -230,6 +231,14 @@ export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [activeNav, setActiveNav] = useState<string>('how-it-works')
+  // Sale banner: shown until SALE_AT, then removed (the page layout shifts back).
+  const [saleBanner, setSaleBanner] = useState(() => Date.now() < SALE_AT.getTime())
+  useEffect(() => {
+    const ms = SALE_AT.getTime() - Date.now()
+    if (ms <= 0) { setSaleBanner(false); return }
+    const id = window.setTimeout(() => setSaleBanner(false), ms)
+    return () => window.clearTimeout(id)
+  }, [])
 
   function toggleTheme() {
     setTheme(t => {
@@ -355,6 +364,8 @@ export default function Landing() {
         transition: 'background-color 300ms var(--lp-ease), color 300ms var(--lp-ease)',
       }}
     >
+      {saleBanner && <SaleBanner />}
+
       {/* Skip to content link (B10) */}
       <a
         href="#main-content"
@@ -365,7 +376,7 @@ export default function Landing() {
       </a>
 
       {/* Floating compact navigation (B7) */}
-      <header className="fixed top-4 left-0 right-0 z-[200] px-4 pointer-events-none">
+      <header className="fixed top-4 left-0 right-0 z-[200] px-4 pointer-events-none" style={saleBanner ? { top: 56 } : undefined}>
         <nav
           aria-label="Primary"
           className="pointer-events-auto max-w-4xl mx-auto rounded-2xl px-4 py-2 flex items-center justify-between gap-4 border backdrop-blur-md"
@@ -496,7 +507,7 @@ export default function Landing() {
         </div>
       </div>
 
-      <main id="main-content" className="pt-24">
+      <main id="main-content" className="pt-24" style={saleBanner ? { paddingTop: 136 } : undefined}>
         {/* 1. HERO (A2 + B5: max 680px, gradient text, ONE primary CTA above fold, proof signal, hero visual) */}
         <section className="px-6 pt-12 pb-20 max-w-5xl mx-auto text-center">
           <p className="caption-3 uppercase tracking-widest mb-4" style={{ color: 'var(--lp-text-muted)' }}>
