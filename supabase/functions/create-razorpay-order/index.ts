@@ -42,9 +42,9 @@ const TRIAL_PLANS_INTL: Record<string, { amount: number; days: number }> = {
 // `end` (optional) is exclusive; no `end` means the code never expires.
 // `cap` = max paid redemptions, counted server-side.
 // `monthlyOnly` = not valid on the 7-day plans.
-// applymate10: 10% off the monthly Basic, Pro and Max Pro plans. No expiry, no cap.
+// applymate10: 10% off the monthly Basic, Pro and Max Pro plans. Ends 26-12-2026 12:00 PM IST. No cap.
 const COUPONS: Record<string, { pct: number; end?: Date; cap?: number; monthlyOnly?: boolean }> = {
-  applymate10: { pct: 10, monthlyOnly: true },
+  applymate10: { pct: 10, end: new Date('2026-12-26T12:00:00+05:30'), monthlyOnly: true },
 }
 function couponActive(code: string) {
   const c = COUPONS[code]
@@ -132,6 +132,10 @@ serve(async (req) => {
       ? (isIndia ? TRIAL_PLANS_INDIA : TRIAL_PLANS_INTL)[plan]
       : (isIndia ? PLANS_INDIA : PLANS_INTL)[plan]
     const normalizedCoupon = typeof coupon === 'string' ? coupon.trim().toLowerCase() : ''
+    // A known code past its end date: say so instead of silently charging full price.
+    if (normalizedCoupon && COUPONS[normalizedCoupon] && !couponActive(normalizedCoupon)) {
+      return new Response(JSON.stringify({ error: 'This coupon has expired.' }), { status: 400, headers: cors })
+    }
     if (normalizedCoupon && wantsTrial && couponActive(normalizedCoupon) && COUPONS[normalizedCoupon].monthlyOnly) {
       return new Response(JSON.stringify({ error: 'This coupon is valid on monthly plans only, not the 7-day plan.' }), { status: 400, headers: cors })
     }

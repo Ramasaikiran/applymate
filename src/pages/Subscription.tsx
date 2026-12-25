@@ -116,9 +116,11 @@ export default function Subscription() {
  const COUPON_DISCOUNTS: Record<string, number> = {
  applymate10: 10,
  }
- // applymate10: 10% off the monthly Basic, Pro and Max Pro plans. No expiry.
- // Optional expiry dates go here, keyed by code (none for applymate10).
- const COUPON_END: Record<string, Date> = {}
+ // applymate10: 10% off the monthly Basic, Pro and Max Pro plans. Ends 26-12-2026 12:00 PM IST.
+ // Must match COUPONS in create-razorpay-order (the server is the source of truth).
+ const COUPON_END: Record<string, Date> = {
+ applymate10: new Date('2026-12-26T12:00:00+05:30'),
+ }
  function applyCoupon() {
  const code = couponInput.trim().toLowerCase()
  if (COUPON_DISCOUNTS[code] && trialSelected) {
