@@ -526,7 +526,7 @@ export default function Landing() {
             </button>
 
             <p className="body-4 mt-2" style={{ color: 'var(--lp-text)' }}>
-              50+ interview calls for members · 1 member hired at Nestack Technologies
+              150+ interview calls for members · 1 member hired at Nestack Technologies
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-1">
@@ -580,12 +580,9 @@ export default function Landing() {
 
         {/* COMPANIES STRIP */}
         <section className="py-12 overflow-hidden border-y" style={{ borderColor: 'var(--lp-border)' }}>
-          <h2 className="caption-3 uppercase tracking-widest text-center mb-2 px-6" style={{ color: 'var(--lp-text-muted)' }}>
+          <h2 className="caption-3 uppercase tracking-widest text-center mb-6 px-6" style={{ color: 'var(--lp-text-muted)' }}>
             Companies our users interviewed at
           </h2>
-          <p className="caption-2 text-center mb-6 px-6" style={{ color: 'var(--lp-text-muted)' }}>
-            Nestack Technologies, Google, Amazon, Salesforce, Wipro, Stripe, Turing, micro1, Growth School and Moodle
-          </p>
           <div className="w-full overflow-hidden">
             <div className="inbox-marquee-track flex w-max gap-3 py-1" role="list" aria-label="Companies our users interviewed at">
               {[...COMPANIES, ...COMPANIES].map((c, i) => (
@@ -725,7 +722,7 @@ export default function Landing() {
             <p className="caption-3 uppercase tracking-widest mb-3" style={{ color: '#a3a3a3' }}>
               Straight from members' inboxes
             </p>
-            <h2 className="heading-2 mb-4 text-white">50+ interview calls</h2>
+            <h2 className="heading-2 mb-4 text-white">150+ interview calls</h2>
             <p className="body-3" style={{ color: '#a3a3a3' }}>
               Screening call invites, interview confirmations, and recruiter replies straight from member inboxes.
             </p>
@@ -860,10 +857,6 @@ export default function Landing() {
               ))}
             </div>
 
-            <p className="caption-2 text-center mt-6 max-w-[680px] mx-auto" style={{ color: 'var(--lp-text-muted)' }}>
-              Prices shown for India. Outside India, 30 day plans cost 30, 50, or 75 in your local currency. Pay once with no auto renewal.{' '}
-              <a href="/pricing.html" className="underline" style={{ color: 'var(--lp-text)' }}>Full pricing and countries</a>
-            </p>
 
             {/* One-time add-ons */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-12">
@@ -974,9 +967,6 @@ export default function Landing() {
             ))}
           </div>
 
-          <p className="caption-2 mt-6 text-center" style={{ color: 'var(--lp-text-muted)' }}>
-            More questions? <a href="/faq.html" className="underline" style={{ color: 'var(--lp-text)' }}>See all FAQs</a>
-          </p>
         </RevealSection>
 
         {/* 6. FINAL CTA + RISK REVERSAL (A2: identical to top CTA) */}
