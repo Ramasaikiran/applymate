@@ -45,7 +45,7 @@ export default function ResumeReview() {
   const isIndia = profile?.pricing_country === 'IN'
   const currency = isIndia ? 'INR' : 'USD'
   const baseAmount = isIndia ? 9900 : 1000
-  const feePct = isIndia ? 3 : 5
+  const feePct = isIndia ? 0 : 5
   const totalAmount = Math.round(baseAmount * (1 + feePct / 100))
 
   useEffect(() => { load() }, [user?.id])
@@ -169,10 +169,12 @@ export default function ResumeReview() {
                 <span style={{ color: '#6b6b6b' }}>Resume review</span>
                 <span style={{ fontWeight: 600 }}>{fmt(baseAmount, currency)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#9ca3af', marginBottom: 8 }}>
-                <span>Processing fee ({feePct}%)</span>
-                <span>{fmt(totalAmount - baseAmount, currency)}</span>
-              </div>
+              {feePct > 0 && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#9ca3af', marginBottom: 8 }}>
+                  <span>Processing fee ({feePct}%)</span>
+                  <span>{fmt(totalAmount - baseAmount, currency)}</span>
+                </div>
+              )}
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 700, paddingTop: 8, borderTop: '1px solid #e5e5e5' }}>
                 <span>Total</span>
                 <span>{fmt(totalAmount, currency)}</span>

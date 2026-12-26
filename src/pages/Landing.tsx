@@ -229,6 +229,7 @@ export default function Landing() {
   })
   const [menuOpen, setMenuOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
+  const [visibleFaqs, setVisibleFaqs] = useState(5)
   const [activeNav, setActiveNav] = useState<string>('how-it-works')
   const [showSticky, setShowSticky] = useState(false)
   const [countryCode, setCountryCode] = useState<string>(() => {
@@ -352,7 +353,7 @@ export default function Landing() {
 
   const selectedCountry = getCountry(countryCode) ?? getCountry('IN')!
   const isIndia = selectedCountry.code === 'IN'
-  const addonPriceLabel = isIndia ? '₹99 + 3% fee' : '$10 + 5% fee'
+  const addonPriceLabel = isIndia ? '₹99' : '$10 + 5% fee'
   const PLANS: { name: string; price: string; per: string; tag?: string; points: string[]; cta: string; highlight?: boolean }[] = [
     {
       name: 'Free',
@@ -830,28 +831,12 @@ export default function Landing() {
         {/* PRICING + ADD-ONS */}
         <RevealSection id="pricing" className="px-6 py-24" style={{ background: 'var(--lp-surface-alt)' }}>
           <div className="max-w-5xl mx-auto">
-            <div className="max-w-[680px] mx-auto text-center mb-10">
+            <div className="max-w-[680px] mx-auto text-center mb-12">
               <p className="caption-3 uppercase tracking-widest mb-3" style={{ color: 'var(--lp-text-muted)' }}>Pricing</p>
               <h2 className="heading-2 mb-4" style={{ color: 'var(--lp-text)' }}>Simple pricing. No auto renewal.</h2>
-              <p className="body-3 mb-6" style={{ color: 'var(--lp-text-muted)' }}>
+              <p className="body-3" style={{ color: 'var(--lp-text-muted)' }}>
                 Start free and apply yourself, or let our team apply for you.
               </p>
-              <div className="inline-flex items-center gap-2 rounded-lg border px-3 py-2" style={{ background: 'var(--lp-surface-elevated)', borderColor: 'var(--lp-border)' }}>
-                <label htmlFor="pricing-country" className="caption-2" style={{ color: 'var(--lp-text-muted)' }}>Country</label>
-                <select
-                  id="pricing-country"
-                  value={selectedCountry.code}
-                  onChange={e => handleCountryChange(e.target.value)}
-                  className="body-5 bg-transparent border-0 outline-none cursor-pointer"
-                  style={{ color: 'var(--lp-text)' }}
-                >
-                  {COUNTRIES.map(c => (
-                    <option key={c.code} value={c.code} style={{ color: '#000000', background: '#ffffff' }}>
-                      {c.name} ({c.currency})
-                    </option>
-                  ))}
-                </select>
-              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1044,7 +1029,7 @@ export default function Landing() {
             </div>
 
             <div className="lg:col-span-8 flex flex-col gap-3">
-              {FAQS.map((faq, i) => (
+              {FAQS.slice(0, visibleFaqs).map((faq, i) => (
                 <div
                   key={faq.q}
                   className="rounded-lg border overflow-hidden"
@@ -1084,6 +1069,18 @@ export default function Landing() {
                   </div>
                 </div>
               ))}
+              {visibleFaqs < FAQS.length && (
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleFaqs(FAQS.length)}
+                    className="lp-btn button-sm border-0 cursor-pointer px-5 py-2.5"
+                    style={{ background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)' }}
+                  >
+                    Load More
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </RevealSection>

@@ -7,7 +7,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 // fee (not GST — ApplyMate isn't GST-registered): 3% India, 5% intl.
 const BASE_AMOUNT_INDIA = 9900   // paise
 const BASE_AMOUNT_INTL  = 1000   // cents
-const FEE_PCT_INDIA = 3
+const FEE_PCT_INDIA = 0
 const FEE_PCT_INTL  = 5
 
 // Google Meet invites go to a Gmail address.
