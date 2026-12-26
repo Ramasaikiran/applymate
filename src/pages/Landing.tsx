@@ -231,6 +231,7 @@ export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [activeNav, setActiveNav] = useState<string>('how-it-works')
+  const [showSticky, setShowSticky] = useState(false)
   const [countryCode, setCountryCode] = useState<string>(() => {
     try {
       const saved = localStorage.getItem('applymate-country')
@@ -290,6 +291,24 @@ export default function Landing() {
     setMenuOpen(false)
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
+
+  /* Show sticky bottom bar after scrolling past hero */
+  useEffect(() => {
+    let rafId = 0
+    const update = () => {
+      rafId = 0
+      setShowSticky(window.scrollY > 520)
+    }
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafId) window.cancelAnimationFrame(rafId)
+    }
+  }, [])
 
   /* Auth redirect */
   useEffect(() => {
@@ -1142,7 +1161,7 @@ export default function Landing() {
       </main>
 
       {/* FOOTER (Bordered two-panel layout matching Image 1; no X crossmark; monochrome Subscribe button) */}
-      <footer className="px-6 py-16" style={{ background: '#000000', color: '#ffffff' }}>
+      <footer className="px-6 pt-16 pb-28" style={{ background: '#000000', color: '#ffffff' }}>
         <div className="max-w-5xl mx-auto border rounded-none grid grid-cols-1 lg:grid-cols-12" style={{ borderColor: '#272727' }}>
           {/* Left column: Brand + Copyright + Socials + Currency */}
           <div className="lg:col-span-4 p-8 flex flex-col justify-between gap-10 border-b lg:border-b-0 lg:border-r" style={{ borderColor: '#272727' }}>
@@ -1289,6 +1308,41 @@ export default function Landing() {
           </div>
         </div>
       </footer>
+
+      {/* Sticky bottom conversion bar */}
+      <div
+        role="region"
+        aria-label="Quick signup"
+        className="fixed bottom-0 left-0 right-0 z-[180] border-t px-6 py-4"
+        style={{
+          background: '#000000',
+          borderColor: '#272727',
+          transform: showSticky ? 'translateY(0)' : 'translateY(100%)',
+          transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+      >
+        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+          <p className="title-1 text-white m-0 font-semibold">
+            ApplyMate Job Application Service
+          </p>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={goSignUp}
+              className="lp-btn button-sm rounded-lg border-0 cursor-pointer px-4 py-2.5 shrink-0"
+              style={{ background: '#ffffff', color: '#000000' }}
+            >
+              Get started for free
+            </button>
+            <div className="hidden sm:flex items-center pl-4 border-l gap-2" style={{ borderColor: '#272727' }}>
+              <span className="body-6 line-through" style={{ color: '#a3a3a3' }}>
+                {formatMoney(planPrice(selectedCountry, 'basic').price, selectedCountry)}
+              </span>
+              <span className="body-4 text-white">Free to start</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <style>{`
         @keyframes inboxMarquee {
