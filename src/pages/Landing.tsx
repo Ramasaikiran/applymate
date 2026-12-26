@@ -1020,12 +1020,9 @@ export default function Landing() {
               <p className="caption-3 uppercase tracking-widest mb-3" style={{ color: 'var(--lp-text-muted)' }}>
                 Common questions
               </p>
-              <h2 className="heading-3 mb-4" style={{ color: 'var(--lp-text)' }}>
+              <h2 className="heading-3" style={{ color: 'var(--lp-text)' }}>
                 Everything you&apos;re wondering about
               </h2>
-              <p className="caption-2" style={{ color: 'var(--lp-text-muted)' }}>
-                More questions? <a href="/faq.html" className="underline" style={{ color: 'var(--lp-text)' }}>See all FAQs</a>
-              </p>
             </div>
 
             <div className="lg:col-span-8 flex flex-col gap-3">
