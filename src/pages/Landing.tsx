@@ -3,7 +3,8 @@ import { useEffect, useState, useRef, Suspense, lazy, type ReactNode } from 'rea
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { recruiterHome } from '../lib/routing'
-import { getCountry, planPrice, formatMoney, COUNTRIES, type PaidPlanId } from '../lib/pricing'
+import { getCountry, COUNTRIES, planPrice, formatMoney, type PaidPlanId } from '../lib/pricing'
+import { supabase } from '../lib/supabase'
 
 const CallbackHighlights = lazy(() => import('../components/CallbackHighlights'))
 const Testimonials = lazy(() => import('../components/Testimonials'))
@@ -115,88 +116,6 @@ function CompanyImg({ name, src, width, wordmark, dark }: { name: string; src: s
   ) : (
     <img src={src} alt={`${name} logo`} loading="lazy" decoding="async" fetchPriority="low" width={32} height={32} onError={() => setFailed(true)}
       className="w-8 h-8 shrink-0 object-contain" />
-  )
-}
-
-/* Footer newsletter signup (Outskill-style email capture) */
-function FooterNewsletter() {
-  const [email, setEmail] = useState('')
-  const [sent, setSent] = useState(false)
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email.trim()) return
-    track('newsletter_signup', { location: 'footer' })
-    // TODO: wire to a real newsletter/CRM endpoint. For now we just acknowledge locally.
-    setSent(true)
-  }
-
-  if (sent) {
-    return <p className="body-6 shrink-0" style={{ color: '#ffffff' }}>You're on the list. Thanks!</p>
-  }
-
-  return (
-    <form onSubmit={submit} className="flex items-center gap-2 w-full sm:w-auto">
-      <input
-        type="email"
-        required
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-        placeholder="Enter your email"
-        aria-label="Email address"
-        className="flex-1 sm:w-64 min-w-0 rounded-lg px-4 py-2.5 border-0 body-6"
-        style={{ background: '#ffffff', color: '#000000' }}
-      />
-      <button
-        type="submit"
-        className="lp-btn button-sm rounded-lg border-0 cursor-pointer px-4 py-2.5 shrink-0 font-semibold"
-        style={{ background: '#C8FF3D', color: '#0a2e00' }}
-      >
-        Subscribe
-      </button>
-    </form>
-  )
-}
-
-/* Sticky bottom price-anchor CTA bar (Outskill-style) */
-function StickyCtaBar({ onCta }: { onCta: () => void }) {
-  const { session } = useAuth()
-  const [dismissed, setDismissed] = useState(false)
-  if (session || dismissed) return null
-
-  return (
-    <div
-      className="fixed bottom-0 left-0 right-0 z-[150] border-t px-4 py-3 flex items-center justify-between gap-4 flex-wrap"
-      style={{ background: '#000000', borderColor: '#272727', color: '#ffffff' }}
-    >
-      <div className="flex items-center gap-3 min-w-0">
-        <span className="title-4 whitespace-nowrap">Start applying today</span>
-        <span className="caption-5 whitespace-nowrap" style={{ color: '#a3a3a3' }}>
-          Free to start · 7-day plans from{' '}
-          <span style={{ textDecoration: 'line-through', color: '#757575' }}>₹500</span>{' '}
-          <span style={{ color: '#ffffff' }}>₹99</span>
-        </span>
-      </div>
-      <div className="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          onClick={onCta}
-          className="lp-btn button-sm rounded-lg border-0 cursor-pointer px-3 py-2"
-          style={{ background: '#ffffff', color: '#000000' }}
-        >
-          Get started free
-        </button>
-        <button
-          type="button"
-          onClick={() => setDismissed(true)}
-          aria-label="Dismiss"
-          className="lp-btn p-2 rounded-lg border-0 bg-transparent cursor-pointer"
-          style={{ color: '#a3a3a3' }}
-        >
-          <IconX />
-        </button>
-      </div>
-    </div>
   )
 }
 
@@ -312,6 +231,51 @@ export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [activeNav, setActiveNav] = useState<string>('how-it-works')
+  const [countryCode, setCountryCode] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem('applymate-country')
+      if (saved && getCountry(saved)) return saved
+    } catch { /* ignore */ }
+    return 'IN'
+  })
+  const [newsletterEmail, setNewsletterEmail] = useState('')
+  const [newsletterBusy, setNewsletterBusy] = useState(false)
+  const [newsletterMsg, setNewsletterMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
+
+  function handleCountryChange(code: string) {
+    setCountryCode(code)
+    try { localStorage.setItem('applymate-country', code) } catch { /* ignore */ }
+  }
+
+  async function handleNewsletterSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    const email = newsletterEmail.trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setNewsletterMsg({ type: 'err', text: 'Enter a valid email address.' })
+      return
+    }
+    setNewsletterBusy(true)
+    setNewsletterMsg(null)
+    try {
+      const { error } = await supabase
+        .from('newsletter_subscribers')
+        .insert({ email, source: 'landing_footer' })
+      if (error) {
+        if (error.code === '23505') {
+          setNewsletterMsg({ type: 'ok', text: 'You are already subscribed.' })
+        } else {
+          setNewsletterMsg({ type: 'err', text: error.message || 'Could not subscribe. Try again later.' })
+        }
+      } else {
+        setNewsletterMsg({ type: 'ok', text: 'Subscribed. We will keep you updated.' })
+        setNewsletterEmail('')
+      }
+    } catch {
+      setNewsletterMsg({ type: 'err', text: 'Could not subscribe. Try again later.' })
+    } finally {
+      setNewsletterBusy(false)
+    }
+  }
 
   function toggleTheme() {
     setTheme(t => {
@@ -401,11 +365,13 @@ export default function Landing() {
     },
   ]
 
-  const IN = getCountry('IN')!
+  const selectedCountry = getCountry(countryCode) ?? getCountry('IN')!
+  const isIndia = selectedCountry.code === 'IN'
+  const addonPriceLabel = isIndia ? '₹99 + 3% fee' : '$10 + 5% fee'
   const PLANS: { name: string; price: string; per: string; tag?: string; points: string[]; cta: string; highlight?: boolean }[] = [
     {
       name: 'Free',
-      price: formatMoney(0, IN),
+      price: formatMoney(0, selectedCountry),
       per: 'always free',
       points: ['Daily matched job feed', 'You apply yourself', 'Up to 30 applications a month'],
       cta: 'Start free',
@@ -418,7 +384,7 @@ export default function Landing() {
       ] as [string, PaidPlanId, string[]][]
     ).map(([name, id, points]) => ({
       name,
-      price: formatMoney(planPrice(IN, id).price, IN),
+      price: formatMoney(planPrice(selectedCountry, id).price, selectedCountry),
       per: 'for 30 days',
       points,
       tag: id === 'basic' ? undefined : 'We apply for you',
@@ -608,7 +574,7 @@ export default function Landing() {
             </button>
 
             <p className="body-4 mt-2" style={{ color: 'var(--lp-text)' }}>
-              150+ interview calls for members · 1 member hired at Nestack Technologies
+              50+ interview calls for members · 1 member hired at Nestack Technologies
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-1">
@@ -662,9 +628,12 @@ export default function Landing() {
 
         {/* COMPANIES STRIP */}
         <section className="py-12 overflow-hidden border-y" style={{ borderColor: 'var(--lp-border)' }}>
-          <h2 className="caption-3 uppercase tracking-widest text-center mb-6 px-6" style={{ color: 'var(--lp-text-muted)' }}>
+          <h2 className="caption-3 uppercase tracking-widest text-center mb-2 px-6" style={{ color: 'var(--lp-text-muted)' }}>
             Companies our users interviewed at
           </h2>
+          <p className="caption-2 text-center mb-6 px-6" style={{ color: 'var(--lp-text-muted)' }}>
+            Nestack Technologies, Google, Amazon, Salesforce, Wipro, Stripe, Turing, micro1, Growth School and Moodle
+          </p>
           <div className="w-full overflow-hidden">
             <div className="inbox-marquee-track flex w-max gap-3 py-1" role="list" aria-label="Companies our users interviewed at">
               {[...COMPANIES, ...COMPANIES].map((c, i) => (
@@ -672,12 +641,10 @@ export default function Landing() {
                   key={c.name + i}
                   role="listitem"
                   aria-hidden={i >= COMPANIES.length}
-                  tabIndex={0}
-                  onClick={e => e.currentTarget.classList.toggle('lp-color-active')}
-                  className="lp-color-reveal flex items-center justify-center gap-3 shrink-0 h-16 px-6 rounded-2xl border cursor-pointer"
+                  className="flex items-center justify-center gap-3 shrink-0 h-16 px-6 rounded-2xl border"
                   style={{
-                    background: c.dark ? '#181818' : 'var(--lp-surface-alt)',
-                    borderColor: c.dark ? '#272727' : 'var(--lp-border)',
+                    background: c.dark ? '#0f0f0f' : '#ffffff',
+                    borderColor: c.dark ? '#272727' : '#e5e5e5',
                   }}
                 >
                   {c.wordmark ? (
@@ -685,14 +652,14 @@ export default function Landing() {
                   ) : c.logo ? (
                     <>
                       <CompanyImg name={c.name} src={c.logo} width={32} />
-                      <span className="title-4 whitespace-nowrap" style={{ color: 'var(--lp-text-muted)' }}>{c.name}</span>
+                      <span className="title-4 whitespace-nowrap" style={{ color: c.color ?? '#2b2b2b' }}>{c.name}</span>
                     </>
                   ) : (
                     <>
                       <span aria-hidden="true" className="w-8 h-8 rounded-full text-white body-4 flex items-center justify-center shrink-0" style={{ background: c.color }}>
                         {c.name[0]}
                       </span>
-                      <span className="title-4 whitespace-nowrap" style={{ color: 'var(--lp-text-muted)' }}>{c.name}</span>
+                      <span className="title-4 whitespace-nowrap" style={{ color: c.color ?? '#2b2b2b' }}>{c.name}</span>
                     </>
                   )}
                 </div>
@@ -806,7 +773,7 @@ export default function Landing() {
             <p className="caption-3 uppercase tracking-widest mb-3" style={{ color: '#a3a3a3' }}>
               Straight from members' inboxes
             </p>
-            <h2 className="heading-2 mb-4 text-white">150+ interview calls</h2>
+            <h2 className="heading-2 mb-4 text-white">50+ interview calls</h2>
             <p className="body-3" style={{ color: '#a3a3a3' }}>
               Screening call invites, interview confirmations, and recruiter replies straight from member inboxes.
             </p>
@@ -886,12 +853,28 @@ export default function Landing() {
         {/* PRICING + ADD-ONS */}
         <RevealSection id="pricing" className="px-6 py-24" style={{ background: 'var(--lp-surface-alt)' }}>
           <div className="max-w-5xl mx-auto">
-            <div className="max-w-[680px] mx-auto text-center mb-12">
+            <div className="max-w-[680px] mx-auto text-center mb-10">
               <p className="caption-3 uppercase tracking-widest mb-3" style={{ color: 'var(--lp-text-muted)' }}>Pricing</p>
               <h2 className="heading-2 mb-4" style={{ color: 'var(--lp-text)' }}>Simple pricing. No auto renewal.</h2>
-              <p className="body-3" style={{ color: 'var(--lp-text-muted)' }}>
+              <p className="body-3 mb-6" style={{ color: 'var(--lp-text-muted)' }}>
                 Start free and apply yourself, or let our team apply for you.
               </p>
+              <div className="inline-flex items-center gap-2 rounded-lg border px-3 py-2" style={{ background: 'var(--lp-surface-elevated)', borderColor: 'var(--lp-border)' }}>
+                <label htmlFor="pricing-country" className="caption-2" style={{ color: 'var(--lp-text-muted)' }}>Country</label>
+                <select
+                  id="pricing-country"
+                  value={selectedCountry.code}
+                  onChange={e => handleCountryChange(e.target.value)}
+                  className="body-5 bg-transparent border-0 outline-none cursor-pointer"
+                  style={{ color: 'var(--lp-text)' }}
+                >
+                  {COUNTRIES.map(c => (
+                    <option key={c.code} value={c.code} style={{ color: '#000000', background: '#ffffff' }}>
+                      {c.name} ({c.currency})
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -941,53 +924,114 @@ export default function Landing() {
               ))}
             </div>
 
+            <p className="caption-2 text-center mt-6 max-w-[680px] mx-auto" style={{ color: 'var(--lp-text-muted)' }}>
+              Prices shown for {selectedCountry.name} ({selectedCountry.currency}). Pay once with no auto renewal.{' '}
+              <a href="/pricing.html" className="underline" style={{ color: 'var(--lp-text)' }}>Full pricing and countries</a>
+            </p>
 
-            {/* One-time add-ons */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-12">
-              <div id="mock-interview" className="rounded-2xl border p-6 flex flex-col justify-between" style={{ background: 'var(--lp-surface-elevated)', borderColor: 'var(--lp-border)' }}>
-                <div>
-                  <span className="caption-3 rounded-lg px-2 py-1 border inline-block mb-3" style={{ borderColor: 'var(--lp-border)', color: 'var(--lp-text-muted)' }}>
-                    No subscription needed
-                  </span>
-                  <h3 className="heading-5 mb-2" style={{ color: 'var(--lp-text)' }}>Live Mock Interview</h3>
-                  <p className="body-6 mb-4" style={{ color: 'var(--lp-text-muted)' }}>
-                    A one hour video interview over Google Meet with our team for your target role, plus actionable feedback afterward.
-                  </p>
-                </div>
-                <div className="flex items-center justify-between gap-4 pt-4 border-t" style={{ borderColor: 'var(--lp-border)' }}>
-                  <span className="caption-2" style={{ color: 'var(--lp-text-muted)' }}>₹99</span>
-                  <button
-                    type="button"
-                    onClick={goMockInterview}
-                    className="lp-btn button-sm rounded-lg border-0 cursor-pointer px-3 py-2"
-                    style={{ background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)' }}
-                  >
-                    Book Mock Interview
-                  </button>
-                </div>
-              </div>
+            {/* Editorial Live Session Cards (matching Image 2 layout) */}
+            <div className="mt-20">
+              <p className="caption-3 uppercase tracking-widest mb-2" style={{ color: 'var(--lp-text-muted)' }}>
+                Continue your preparation
+              </p>
+              <h3 className="heading-3 mb-8" style={{ color: 'var(--lp-text)' }}>
+                Ready for more? Book a live session
+              </h3>
 
-              <div id="resume-review" className="rounded-2xl border p-6 flex flex-col justify-between" style={{ background: 'var(--lp-surface-elevated)', borderColor: 'var(--lp-border)' }}>
-                <div>
-                  <span className="caption-3 rounded-lg px-2 py-1 border inline-block mb-3" style={{ borderColor: 'var(--lp-border)', color: 'var(--lp-text-muted)' }}>
-                    No subscription needed
-                  </span>
-                  <h3 className="heading-5 mb-2" style={{ color: 'var(--lp-text)' }}>Live 1:1 Resume Review</h3>
-                  <p className="body-6 mb-4" style={{ color: 'var(--lp-text-muted)' }}>
-                    Pick a slot on the calendar and join a live 1:1 session where we review your resume structure, wording, and impact together.
-                  </p>
-                </div>
-                <div className="flex items-center justify-between gap-4 pt-4 border-t" style={{ borderColor: 'var(--lp-border)' }}>
-                  <span className="caption-2" style={{ color: 'var(--lp-text-muted)' }}>₹99</span>
-                  <button
-                    type="button"
-                    onClick={goResumeReview}
-                    className="lp-btn button-sm rounded-lg border-0 cursor-pointer px-3 py-2"
-                    style={{ background: 'var(--lp-accent-bg)', color: 'var(--lp-accent-text)' }}
-                  >
-                    Book Resume Review
-                  </button>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Card 1: Live Mock Interview */}
+                <article
+                  id="mock-interview"
+                  onClick={goMockInterview}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goMockInterview() } }}
+                  className="lp-btn group relative rounded-2xl overflow-hidden border cursor-pointer flex flex-col justify-end min-h-[380px] p-6"
+                  style={{ borderColor: 'var(--lp-border)', background: '#000000' }}
+                >
+                  <img
+                    src="/card-mock-interview.jpg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.55) 48%, #000000 88%)' }}
+                  />
+                  <div className="relative z-10 text-white">
+                    <p className="caption-3 mb-2" style={{ color: '#d4d4d4' }}>
+                      No subscription needed · {addonPriceLabel}
+                    </p>
+                    <h4 className="heading-4 mb-2 text-white">Live Mock Interview</h4>
+                    <p className="body-6 mb-5 max-w-md" style={{ color: '#d4d4d4' }}>
+                      Practice with our team in a real one hour video interview tailored to your target role, followed by direct feedback.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-4 caption-4" style={{ color: '#e5e5e5' }}>
+                      <span className="inline-flex items-center gap-1.5">
+                        <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="20" aria-hidden="true"><circle cx="128" cy="128" r="96" /><polyline points="128 72 128 128 168 128" /></svg>
+                        1 Hour
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="20" aria-hidden="true"><rect x="32" y="56" width="192" height="144" rx="16" /><line x1="88" y1="224" x2="168" y2="224" /></svg>
+                        Google Meet
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="20" aria-hidden="true"><circle cx="128" cy="128" r="96" /><path d="M36 128h184M128 32a140 140 0 0 1 0 192M128 32a140 140 0 0 0 0 192" /></svg>
+                        13 Countries
+                      </span>
+                    </div>
+                  </div>
+                </article>
+
+                {/* Card 2: Live 1:1 Resume Review */}
+                <article
+                  id="resume-review"
+                  onClick={goResumeReview}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goResumeReview() } }}
+                  className="lp-btn group relative rounded-2xl overflow-hidden border cursor-pointer flex flex-col justify-end min-h-[380px] p-6"
+                  style={{ borderColor: 'var(--lp-border)', background: '#000000' }}
+                >
+                  <img
+                    src="/card-resume-review.jpg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.55) 48%, #000000 88%)' }}
+                  />
+                  <div className="relative z-10 text-white">
+                    <p className="caption-3 mb-2" style={{ color: '#d4d4d4' }}>
+                      No subscription needed · {addonPriceLabel}
+                    </p>
+                    <h4 className="heading-4 mb-2 text-white">Live 1:1 Resume Review</h4>
+                    <p className="body-6 mb-5 max-w-md" style={{ color: '#d4d4d4' }}>
+                      Pick a slot on the calendar and join our team to refine your resume structure, wording, and measurable impact.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-4 caption-4" style={{ color: '#e5e5e5' }}>
+                      <span className="inline-flex items-center gap-1.5">
+                        <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="20" aria-hidden="true"><circle cx="128" cy="128" r="96" /><polyline points="128 72 128 128 168 128" /></svg>
+                        1 Hour
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="20" aria-hidden="true"><rect x="32" y="56" width="192" height="144" rx="16" /><line x1="88" y1="224" x2="168" y2="224" /></svg>
+                        Live 1:1 Session
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="20" aria-hidden="true"><circle cx="128" cy="128" r="96" /><path d="M36 128h184M128 32a140 140 0 0 1 0 192M128 32a140 140 0 0 0 0 192" /></svg>
+                        13 Countries
+                      </span>
+                    </div>
+                  </div>
+                </article>
               </div>
             </div>
           </div>
@@ -1051,6 +1095,9 @@ export default function Landing() {
             ))}
           </div>
 
+          <p className="caption-2 mt-6 text-center" style={{ color: 'var(--lp-text-muted)' }}>
+            More questions? <a href="/faq.html" className="underline" style={{ color: 'var(--lp-text)' }}>See all FAQs</a>
+          </p>
         </RevealSection>
 
         {/* 6. FINAL CTA + RISK REVERSAL (A2: identical to top CTA) */}
@@ -1094,94 +1141,110 @@ export default function Landing() {
         </RevealSection>
       </main>
 
-      {/* FOOTER (Outskill-style: bordered card, brand + nav columns, newsletter row) */}
-      <footer className="px-6 pt-16 pb-28" style={{ background: '#000000', color: '#ffffff' }}>
-        <div className="max-w-5xl mx-auto rounded-2xl border overflow-hidden" style={{ borderColor: '#272727' }}>
-
-          <div className="flex flex-col lg:flex-row">
-            {/* Brand column */}
-            <div
-              className="lg:w-72 shrink-0 p-8 flex flex-col justify-between gap-10 border-b lg:border-b-0 lg:border-r"
-              style={{ borderColor: '#272727' }}
-            >
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <img src="/logo-mark-96.webp" alt="ApplyMate" width={24} height={24} loading="lazy" decoding="async" className="w-6 h-6 object-contain" />
-                  <span className="title-4">ApplyMate</span>
-                </div>
-                <p className="caption-5" style={{ color: '#a3a3a3' }}>
-                  © 2026 ApplyMate. All rights reserved.
-                </p>
-                <p className="caption-5 mt-3" style={{ color: '#757575' }}>
-                  Need help? Write to <a href="mailto:support@applymate.in" className="hover:underline" style={{ color: '#ffffff' }}>support@applymate.in</a>
-                </p>
+      {/* FOOTER (Bordered two-panel layout matching Image 1; no X crossmark; monochrome Subscribe button) */}
+      <footer className="px-6 py-16" style={{ background: '#000000', color: '#ffffff' }}>
+        <div className="max-w-5xl mx-auto border rounded-none grid grid-cols-1 lg:grid-cols-12" style={{ borderColor: '#272727' }}>
+          {/* Left column: Brand + Copyright + Socials + Currency */}
+          <div className="lg:col-span-4 p-8 flex flex-col justify-between gap-10 border-b lg:border-b-0 lg:border-r" style={{ borderColor: '#272727' }}>
+            <div className="lg:my-auto lg:text-center">
+              <div className="inline-flex items-center gap-2 mb-3">
+                <img src="/logo-mark-96.webp" alt="ApplyMate" width={24} height={24} loading="lazy" decoding="async" className="w-6 h-6 object-contain" />
+                <span className="heading-5 text-white">ApplyMate</span>
               </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-4">
-                  <a href="https://www.instagram.com/applymate.in" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-80 opacity-100 transition-opacity">
-                    <svg width="18" height="18" viewBox="0 0 24 24">
-                      <defs>
-                        <linearGradient id="igGradFooter" x1="0%" y1="100%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#FFDC80"/>
-                          <stop offset="25%" stopColor="#FCAF45"/>
-                          <stop offset="50%" stopColor="#E1306C"/>
-                          <stop offset="75%" stopColor="#C13584"/>
-                          <stop offset="100%" stopColor="#5851DB"/>
-                        </linearGradient>
-                      </defs>
-                      <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="url(#igGradFooter)" strokeWidth="2"/>
-                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="url(#igGradFooter)" strokeWidth="2"/>
-                      <circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C"/>
-                    </svg>
-                  </a>
-                  <a href="https://x.com/rsk9588" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" style={{ color: '#ffffff' }} className="hover:opacity-80 opacity-100 transition-opacity">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                  </a>
-                  <a href="https://whatsapp.com/channel/0029VbA37aS0AgWJ2nQNYT2D" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style={{ color: '#25D366' }} className="hover:opacity-80 opacity-100 transition-opacity">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
-                  </a>
-                  <a href="https://www.linkedin.com/company/applym-ate/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ color: '#0A66C2' }} className="hover:opacity-80 opacity-100 transition-opacity">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.114 20.452H3.558V9h3.556v11.452z"/></svg>
-                  </a>
-                </div>
-
-                {/* Country / currency display. Cosmetic only, matches the IN pricing shown above; wiring it to switch prices site-wide is a separate change. */}
-                <select
-                  aria-label="Currency"
-                  defaultValue="IN"
-                  className="rounded-lg border px-2 py-1.5 caption-5 bg-transparent cursor-pointer"
-                  style={{ borderColor: '#272727', color: '#ffffff' }}
-                >
-                  {COUNTRIES.map(c => (
-                    <option key={c.code} value={c.code} style={{ color: '#000000' }}>{c.currency}</option>
-                  ))}
-                </select>
-              </div>
+              <p className="caption-5 m-0" style={{ color: '#a3a3a3' }}>
+                © 2026 ApplyMate. All rights reserved.
+              </p>
             </div>
 
-            {/* Nav columns */}
-            <div className="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-8 p-8">
+            <div className="flex flex-wrap items-center lg:justify-center gap-2">
+              <a
+                href="https://www.linkedin.com/company/applym-ate/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="ApplyMate on LinkedIn"
+                className="lp-btn w-9 h-9 rounded-md border flex items-center justify-center"
+                style={{ borderColor: '#272727', background: '#181818', color: '#ffffff' }}
+              >
+                <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="32" y="32" width="192" height="192" rx="16" />
+                  <line x1="120" y1="112" x2="120" y2="176" />
+                  <line x1="88" y1="112" x2="88" y2="176" />
+                  <path d="M120 140a28 28 0 0 1 56 0v36" />
+                  <circle cx="88" cy="84" r="10" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a
+                href="https://whatsapp.com/channel/0029VbA37aS0AgWJ2nQNYT2D"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="ApplyMate WhatsApp channel"
+                className="lp-btn w-9 h-9 rounded-md border flex items-center justify-center"
+                style={{ borderColor: '#272727', background: '#181818', color: '#ffffff' }}
+              >
+                <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M45.4 177A95.9 95.9 0 1 1 79 210.6l-36.7 12.2a8 8 0 0 1-10.1-10.1Z" />
+                  <path d="M152 152c-16 0-40-24-40-40l12-12-12-20-12 8c-8 16 12 60 52 72l8-12-20-12Z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/applymate.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="ApplyMate on Instagram"
+                className="lp-btn w-9 h-9 rounded-md border flex items-center justify-center"
+                style={{ borderColor: '#272727', background: '#181818', color: '#ffffff' }}
+              >
+                <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="128" cy="128" r="40" />
+                  <rect x="36" y="36" width="184" height="184" rx="48" />
+                  <circle cx="180" cy="76" r="10" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a
+                href="https://t.me/+NB5jne1iHO4yZjdl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="ApplyMate Telegram channel"
+                className="lp-btn w-9 h-9 rounded-md border flex items-center justify-center"
+                style={{ borderColor: '#272727', background: '#181818', color: '#ffffff' }}
+              >
+                <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M88 134.9 177.9 214a8 8 0 0 0 13.1-4.2L228.6 45.6a8 8 0 0 0-10.7-9.2L33.3 108.9c-7.4 2.9-6.4 13.7 1.4 15.3l53.3 10.7Z" />
+                  <line x1="88" y1="134.9" x2="224.1" y2="36.6" />
+                </svg>
+              </a>
+
+              <label htmlFor="footer-country" className="sr-only">Currency and country</label>
+              <select
+                id="footer-country"
+                value={selectedCountry.code}
+                onChange={e => handleCountryChange(e.target.value)}
+                className="h-9 px-2.5 rounded-md border caption-4 cursor-pointer outline-none"
+                style={{ borderColor: '#272727', background: '#181818', color: '#ffffff' }}
+              >
+                {COUNTRIES.map(c => (
+                  <option key={c.code} value={c.code} style={{ color: '#000000', background: '#ffffff' }}>
+                    {c.currency} ({c.code})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Right column: Links (top) + Newsletter (bottom) */}
+          <div className="lg:col-span-8 flex flex-col">
+            <div className="p-8 grid grid-cols-2 sm:grid-cols-4 gap-8 flex-1">
               {[
-                { title: 'Plans', links: [['Free', '/sign-up'], ['Basic', '/pricing.html'], ['Pro', '/pricing.html'], ['Max Pro', '/pricing.html']] },
-                { title: 'Product', links: [['How it works', '/how-it-works.html'], ['Compare', '/compare-ways-to-apply.html'], ['Resume review', '/resume-review.html'], ['Mock interview', '/mock-interview']] },
-                { title: 'Company', links: [['About', '/about'], ['Contact', '/contact'], ['For recruiters', '/#recruiters'], ['Newsletter', 'https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7541761876850966528']] },
-                { title: 'Legal', links: [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refund policy', '/refund-policy'], ['Status', '/status']] },
+                { title: 'PRODUCT', links: [['Pricing', '/pricing.html'], ['How it works', '/how-it-works.html'], ['FAQ', '/faq.html'], ['Compare', '/compare-ways-to-apply.html'], ['Resume review', '/resume-review.html']] },
+                { title: 'EXPLORE', links: [['India', '/job-application-service-india.html'], ['Countries', '/countries.html'], ['Status', '/status']] },
+                { title: 'COMPANY', links: [['About', '/about'], ['Contact', '/contact'], ['For recruiters', '/#recruiters']] },
+                { title: 'LEGAL', links: [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refund policy', '/refund-policy']] },
               ].map(col => (
                 <div key={col.title}>
-                  <p className="mb-3" style={{ color: '#ffffff', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    {col.title}
-                  </p>
-                  <div className="flex flex-col gap-2">
+                  <p className="caption-3 tracking-wider mb-4" style={{ color: '#ffffff' }}>{col.title}</p>
+                  <div className="flex flex-col gap-2.5">
                     {col.links.map(([label, href]) => (
-                      <a
-                        key={label}
-                        href={href}
-                        target={href.startsWith('http') ? '_blank' : undefined}
-                        rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        className="body-6 no-underline hover:underline"
-                        style={{ color: '#9ca3af' }}
-                      >
+                      <a key={href} href={href} className="body-6 no-underline hover:underline" style={{ color: '#a3a3a3' }}>
                         {label}
                       </a>
                     ))}
@@ -1189,21 +1252,43 @@ export default function Landing() {
                 </div>
               ))}
             </div>
-          </div>
 
-          {/* Newsletter row */}
-          <div className="border-t p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5" style={{ borderColor: '#272727' }}>
-            <div>
-              <p className="title-4 mb-1" style={{ color: '#ffffff' }}>Join our newsletter</p>
-              <p className="body-6" style={{ color: '#a3a3a3' }}>Job search tips and new features, straight to your inbox.</p>
+            <div className="p-8 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-4" style={{ borderColor: '#272727' }}>
+              <div>
+                <p className="body-4 text-white m-0">Join our newsletter</p>
+                <p className="caption-5 m-0 mt-1" style={{ color: '#a3a3a3' }}>Keep up to date with everything ApplyMate</p>
+              </div>
+              <div className="w-full sm:w-auto">
+                <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row w-full sm:w-auto rounded-md overflow-hidden border" style={{ borderColor: '#272727' }}>
+                  <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+                  <input
+                    id="newsletter-email"
+                    type="email"
+                    value={newsletterEmail}
+                    disabled={newsletterBusy}
+                    onChange={e => setNewsletterEmail(e.target.value)}
+                    placeholder="Enter your email"
+                    className="body-6 px-4 py-2.5 bg-white text-black border-0 outline-none w-full sm:w-56"
+                  />
+                  <button
+                    type="submit"
+                    disabled={newsletterBusy}
+                    className="lp-btn button-sm px-5 py-2.5 bg-white text-black border-0 sm:border-l border-[#e5e5e5] cursor-pointer shrink-0 font-semibold"
+                    style={{ background: '#ffffff', color: '#000000' }}
+                  >
+                    {newsletterBusy ? 'Saving…' : 'Subscribe'}
+                  </button>
+                </form>
+                {newsletterMsg && (
+                  <p className="caption-5 mt-2 m-0" style={{ color: newsletterMsg.type === 'ok' ? '#e5e5e5' : '#f87171' }}>
+                    {newsletterMsg.text}
+                  </p>
+                )}
+              </div>
             </div>
-            <FooterNewsletter />
           </div>
         </div>
       </footer>
-
-      {/* Sticky bottom bar (Outskill-style price-anchor CTA) */}
-      <StickyCtaBar onCta={goSignUp} />
 
       <style>{`
         @keyframes inboxMarquee {
@@ -1214,19 +1299,6 @@ export default function Landing() {
         .inbox-marquee-track:hover { animation-play-state: paused; }
         @media (prefers-reduced-motion: reduce) {
           .inbox-marquee-track { animation: none; }
-        }
-        /* Grayscale to color reveal on hover or tap, like the Outskill logo strip */
-        .lp-color-reveal img, .lp-color-reveal svg {
-          filter: grayscale(1);
-          transition: filter 400ms var(--lp-ease);
-        }
-        .lp-color-reveal:hover img, .lp-color-reveal:hover svg,
-        .lp-color-reveal:focus-visible img, .lp-color-reveal:focus-visible svg,
-        .lp-color-reveal.lp-color-active img, .lp-color-reveal.lp-color-active svg {
-          filter: grayscale(0);
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .lp-color-reveal img, .lp-color-reveal svg { transition: none; }
         }
       `}</style>
     </div>
