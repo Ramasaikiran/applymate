@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { recruiterHome } from '../lib/routing'
 import { getCountry, COUNTRIES, planPrice, formatMoney, type PaidPlanId } from '../lib/pricing'
-import { supabase } from '../lib/supabase'
 
 const CallbackHighlights = lazy(() => import('../components/CallbackHighlights'))
 const Testimonials = lazy(() => import('../components/Testimonials'))
@@ -239,43 +238,10 @@ export default function Landing() {
     } catch { /* ignore */ }
     return 'IN'
   })
-  const [newsletterEmail, setNewsletterEmail] = useState('')
-  const [newsletterBusy, setNewsletterBusy] = useState(false)
-  const [newsletterMsg, setNewsletterMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
 
   function handleCountryChange(code: string) {
     setCountryCode(code)
     try { localStorage.setItem('applymate-country', code) } catch { /* ignore */ }
-  }
-
-  async function handleNewsletterSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    const email = newsletterEmail.trim().toLowerCase()
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setNewsletterMsg({ type: 'err', text: 'Enter a valid email address.' })
-      return
-    }
-    setNewsletterBusy(true)
-    setNewsletterMsg(null)
-    try {
-      const { error } = await supabase
-        .from('newsletter_subscribers')
-        .insert({ email, source: 'landing_footer' })
-      if (error) {
-        if (error.code === '23505') {
-          setNewsletterMsg({ type: 'ok', text: 'You are already subscribed.' })
-        } else {
-          setNewsletterMsg({ type: 'err', text: error.message || 'Could not subscribe. Try again later.' })
-        }
-      } else {
-        setNewsletterMsg({ type: 'ok', text: 'Subscribed. We will keep you updated.' })
-        setNewsletterEmail('')
-      }
-    } catch {
-      setNewsletterMsg({ type: 'err', text: 'Could not subscribe. Try again later.' })
-    } finally {
-      setNewsletterBusy(false)
-    }
   }
 
   function toggleTheme() {
@@ -570,15 +536,10 @@ export default function Landing() {
             Job application delegation for 13 countries
           </p>
 
-          <h1 className="heading-1 hero-text-gradient max-w-[680px] mx-auto mb-6">
+          <h1 className="heading-1 hero-text-gradient max-w-[680px] mx-auto mb-8">
             Spend less time applying.<br />
             We apply for you, daily.
           </h1>
-
-          <p className="body-3 max-w-[680px] mx-auto mb-8" style={{ color: 'var(--lp-text-muted)' }}>
-            Create a free account to find matched jobs and track applications yourself.
-            Choose Pro or Max Pro when you want our team to apply for you through official company career portals.
-          </p>
 
           {/* Single Primary CTA above the fold */}
           <div className="flex flex-col items-center gap-3">
@@ -647,12 +608,9 @@ export default function Landing() {
 
         {/* COMPANIES STRIP */}
         <section className="py-12 overflow-hidden border-y" style={{ borderColor: 'var(--lp-border)' }}>
-          <h2 className="caption-3 uppercase tracking-widest text-center mb-2 px-6" style={{ color: 'var(--lp-text-muted)' }}>
+          <h2 className="caption-3 uppercase tracking-widest text-center mb-6 px-6" style={{ color: 'var(--lp-text-muted)' }}>
             Companies our users interviewed at
           </h2>
-          <p className="caption-2 text-center mb-6 px-6" style={{ color: 'var(--lp-text-muted)' }}>
-            Nestack Technologies, Google, Amazon, Salesforce, Wipro, Stripe, Turing, micro1, Growth School and Moodle
-          </p>
           <div className="w-full overflow-hidden">
             <div className="inbox-marquee-track flex w-max gap-3 py-1" role="list" aria-label="Companies our users interviewed at">
               {[...COMPANIES, ...COMPANIES].map((c, i) => (
@@ -1056,8 +1014,8 @@ export default function Landing() {
           </div>
         </RevealSection>
 
-        {/* 5. FAQ (A2 + A7 AEO) */}
-        <RevealSection id="faq" className="px-6 py-24 max-w-3xl mx-auto">
+        {/* 5. FAQ (Two-column card layout matching reference) */}
+        <RevealSection id="faq" className="px-6 py-24 max-w-5xl mx-auto">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -1072,51 +1030,62 @@ export default function Landing() {
               }),
             }}
           />
-          <p className="caption-3 uppercase tracking-widest text-center mb-3" style={{ color: 'var(--lp-text-muted)' }}>FAQ</p>
-          <h2 className="heading-2 text-center mb-12" style={{ color: 'var(--lp-text)' }}>Common questions</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-28">
+              <p className="caption-3 uppercase tracking-widest mb-3" style={{ color: 'var(--lp-text-muted)' }}>
+                Common questions
+              </p>
+              <h2 className="heading-3 mb-4" style={{ color: 'var(--lp-text)' }}>
+                Everything you&apos;re wondering about
+              </h2>
+              <p className="caption-2" style={{ color: 'var(--lp-text-muted)' }}>
+                More questions? <a href="/faq.html" className="underline" style={{ color: 'var(--lp-text)' }}>See all FAQs</a>
+              </p>
+            </div>
 
-          <div className="divide-y border-y" style={{ borderColor: 'var(--lp-border)' }}>
-            {FAQS.map((faq, i) => (
-              <div key={faq.q}>
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  aria-expanded={openFaq === i}
-                  aria-controls={`faq-answer-${i}`}
-                  className="w-full bg-transparent border-0 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+            <div className="lg:col-span-8 flex flex-col gap-3">
+              {FAQS.map((faq, i) => (
+                <div
+                  key={faq.q}
+                  className="rounded-lg border overflow-hidden"
+                  style={{ background: 'var(--lp-surface-alt)', borderColor: 'var(--lp-border)' }}
                 >
-                  <span className="title-3" style={{ color: 'var(--lp-text)' }}>{faq.q}</span>
-                  <span
-                    className="title-1 shrink-0"
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                    aria-expanded={openFaq === i}
+                    aria-controls={`faq-answer-${i}`}
+                    className="w-full bg-transparent border-0 px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  >
+                    <span className="title-4 font-medium" style={{ color: 'var(--lp-text)' }}>{faq.q}</span>
+                    <span
+                      className="title-2 shrink-0 leading-none"
+                      style={{
+                        color: 'var(--lp-text)',
+                        transform: openFaq === i ? 'rotate(45deg)' : 'rotate(0deg)',
+                        transition: 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)',
+                      }}
+                    >
+                      +
+                    </span>
+                  </button>
+                  <div
+                    id={`faq-answer-${i}`}
+                    aria-hidden={openFaq !== i}
                     style={{
-                      color: 'var(--lp-text-muted)',
-                      transform: openFaq === i ? 'rotate(45deg)' : 'rotate(0deg)',
-                      transition: 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)',
+                      display: 'grid',
+                      gridTemplateRows: openFaq === i ? '1fr' : '0fr',
+                      transition: 'grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1)',
                     }}
                   >
-                    +
-                  </span>
-                </button>
-                <div
-                  id={`faq-answer-${i}`}
-                  aria-hidden={openFaq !== i}
-                  style={{
-                    display: 'grid',
-                    gridTemplateRows: openFaq === i ? '1fr' : '0fr',
-                    transition: 'grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1)',
-                  }}
-                >
-                  <div className="overflow-hidden">
-                    <p className="body-6 pb-5" style={{ color: 'var(--lp-text-muted)' }}>{faq.a}</p>
+                    <div className="overflow-hidden">
+                      <p className="body-6 px-5 pb-4 m-0" style={{ color: 'var(--lp-text-muted)' }}>{faq.a}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-
-          <p className="caption-2 mt-6 text-center" style={{ color: 'var(--lp-text-muted)' }}>
-            More questions? <a href="/faq.html" className="underline" style={{ color: 'var(--lp-text)' }}>See all FAQs</a>
-          </p>
         </RevealSection>
 
         {/* 6. FINAL CTA + RISK REVERSAL (A2: identical to top CTA) */}
@@ -1253,9 +1222,9 @@ export default function Landing() {
             </div>
           </div>
 
-          {/* Right column: Links (top) + Newsletter (bottom) */}
-          <div className="lg:col-span-8 flex flex-col">
-            <div className="p-8 grid grid-cols-2 sm:grid-cols-4 gap-8 flex-1">
+          {/* Right column: Links (no newsletter) */}
+          <div className="lg:col-span-8 flex flex-col justify-center">
+            <div className="p-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
               {[
                 { title: 'PRODUCT', links: [['Pricing', '/pricing.html'], ['How it works', '/how-it-works.html'], ['FAQ', '/faq.html'], ['Compare', '/compare-ways-to-apply.html'], ['Resume review', '/resume-review.html']] },
                 { title: 'EXPLORE', links: [['India', '/job-application-service-india.html'], ['Countries', '/countries.html'], ['Status', '/status']] },
@@ -1263,50 +1232,16 @@ export default function Landing() {
                 { title: 'LEGAL', links: [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refund policy', '/refund-policy']] },
               ].map(col => (
                 <div key={col.title}>
-                  <p className="caption-3 tracking-wider mb-4" style={{ color: '#ffffff' }}>{col.title}</p>
+                  <p className="caption-3 tracking-wider mb-4" style={{ color: '#a3a3a3' }}>{col.title}</p>
                   <div className="flex flex-col gap-2.5">
                     {col.links.map(([label, href]) => (
-                      <a key={href} href={href} className="body-6 no-underline hover:underline" style={{ color: '#a3a3a3' }}>
+                      <a key={href} href={href} className="body-6 no-underline hover:underline text-white focus:text-white active:text-white" style={{ color: '#ffffff' }}>
                         {label}
                       </a>
                     ))}
                   </div>
                 </div>
               ))}
-            </div>
-
-            <div className="p-8 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-4" style={{ borderColor: '#272727' }}>
-              <div>
-                <p className="body-4 text-white m-0">Join our newsletter</p>
-                <p className="caption-5 m-0 mt-1" style={{ color: '#a3a3a3' }}>Keep up to date with everything ApplyMate</p>
-              </div>
-              <div className="w-full sm:w-auto">
-                <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row w-full sm:w-auto rounded-md overflow-hidden border" style={{ borderColor: '#272727' }}>
-                  <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-                  <input
-                    id="newsletter-email"
-                    type="email"
-                    value={newsletterEmail}
-                    disabled={newsletterBusy}
-                    onChange={e => setNewsletterEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    className="body-6 px-4 py-2.5 bg-white text-black border-0 outline-none w-full sm:w-56"
-                  />
-                  <button
-                    type="submit"
-                    disabled={newsletterBusy}
-                    className="lp-btn button-sm px-5 py-2.5 bg-white text-black border-0 sm:border-l border-[#e5e5e5] cursor-pointer shrink-0 font-semibold"
-                    style={{ background: '#ffffff', color: '#000000' }}
-                  >
-                    {newsletterBusy ? 'Saving…' : 'Subscribe'}
-                  </button>
-                </form>
-                {newsletterMsg && (
-                  <p className="caption-5 mt-2 m-0" style={{ color: newsletterMsg.type === 'ok' ? '#e5e5e5' : '#f87171' }}>
-                    {newsletterMsg.text}
-                  </p>
-                )}
-              </div>
             </div>
           </div>
         </div>
