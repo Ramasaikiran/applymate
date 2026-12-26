@@ -593,7 +593,7 @@ export default function Landing() {
             </button>
 
             <p className="body-4 mt-2" style={{ color: 'var(--lp-text)' }}>
-              50+ interview calls for members · 1 member hired at Nestack Technologies
+              150+ interview calls for members · 1 member hired at Nestack Technologies
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-1">
@@ -792,7 +792,7 @@ export default function Landing() {
             <p className="caption-3 uppercase tracking-widest mb-3" style={{ color: '#a3a3a3' }}>
               Straight from members' inboxes
             </p>
-            <h2 className="heading-2 mb-4 text-white">50+ interview calls</h2>
+            <h2 className="heading-2 mb-4 text-white">150+ interview calls</h2>
             <p className="body-3" style={{ color: '#a3a3a3' }}>
               Screening call invites, interview confirmations, and recruiter replies straight from member inboxes.
             </p>
@@ -1175,21 +1175,17 @@ export default function Landing() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center lg:justify-center gap-2">
+            <div className="flex flex-wrap items-center lg:justify-center gap-2.5">
               <a
                 href="https://www.linkedin.com/company/applym-ate/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="ApplyMate on LinkedIn"
-                className="lp-btn w-9 h-9 rounded-md border flex items-center justify-center"
-                style={{ borderColor: '#272727', background: '#181818', color: '#ffffff' }}
+                className="lp-btn inline-flex items-center justify-center rounded-full"
               >
-                <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="32" y="32" width="192" height="192" rx="16" />
-                  <line x1="120" y1="112" x2="120" y2="176" />
-                  <line x1="88" y1="112" x2="88" y2="176" />
-                  <path d="M120 140a28 28 0 0 1 56 0v36" />
-                  <circle cx="88" cy="84" r="10" fill="currentColor" stroke="none" />
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                  <circle cx="16" cy="16" r="16" fill="#0a66c2" />
+                  <text x="16" y="21.5" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff" fontFamily="Geist, sans-serif">in</text>
                 </svg>
               </a>
               <a
@@ -1197,12 +1193,12 @@ export default function Landing() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="ApplyMate WhatsApp channel"
-                className="lp-btn w-9 h-9 rounded-md border flex items-center justify-center"
-                style={{ borderColor: '#272727', background: '#181818', color: '#ffffff' }}
+                className="lp-btn inline-flex items-center justify-center rounded-full"
               >
-                <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M45.4 177A95.9 95.9 0 1 1 79 210.6l-36.7 12.2a8 8 0 0 1-10.1-10.1Z" />
-                  <path d="M152 152c-16 0-40-24-40-40l12-12-12-20-12 8c-8 16 12 60 52 72l8-12-20-12Z" />
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                  <circle cx="16" cy="16" r="16" fill="#25d366" />
+                  <path d="M16 7.5a8.5 8.5 0 0 0-7.3 12.9L7.5 24.5l4.2-1.1A8.5 8.5 0 1 0 16 7.5z" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" />
+                  <path d="M13 12.6c.6 2.4 2.9 4.7 5.8 5.8l1.2-1.4-2-1.2-.9.8c-.9-.5-1.9-1.4-2.4-2.4l.8-.9-1.2-2z" fill="#fff" />
                 </svg>
               </a>
               <a
@@ -1210,13 +1206,21 @@ export default function Landing() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="ApplyMate on Instagram"
-                className="lp-btn w-9 h-9 rounded-md border flex items-center justify-center"
-                style={{ borderColor: '#272727', background: '#181818', color: '#ffffff' }}
+                className="lp-btn inline-flex items-center justify-center rounded-full"
               >
-                <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="128" cy="128" r="40" />
-                  <rect x="36" y="36" width="184" height="184" rx="48" />
-                  <circle cx="180" cy="76" r="10" fill="currentColor" stroke="none" />
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="amIgFooter" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0" stopColor="#feda75" />
+                      <stop offset=".35" stopColor="#fa7e1e" />
+                      <stop offset=".65" stopColor="#d62976" />
+                      <stop offset="1" stopColor="#4f5bd5" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="16" cy="16" r="16" fill="url(#amIgFooter)" />
+                  <rect x="9" y="9" width="14" height="14" rx="4" fill="none" stroke="#fff" strokeWidth="1.8" />
+                  <circle cx="16" cy="16" r="3.3" fill="none" stroke="#fff" strokeWidth="1.8" />
+                  <circle cx="20.2" cy="11.8" r="1" fill="#fff" />
                 </svg>
               </a>
               <a
@@ -1224,12 +1228,11 @@ export default function Landing() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="ApplyMate Telegram channel"
-                className="lp-btn w-9 h-9 rounded-md border flex items-center justify-center"
-                style={{ borderColor: '#272727', background: '#181818', color: '#ffffff' }}
+                className="lp-btn inline-flex items-center justify-center rounded-full"
               >
-                <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M88 134.9 177.9 214a8 8 0 0 0 13.1-4.2L228.6 45.6a8 8 0 0 0-10.7-9.2L33.3 108.9c-7.4 2.9-6.4 13.7 1.4 15.3l53.3 10.7Z" />
-                  <line x1="88" y1="134.9" x2="224.1" y2="36.6" />
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                  <circle cx="16" cy="16" r="16" fill="#229ed9" />
+                  <path d="M8 15.6l15-5.8c.7-.3 1.3.2 1.1 1.2l-2.6 12c-.2.9-.7 1.1-1.4.7l-4-2.9-1.9 1.9c-.2.2-.4.4-.8.4l.3-4.1 7.4-6.7c.3-.3-.1-.4-.5-.2l-9.2 5.8-4-1.2c-.9-.3-.9-.9.2-1.3z" fill="#fff" />
                 </svg>
               </a>
 

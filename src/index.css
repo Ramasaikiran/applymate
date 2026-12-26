@@ -95,8 +95,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html, body, #root { height: 100%; }
-html, body { overflow-x: hidden; max-width: 100%; }
+html, body, #root { min-height: 100%; }
+html, body { overflow-x: clip; max-width: 100%; }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
