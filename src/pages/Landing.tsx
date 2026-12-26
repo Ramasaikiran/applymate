@@ -3,7 +3,7 @@ import { useEffect, useState, useRef, Suspense, lazy, type ReactNode } from 'rea
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { recruiterHome } from '../lib/routing'
-import { getCountry, planPrice, formatMoney, type PaidPlanId } from '../lib/pricing'
+import { getCountry, planPrice, formatMoney, COUNTRIES, type PaidPlanId } from '../lib/pricing'
 
 const CallbackHighlights = lazy(() => import('../components/CallbackHighlights'))
 const Testimonials = lazy(() => import('../components/Testimonials'))
@@ -118,7 +118,7 @@ function CompanyImg({ name, src, width, wordmark, dark }: { name: string; src: s
   )
 }
 
-/* Footer newsletter signup — Outskill-style email capture */
+/* Footer newsletter signup (Outskill-style email capture) */
 function FooterNewsletter() {
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
@@ -131,40 +131,34 @@ function FooterNewsletter() {
     setSent(true)
   }
 
+  if (sent) {
+    return <p className="body-6 shrink-0" style={{ color: '#ffffff' }}>You're on the list. Thanks!</p>
+  }
+
   return (
-    <div className="max-w-sm w-full">
-      <p className="caption-3 mb-2" style={{ color: '#a3a3a3' }}>Job search tips, weekly</p>
-      <p className="body-6 mb-4" style={{ color: '#757575' }}>
-        What's working for ApplyMate users and new job application tips, straight to your inbox.
-      </p>
-      {sent ? (
-        <p className="body-6" style={{ color: '#ffffff' }}>You're on the list. Thanks!</p>
-      ) : (
-        <form onSubmit={submit} className="flex items-center gap-2">
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            placeholder="you@email.com"
-            aria-label="Email address"
-            className="flex-1 min-w-0 rounded-lg px-3 py-2 border body-6"
-            style={{ background: '#181818', borderColor: '#272727', color: '#ffffff' }}
-          />
-          <button
-            type="submit"
-            className="lp-btn button-sm rounded-lg border-0 cursor-pointer px-3 py-2 shrink-0"
-            style={{ background: '#ffffff', color: '#000000' }}
-          >
-            Subscribe
-          </button>
-        </form>
-      )}
-    </div>
+    <form onSubmit={submit} className="flex items-center gap-2 w-full sm:w-auto">
+      <input
+        type="email"
+        required
+        value={email}
+        onChange={e => setEmail(e.target.value)}
+        placeholder="Enter your email"
+        aria-label="Email address"
+        className="flex-1 sm:w-64 min-w-0 rounded-lg px-4 py-2.5 border-0 body-6"
+        style={{ background: '#ffffff', color: '#000000' }}
+      />
+      <button
+        type="submit"
+        className="lp-btn button-sm rounded-lg border-0 cursor-pointer px-4 py-2.5 shrink-0 font-semibold"
+        style={{ background: '#C8FF3D', color: '#0a2e00' }}
+      >
+        Subscribe
+      </button>
+    </form>
   )
 }
 
-/* Sticky bottom price-anchor CTA bar — Outskill-style */
+/* Sticky bottom price-anchor CTA bar (Outskill-style) */
 function StickyCtaBar({ onCta }: { onCta: () => void }) {
   const { session } = useAuth()
   const [dismissed, setDismissed] = useState(false)
@@ -678,7 +672,9 @@ export default function Landing() {
                   key={c.name + i}
                   role="listitem"
                   aria-hidden={i >= COMPANIES.length}
-                  className="flex items-center justify-center gap-3 shrink-0 h-16 px-6 rounded-2xl border"
+                  tabIndex={0}
+                  onClick={e => e.currentTarget.classList.toggle('lp-color-active')}
+                  className="lp-color-reveal flex items-center justify-center gap-3 shrink-0 h-16 px-6 rounded-2xl border cursor-pointer"
                   style={{
                     background: c.dark ? '#181818' : 'var(--lp-surface-alt)',
                     borderColor: c.dark ? '#272727' : 'var(--lp-border)',
@@ -1098,92 +1094,115 @@ export default function Landing() {
         </RevealSection>
       </main>
 
-      {/* FOOTER — Outskill-style: brand/social/newsletter row, link columns, bottom bar */}
-      <footer className="border-t px-6 pt-16 pb-28" style={{ background: '#000000', borderColor: '#272727', color: '#ffffff' }}>
-        <div className="max-w-5xl mx-auto">
+      {/* FOOTER (Outskill-style: bordered card, brand + nav columns, newsletter row) */}
+      <footer className="px-6 pt-16 pb-28" style={{ background: '#000000', color: '#ffffff' }}>
+        <div className="max-w-5xl mx-auto rounded-2xl border overflow-hidden" style={{ borderColor: '#272727' }}>
 
-          {/* Top: brand, socials, newsletter */}
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-10 pb-12 border-b" style={{ borderColor: '#272727' }}>
-            <div className="max-w-xs">
-              <div className="flex items-center gap-2 mb-4">
-                <img src="/logo-mark-96.webp" alt="ApplyMate" width={24} height={24} loading="lazy" decoding="async" className="w-6 h-6 object-contain" />
-                <span className="title-4">ApplyMate</span>
-              </div>
-              <p className="body-6 mb-5" style={{ color: '#a3a3a3' }}>
-                We apply to jobs for you, every day, through official company portals — so you can focus on interviews.
-              </p>
-              <div className="flex items-center gap-4">
-                <a href="https://www.instagram.com/applymate.in" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-80 opacity-100 transition-opacity">
-                  <svg width="18" height="18" viewBox="0 0 24 24">
-                    <defs>
-                      <linearGradient id="igGradFooter" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#FFDC80"/>
-                        <stop offset="25%" stopColor="#FCAF45"/>
-                        <stop offset="50%" stopColor="#E1306C"/>
-                        <stop offset="75%" stopColor="#C13584"/>
-                        <stop offset="100%" stopColor="#5851DB"/>
-                      </linearGradient>
-                    </defs>
-                    <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="url(#igGradFooter)" strokeWidth="2"/>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="url(#igGradFooter)" strokeWidth="2"/>
-                    <circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C"/>
-                  </svg>
-                </a>
-                <a href="https://x.com/rsk9588" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" style={{ color: '#ffffff' }} className="hover:opacity-80 opacity-100 transition-opacity">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </a>
-                <a href="https://whatsapp.com/channel/0029VbA37aS0AgWJ2nQNYT2D" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style={{ color: '#25D366' }} className="hover:opacity-80 opacity-100 transition-opacity">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/company/applym-ate/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ color: '#0A66C2' }} className="hover:opacity-80 opacity-100 transition-opacity">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.114 20.452H3.558V9h3.556v11.452z"/></svg>
-                </a>
-              </div>
-              <p className="caption-5 mt-5" style={{ color: '#757575' }}>
-                Need help? Write to <a href="mailto:support@applymate.in" className="hover:underline" style={{ color: '#ffffff' }}>support@applymate.in</a>
-              </p>
-            </div>
-
-            <FooterNewsletter />
-          </div>
-
-          {/* Link columns */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 py-12 border-b" style={{ borderColor: '#272727' }}>
-            {[
-              { title: 'Product', links: [['Pricing', '/pricing.html'], ['How it works', '/how-it-works.html'], ['FAQ', '/faq.html'], ['Compare', '/compare-ways-to-apply.html'], ['Resume review', '/resume-review.html'], ['Mock interview', '/mock-interview']] },
-              { title: 'Explore', links: [['India', '/job-application-service-india.html'], ['Countries', '/countries.html'], ['Status', '/status']] },
-              { title: 'Company', links: [['About', '/about'], ['Contact', '/contact'], ['For recruiters', '/#recruiters']] },
-              { title: 'Legal', links: [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refund policy', '/refund-policy']] },
-            ].map(col => (
-              <div key={col.title}>
-                <p className="caption-3 mb-3" style={{ color: '#a3a3a3' }}>{col.title}</p>
-                <div className="flex flex-col gap-2">
-                  {col.links.map(([label, href]) => (
-                    <a key={href} href={href} className="body-6 no-underline hover:underline" style={{ color: '#ffffff' }}>
-                      {label}
-                    </a>
-                  ))}
+          <div className="flex flex-col lg:flex-row">
+            {/* Brand column */}
+            <div
+              className="lg:w-72 shrink-0 p-8 flex flex-col justify-between gap-10 border-b lg:border-b-0 lg:border-r"
+              style={{ borderColor: '#272727' }}
+            >
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <img src="/logo-mark-96.webp" alt="ApplyMate" width={24} height={24} loading="lazy" decoding="async" className="w-6 h-6 object-contain" />
+                  <span className="title-4">ApplyMate</span>
                 </div>
+                <p className="caption-5" style={{ color: '#a3a3a3' }}>
+                  © 2026 ApplyMate. All rights reserved.
+                </p>
+                <p className="caption-5 mt-3" style={{ color: '#757575' }}>
+                  Need help? Write to <a href="mailto:support@applymate.in" className="hover:underline" style={{ color: '#ffffff' }}>support@applymate.in</a>
+                </p>
               </div>
-            ))}
+
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center gap-4">
+                  <a href="https://www.instagram.com/applymate.in" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-80 opacity-100 transition-opacity">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <defs>
+                        <linearGradient id="igGradFooter" x1="0%" y1="100%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#FFDC80"/>
+                          <stop offset="25%" stopColor="#FCAF45"/>
+                          <stop offset="50%" stopColor="#E1306C"/>
+                          <stop offset="75%" stopColor="#C13584"/>
+                          <stop offset="100%" stopColor="#5851DB"/>
+                        </linearGradient>
+                      </defs>
+                      <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="url(#igGradFooter)" strokeWidth="2"/>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="url(#igGradFooter)" strokeWidth="2"/>
+                      <circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C"/>
+                    </svg>
+                  </a>
+                  <a href="https://x.com/rsk9588" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" style={{ color: '#ffffff' }} className="hover:opacity-80 opacity-100 transition-opacity">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </a>
+                  <a href="https://whatsapp.com/channel/0029VbA37aS0AgWJ2nQNYT2D" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style={{ color: '#25D366' }} className="hover:opacity-80 opacity-100 transition-opacity">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                  </a>
+                  <a href="https://www.linkedin.com/company/applym-ate/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ color: '#0A66C2' }} className="hover:opacity-80 opacity-100 transition-opacity">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.114 20.452H3.558V9h3.556v11.452z"/></svg>
+                  </a>
+                </div>
+
+                {/* Country / currency display. Cosmetic only, matches the IN pricing shown above; wiring it to switch prices site-wide is a separate change. */}
+                <select
+                  aria-label="Currency"
+                  defaultValue="IN"
+                  className="rounded-lg border px-2 py-1.5 caption-5 bg-transparent cursor-pointer"
+                  style={{ borderColor: '#272727', color: '#ffffff' }}
+                >
+                  {COUNTRIES.map(c => (
+                    <option key={c.code} value={c.code} style={{ color: '#000000' }}>{c.currency}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Nav columns */}
+            <div className="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-8 p-8">
+              {[
+                { title: 'Plans', links: [['Free', '/sign-up'], ['Basic', '/pricing.html'], ['Pro', '/pricing.html'], ['Max Pro', '/pricing.html']] },
+                { title: 'Product', links: [['How it works', '/how-it-works.html'], ['Compare', '/compare-ways-to-apply.html'], ['Resume review', '/resume-review.html'], ['Mock interview', '/mock-interview']] },
+                { title: 'Company', links: [['About', '/about'], ['Contact', '/contact'], ['For recruiters', '/#recruiters'], ['Newsletter', 'https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7541761876850966528']] },
+                { title: 'Legal', links: [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refund policy', '/refund-policy'], ['Status', '/status']] },
+              ].map(col => (
+                <div key={col.title}>
+                  <p className="mb-3" style={{ color: '#ffffff', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    {col.title}
+                  </p>
+                  <div className="flex flex-col gap-2">
+                    {col.links.map(([label, href]) => (
+                      <a
+                        key={label}
+                        href={href}
+                        target={href.startsWith('http') ? '_blank' : undefined}
+                        rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        className="body-6 no-underline hover:underline"
+                        style={{ color: '#9ca3af' }}
+                      >
+                        {label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Bottom bar */}
-          <div className="pt-8 flex flex-wrap items-center justify-between gap-4">
-            <p className="caption-5 m-0" style={{ color: '#a3a3a3' }}>
-              © 2026 ApplyMate. All rights reserved.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <a href="/terms" className="caption-5 no-underline hover:underline" style={{ color: '#a3a3a3' }}>Terms</a>
-              <a href="/privacy" className="caption-5 no-underline hover:underline" style={{ color: '#a3a3a3' }}>Privacy</a>
-              <a href="/refund-policy" className="caption-5 no-underline hover:underline" style={{ color: '#a3a3a3' }}>Refunds</a>
-              <a href="/status" className="caption-5 no-underline hover:underline" style={{ color: '#a3a3a3' }}>Status</a>
+          {/* Newsletter row */}
+          <div className="border-t p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5" style={{ borderColor: '#272727' }}>
+            <div>
+              <p className="title-4 mb-1" style={{ color: '#ffffff' }}>Join our newsletter</p>
+              <p className="body-6" style={{ color: '#a3a3a3' }}>Job search tips and new features, straight to your inbox.</p>
             </div>
+            <FooterNewsletter />
           </div>
         </div>
       </footer>
 
-      {/* Sticky bottom bar — Outskill-style price-anchor CTA */}
+      {/* Sticky bottom bar (Outskill-style price-anchor CTA) */}
       <StickyCtaBar onCta={goSignUp} />
 
       <style>{`
@@ -1195,6 +1214,19 @@ export default function Landing() {
         .inbox-marquee-track:hover { animation-play-state: paused; }
         @media (prefers-reduced-motion: reduce) {
           .inbox-marquee-track { animation: none; }
+        }
+        /* Grayscale to color reveal on hover or tap, like the Outskill logo strip */
+        .lp-color-reveal img, .lp-color-reveal svg {
+          filter: grayscale(1);
+          transition: filter 400ms var(--lp-ease);
+        }
+        .lp-color-reveal:hover img, .lp-color-reveal:hover svg,
+        .lp-color-reveal:focus-visible img, .lp-color-reveal:focus-visible svg,
+        .lp-color-reveal.lp-color-active img, .lp-color-reveal.lp-color-active svg {
+          filter: grayscale(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .lp-color-reveal img, .lp-color-reveal svg { transition: none; }
         }
       `}</style>
     </div>
