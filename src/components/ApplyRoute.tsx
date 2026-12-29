@@ -53,7 +53,7 @@ export default function ApplyRoute() {
 
   return (
     <figure className="mt-10 w-full overflow-hidden" aria-label="How a matched role becomes a submitted application on Pro and Max Pro">
-      <svg viewBox="240 30 720 170" className="w-full h-auto md:hidden" aria-hidden="true">
+      <svg viewBox="400 30 400 170" className="w-full h-auto md:hidden" aria-hidden="true">
         <Route suffix="s" step={step} />
       </svg>
       <svg viewBox="0 30 1200 170" className="w-full h-auto hidden md:block" aria-hidden="true">
