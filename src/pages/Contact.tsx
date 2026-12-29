@@ -2,7 +2,7 @@ import LegalPage, { H2, P } from '../components/LegalPage'
 
 export default function Contact() {
   return (
-    <LegalPage title="Contact Us" effectiveDate="July 28, 2026">
+    <LegalPage title="Contact Us" effectiveDate="December 29, 2026">
       <P>We're here to help with any questions about ApplyMate.</P>
 
       <H2>Phone</H2>

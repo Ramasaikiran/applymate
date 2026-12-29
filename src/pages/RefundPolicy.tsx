@@ -2,7 +2,7 @@ import LegalPage, { H2, H3, P, Ul } from '../components/LegalPage'
 
 export default function RefundPolicy() {
   return (
-    <LegalPage title="Refund and Cancellation Policy" effectiveDate="July 4, 2026">
+    <LegalPage title="Refund and Cancellation Policy" effectiveDate="December 29, 2026">
       <P>ApplyMate, operated by Rama Sai Kiran Medam ("we," "us," "our").</P>
       <P>By purchasing any paid plan, you agree to this Policy along with our Terms and Privacy Policy.</P>
 

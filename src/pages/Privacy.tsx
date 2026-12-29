@@ -2,7 +2,7 @@ import LegalPage, { H2, P, Ul } from '../components/LegalPage'
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" effectiveDate="July 4, 2026">
+    <LegalPage title="Privacy Policy" effectiveDate="December 29, 2026">
       <P>ApplyMate, operated by Rama Sai Kiran Medam ("we," "our," "us").</P>
       <P>This Policy explains how we collect, use, and protect your data.</P>
 
@@ -18,6 +18,7 @@ export default function Privacy() {
       <H2>2. How We Use Your Data</H2>
       <Ul>
         <li>Match you to relevant jobs based on skills, industry, experience.</li>
+        <li>We use AI to search for jobs matching your profile, including your experience, location and skills.</li>
         <li>Apply to jobs on your behalf for Pro and Max Pro plans.</li>
         <li>Send you application updates and renewal reminders.</li>
         <li>Process payments and refunds.</li>

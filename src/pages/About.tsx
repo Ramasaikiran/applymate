@@ -2,7 +2,7 @@ import LegalPage, { H2, P } from '../components/LegalPage'
 
 export default function About() {
   return (
-    <LegalPage title="About Us" effectiveDate="July 28, 2026">
+    <LegalPage title="About Us" effectiveDate="December 29, 2026">
       <P>ApplyMate is operated by Rama Sai Kiran Medam, based in Hyderabad, India.</P>
 
       <H2>What We Do</H2>

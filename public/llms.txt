@@ -48,7 +48,7 @@ Every country pays in its own currency. Outside India the numbers are identical 
 - India: INR - Basic ₹399, Pro ₹1,999, Max Pro ₹2,999 per 30 days; 7-day plan ₹99 / ₹500 / ₹999
 - Free plan (every country): 0, you apply yourself, up to 30 applications a month
 - Price and currency follow the country chosen at sign-up and cannot be changed later
-- Last updated: December 2026
+- Last updated: December 29, 2026
 
 Eligible withdrawal refunds are prorated over the purchased plan length, less a processing fee of 2.5% of the original INR payment or 4% of the original international payment.
 
