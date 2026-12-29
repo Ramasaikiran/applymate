@@ -13,7 +13,7 @@ export default function Terms() {
         <li><strong>Pro:</strong> We apply for you, official career portals only. No bots.</li>
         <li><strong>Max Pro:</strong> Everything in Pro, plus resume rewrite and interview support.</li>
       </Ul>
-      <P>We use AI to search for jobs that fit your profile.</P>
+      <P>By using ApplyMate, you consent to us using AI to search jobs for your profile. This uses your profile details, such as experience, location and skills.</P>
       <P>On Pro and Max Pro, we aim for 8 to 10 applications per day, based on how jobs match your experience, location and skills. The number can be lower when fewer jobs match.</P>
       <P>We apply only when a job matches your industry, skills, experience and location.</P>
       <P>If we skip a job, your dashboard shows exactly what did not match.</P>
