@@ -889,10 +889,6 @@ export default function Landing() {
               ))}
             </div>
 
-            <p className="caption-2 text-center mt-6 max-w-[680px] mx-auto" style={{ color: 'var(--lp-text-muted)' }}>
-              Prices shown for {selectedCountry.name} ({selectedCountry.currency}). Pay once with no auto renewal.{' '}
-              <a href="/pricing.html" className="underline" style={{ color: 'var(--lp-text)' }}>Full pricing and countries</a>
-            </p>
 
             {/* Editorial Live Session Cards (matching Image 2 layout) */}
             <div className="mt-20">
@@ -1258,7 +1254,7 @@ export default function Landing() {
       >
         <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <p className="title-1 text-white m-0 font-semibold">
-            ApplyMate Job Application Service
+            ApplyMate
           </p>
           <div className="flex items-center gap-4">
             <button
