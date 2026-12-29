@@ -1,6 +1,7 @@
 import { track } from '../lib/analytics'
 import { useEffect, useState, useRef, Suspense, lazy, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
+import ApplyRoute from '../components/ApplyRoute'
 import { useAuth } from '../contexts/AuthContext'
 import { recruiterHome } from '../lib/routing'
 import { getCountry, COUNTRIES, planPrice, formatMoney, type PaidPlanId } from '../lib/pricing'
@@ -364,7 +365,7 @@ export default function Landing() {
     },
     ...(
       [
-        ['Basic', 'basic', ['Daily matched job feed', 'You apply yourself', 'Save and track jobs']],
+        ['Basic', 'basic', ['Unlimited applications', 'Daily matched job feed', 'You apply yourself']],
         ['Pro', 'pro', ['Our team applies for you', 'Tailored cover letter per job', 'Live application tracker']],
         ['Max Pro', 'maxpro', ['Everything in Pro', 'Interview support']],
       ] as [string, PaidPlanId, string[]][]
@@ -567,6 +568,8 @@ export default function Landing() {
               ))}
             </div>
           </div>
+
+          <ApplyRoute />
 
           {/* Hero visual: Product Application Tracker preview */}
           <div
@@ -808,7 +811,7 @@ export default function Landing() {
                   { label: 'Cover letters', us: 'Tailored to each job description', t1: 'Generic or skipped', t2: 'Generic resume blasts' },
                   { label: 'Volume', us: 'Target: 8 to 10 tailored applications/day', t1: '3 to 5/day before burnout', t2: 'Limited volume' },
                   { label: 'Where we apply', us: 'Official company career portals', t1: 'Job boards and Easy Apply', t2: 'Job boards and Easy Apply' },
-                  { label: 'Cost', us: 'Free to start, cancel anytime', t1: 'Free, high time cost', t2: 'High upfront fees ($1,200+)' },
+                  { label: 'Cost', us: `Free if you apply. We apply from ${formatMoney(planPrice(selectedCountry, 'pro').price, selectedCountry)} per 30 days`, t1: 'Free, high time cost', t2: 'High upfront fees ($1,200+)' },
                 ].map(row => (
                   <tr key={row.label} style={{ background: 'var(--lp-bg)' }}>
                     <td className="p-4 body-4" style={{ color: 'var(--lp-text)' }}>{row.label}</td>
