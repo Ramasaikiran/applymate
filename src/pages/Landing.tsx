@@ -562,7 +562,7 @@ export default function Landing() {
             <div className="flex flex-wrap items-center justify-center gap-4 mt-1">
               {['Free to start', 'No card required', 'Official career portals only', 'Cancel anytime'].map(item => (
                 <span key={item} className="caption-2 inline-flex items-center gap-1.5" style={{ color: 'var(--lp-text-muted)' }}>
-                  <IconCheck className="text-emerald-500" />
+                  <IconCheck className="text-[var(--lp-check)]" />
                   {item}
                 </span>
               ))}
@@ -816,7 +816,7 @@ export default function Landing() {
                   <tr key={row.label} style={{ background: 'var(--lp-bg)' }}>
                     <td className="p-4 body-4" style={{ color: 'var(--lp-text)' }}>{row.label}</td>
                     <td className="p-4 body-5" style={{ color: 'var(--lp-text)' }}>
-                      <span className="inline-flex items-start gap-2"><IconCheck className="text-emerald-500 shrink-0 mt-0.5" />{row.us}</span>
+                      <span className="inline-flex items-start gap-2"><IconCheck className="text-[var(--lp-check)] shrink-0 mt-0.5" />{row.us}</span>
                     </td>
                     <td className="p-4 body-6" style={{ color: 'var(--lp-text-muted)' }}>
                       <span className="inline-flex items-start gap-2"><IconX className="text-red-500 shrink-0 mt-0.5" />{row.t1}</span>
@@ -868,7 +868,7 @@ export default function Landing() {
                   <ul className="list-none p-0 m-0 mb-6 flex-1 space-y-2">
                     {c.points.map(pt => (
                       <li key={pt} className="body-6 flex items-start gap-2" style={{ color: 'var(--lp-text-muted)' }}>
-                        <IconCheck className="text-emerald-500 shrink-0 mt-0.5" />
+                        <IconCheck className="text-[var(--lp-check)] shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -1123,7 +1123,7 @@ export default function Landing() {
       </main>
 
       {/* FOOTER (Bordered two-panel layout matching Image 1; no X crossmark; monochrome Subscribe button) */}
-      <footer className="px-6 pt-16 pb-28" style={{ background: '#000000', color: '#ffffff' }}>
+      <footer className="px-6 pt-16 pb-28" style={{ background: '#0b0b14', color: '#ffffff' }}>
         <div className="max-w-5xl mx-auto border rounded-none grid grid-cols-1 lg:grid-cols-12" style={{ borderColor: '#272727' }}>
           {/* Left column: Brand + Copyright + Socials + Currency */}
           <div className="lg:col-span-4 p-8 flex flex-col justify-between gap-10 border-b lg:border-b-0 lg:border-r" style={{ borderColor: '#272727' }}>
@@ -1246,7 +1246,7 @@ export default function Landing() {
         aria-label="Quick signup"
         className="fixed bottom-0 left-0 right-0 z-[180] border-t px-6 py-4"
         style={{
-          background: '#000000',
+          background: '#0b0b14',
           borderColor: '#272727',
           transform: showSticky ? 'translateY(0)' : 'translateY(100%)',
           transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -1261,7 +1261,7 @@ export default function Landing() {
               type="button"
               onClick={goSignUp}
               className="lp-btn button-sm rounded-lg border-0 cursor-pointer px-4 py-2.5 shrink-0"
-              style={{ background: '#ffffff', color: '#000000' }}
+              style={{ background: '#a3e635', color: '#0b0b14' }}
             >
               Get started for free
             </button>

@@ -7,27 +7,29 @@
    approved surfaces: #000000, #181818, #1F1F1F, #272727, #313131, #131209. */
 .landing-root {
   --lp-bg: #ffffff;
-  --lp-text: #000000;
+  --lp-text: #0b0b14;
   --lp-text-muted: #525252;
   --lp-surface-alt: #f5f5f5;
   --lp-surface-elevated: #ffffff;
-  --lp-accent-bg: #000000;
-  --lp-accent-text: #ffffff;
+  --lp-accent-bg: #a3e635;
+  --lp-accent-text: #0b0b14;
   --lp-border: #e5e5e5;
+  --lp-check: #0b0b14;
   --lp-nav-bg: rgba(255, 255, 255, 0.82);
   --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: 'Geist', sans-serif;
 }
 .landing-root[data-theme='dark'] {
-  --lp-bg: #000000;
+  --lp-bg: #0b0b14;
   --lp-text: #ffffff;
   --lp-text-muted: #a3a3a3;
-  --lp-surface-alt: #181818;
-  --lp-surface-elevated: #1F1F1F;
-  --lp-border: #272727;
-  --lp-accent-bg: #ffffff;
-  --lp-accent-text: #000000;
-  --lp-nav-bg: rgba(24, 24, 24, 0.82);
+  --lp-surface-alt: #15151f;
+  --lp-surface-elevated: #1c1c28;
+  --lp-border: #2a2a38;
+  --lp-accent-bg: #a3e635;
+  --lp-accent-text: #0b0b14;
+  --lp-check: #a3e635;
+  --lp-nav-bg: rgba(11, 11, 20, 0.82);
   color-scheme: dark;
 }
 

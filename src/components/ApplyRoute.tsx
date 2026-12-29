@@ -68,9 +68,9 @@ function Route({ suffix, step }: { suffix: string; step: number }) {
     <>
       <Lane id={`route-in-${suffix}`} d={LEFT} items={ROLES} band="var(--lp-surface-alt)" ink="var(--lp-text)" />
       <Lane id={`route-out-${suffix}`} d={RIGHT} items={STEPS} band="var(--lp-accent-bg)" ink="var(--lp-accent-text)" />
-      <circle cx="600" cy="100" r="48" fill="#22c55e" stroke="var(--lp-bg)" strokeWidth="6" />
-      <text x="600" y="97" textAnchor="middle" fontSize="15" fontWeight="700" fill="#052e16">Our</text>
-      <text x="600" y="115" textAnchor="middle" fontSize="15" fontWeight="700" fill="#052e16">team</text>
+      <circle cx="600" cy="100" r="48" fill="#a3e635" stroke="var(--lp-bg)" strokeWidth="6" />
+      <text x="600" y="97" textAnchor="middle" fontSize="15" fontWeight="700" fill="#0b0b14">Our</text>
+      <text x="600" y="115" textAnchor="middle" fontSize="15" fontWeight="700" fill="#0b0b14">team</text>
       <text x="600" y="185" textAnchor="middle" fontSize="15" fill="var(--lp-text)">{STEPS[step]}</text>
     </>
   )
