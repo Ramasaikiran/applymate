@@ -2,7 +2,7 @@ import LegalPage, { H2, P, Ul } from '../components/LegalPage'
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms and Conditions" effectiveDate="July 4, 2026">
+    <LegalPage title="Terms and Conditions" effectiveDate="December 29, 2026">
       <P>ApplyMate, operated by Rama Sai Kiran Medam ("we," "our," "us").</P>
       <P>By using ApplyMate, you agree to these Terms, our Privacy Policy, and Refund Policy.</P>
 
@@ -13,8 +13,10 @@ export default function Terms() {
         <li><strong>Pro:</strong> We apply for you, official career portals only. No bots.</li>
         <li><strong>Max Pro:</strong> Everything in Pro, plus resume rewrite and interview support.</li>
       </Ul>
-      <P>We apply only when a job matches you on three metrics: industry, skills, experience.</P>
-      <P>If we skip a job, your dashboard shows exactly which metric was missing.</P>
+      <P>We use AI to search for jobs that fit your profile.</P>
+      <P>On Pro and Max Pro, we aim for 8 to 10 applications per day, based on how jobs match your experience, location and skills. The number can be lower when fewer jobs match.</P>
+      <P>We apply only when a job matches your industry, skills, experience and location.</P>
+      <P>If we skip a job, your dashboard shows exactly what did not match.</P>
       <P>We don't guarantee interviews, callbacks, or offers.</P>
 
       <H2>2. Eligibility</H2>
