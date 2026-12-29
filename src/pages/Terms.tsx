@@ -3,73 +3,69 @@ import LegalPage, { H2, P, Ul } from '../components/LegalPage'
 export default function Terms() {
   return (
     <LegalPage title="Terms and Conditions" effectiveDate="December 29, 2026">
-      <P>ApplyMate, operated by Rama Sai Kiran Medam ("we," "our," "us").</P>
-      <P>By using ApplyMate, you agree to these Terms, our Privacy Policy, and Refund Policy.</P>
+      <P>ApplyMate is operated by Rama Sai Kiran Medam ("we," "our," "us").</P>
+      <P>By using ApplyMate, you agree to these Terms, our Privacy Policy and our Refund and Cancellation Policy.</P>
 
-      <H2>1. Overview of Service</H2>
-      <P>We help job seekers around the world apply to relevant jobs faster.</P>
+      <H2>1. Our Service</H2>
+      <P>We help job seekers apply to relevant jobs faster.</P>
       <Ul>
-        <li><strong>Basic:</strong> Daily job feed matched to your skills. You apply yourself.</li>
-        <li><strong>Pro:</strong> We apply for you, official career portals only. No bots.</li>
+        <li><strong>Free:</strong> Matched job feed. You apply yourself and can track up to 30 applications a month.</li>
+        <li><strong>Basic:</strong> Daily matched job feed with unlimited applications. You apply yourself.</li>
+        <li><strong>Pro:</strong> Our team applies for you on official company career portals.</li>
         <li><strong>Max Pro:</strong> Everything in Pro, plus resume rewrite and interview support.</li>
       </Ul>
-      <P>By using ApplyMate, you consent to us using AI to search jobs for your profile. This uses your profile details, such as experience, location and skills.</P>
-      <P>On Pro and Max Pro, we aim for 8 to 10 applications per day, based on how jobs match your experience, location and skills. The number can be lower when fewer jobs match.</P>
-      <P>We apply only when a job matches your industry, skills, experience and location.</P>
-      <P>If we skip a job, your dashboard shows exactly what did not match.</P>
-      <P>We don't guarantee interviews, callbacks, or offers.</P>
 
-      <H2>2. Eligibility</H2>
-      <P>You must be 18 or older to use this Service.</P>
+      <H2>2. Use of AI</H2>
+      <P>We use AI to search for jobs that fit your profile. It uses profile details such as your experience, location and skills.</P>
+      <P>By using ApplyMate, you consent to this use of AI. AI results can be wrong or miss suitable jobs.</P>
 
-      <H2>3. Account Registration</H2>
-      <P>Provide accurate info. Keep credentials confidential. No fake or duplicate accounts.</P>
+      <H2>3. Daily Applications</H2>
+      <P>On Pro and Max Pro, we aim for 8 to 10 applications per day, based on how jobs match your experience, location and skills.</P>
+      <P>This is a target, not a guarantee. The number may be lower when fewer suitable jobs are available.</P>
+      <P>For example, if you choose only one location and there are not enough matching jobs there, you may receive fewer applications.</P>
 
       <H2>4. How We Apply On Your Behalf</H2>
       <Ul>
-        <li>Applications go only through official career portals. Never bots or bulk-apply tools.</li>
+        <li>You authorize us to submit applications using your profile and resume.</li>
+        <li>Applications go only through official career portals. We do not use bots or bulk-apply tools.</li>
+        <li>We apply when a job matches your industry, skills, experience and location.</li>
         <li>We never ask for your job portal or email passwords.</li>
-        <li>Keep your resume and preferences updated for accurate matching.</li>
+        <li>Screened jobs, both applied and skipped, are shown in your dashboard.</li>
       </Ul>
 
-      <H2>5. User Responsibilities</H2>
+      <H2>5. Eligibility and Account</H2>
+      <P>You must be 18 or older. Provide accurate information and keep your login details confidential.</P>
+
+      <H2>6. Your Responsibilities</H2>
       <Ul>
-        <li>Keep your profile and resume accurate.</li>
-        <li>Check your dashboard for application status.</li>
-        <li>Respond to any verification requests.</li>
+        <li>Keep your profile, resume and preferences accurate and up to date.</li>
+        <li>Check your dashboard and respond to verification requests.</li>
+        <li>Do not create fake or duplicate accounts or interfere with platform security.</li>
       </Ul>
 
-      <H2>6. Subscription, Billing, Cancellation</H2>
-      <P>Billed monthly, in advance, in the currency of your country (INR for India), via Razorpay. Cancel anytime, no lock-in.</P>
-      <P>Refunds are governed entirely by our Refund and Cancellation Policy.</P>
+      <H2>7. Payments, Cancellation and Refunds</H2>
+      <P>Paid plans are one-time payments for 7 or 30 days, made in advance through Razorpay. There is no auto-renewal.</P>
+      <P>You are charged in the currency of the country selected at signup (INR for India).</P>
+      <P>You can cancel anytime. Refunds, processing fees and exceptions follow our Refund and Cancellation Policy.</P>
 
-      <H2>7. Match Transparency</H2>
-      <P>Every screened job is logged. Applied jobs and skipped jobs both show in your dashboard.</P>
+      <H2>8. No Guarantee of Results</H2>
+      <P>We do not guarantee interviews, callbacks or job offers.</P>
 
-      <H2>8. Data Storage and Security</H2>
-      <P>Your data is stored securely with encryption. No system is 100% secure.</P>
+      <H2>9. Your Data and Content</H2>
+      <P>You own your resume and profile data. You can request deletion by emailing support@applymate.in.</P>
+      <P>We protect your data with encryption, but no system is completely secure.</P>
 
-      <H2>9. User Content and Ownership</H2>
-      <P>You own your resume and profile data. Request deletion anytime by emailing us.</P>
+      <H2>10. Intellectual Property</H2>
+      <P>The platform's content and code belong to us. Do not copy or reverse-engineer them.</P>
 
-      <H2>10. Acceptable Use</H2>
-      <Ul>
-        <li>No false or misleading profile information.</li>
-        <li>No fake or duplicate accounts.</li>
-        <li>No interference with platform security.</li>
-      </Ul>
+      <H2>11. Termination</H2>
+      <P>We may suspend accounts that break these Terms. Refunds follow our Refund and Cancellation Policy.</P>
 
-      <H2>11. Intellectual Property</H2>
-      <P>All platform content and code belong to us. No copying or reverse-engineering.</P>
+      <H2>12. Limitation of Liability</H2>
+      <P>We are not liable for indirect damages, including missed job opportunities.</P>
 
-      <H2>12. Termination</H2>
-      <P>We may suspend accounts violating these Terms. Refunds follow our Refund Policy.</P>
-
-      <H2>13. Limitation of Liability</H2>
-      <P>We're not liable for indirect damages, including missed job opportunities.</P>
-
-      <H2>14. Governing Law</H2>
-      <P>Governed by the laws of India, regardless of where you live. Disputes are subject to the courts of Hyderabad, Telangana.</P>
+      <H2>13. Governing Law</H2>
+      <P>The laws of India govern these Terms, wherever you live. Disputes go to the courts of Hyderabad, Telangana.</P>
     </LegalPage>
   )
 }
