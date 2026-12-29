@@ -59,9 +59,6 @@ export default function ApplyRoute() {
       <svg viewBox="0 30 1200 170" className="w-full h-auto hidden md:block" aria-hidden="true">
         <Route suffix="l" step={step} />
       </svg>
-      <figcaption className="caption-5 text-center" style={{ color: 'var(--lp-text-muted)' }}>
-        Sample roles. Our team applies on Pro and Max Pro.
-      </figcaption>
     </figure>
   )
 }
