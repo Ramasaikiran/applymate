@@ -2,7 +2,7 @@ import LegalPage, { H2, P, Ul } from '../components/LegalPage'
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms and Conditions" effectiveDate="December 29, 2026">
+    <LegalPage title="Terms and Conditions" effectiveDate="December 30, 2026">
       <P>ApplyMate is operated by Rama Sai Kiran Medam ("we," "our," "us").</P>
       <P>By using ApplyMate, you agree to these Terms, our Privacy Policy and our Refund and Cancellation Policy.</P>
 
@@ -13,6 +13,7 @@ export default function Terms() {
         <li><strong>Basic:</strong> Daily matched job feed with unlimited applications. You apply yourself.</li>
         <li><strong>Pro:</strong> Our team applies for you on official company career portals.</li>
         <li><strong>Max Pro:</strong> Everything in Pro, plus resume rewrite and interview support.</li>
+        <li><strong>Add-ons:</strong> Live 1:1 resume review and mock interview, paid once and non-refundable.</li>
       </Ul>
 
       <H2>2. Use of AI</H2>
@@ -60,12 +61,16 @@ export default function Terms() {
 
       <H2>11. Termination</H2>
       <P>We may suspend accounts that break these Terms. Refunds follow our Refund and Cancellation Policy.</P>
+      <P>We may update these Terms. We will notify you of material changes.</P>
 
       <H2>12. Limitation of Liability</H2>
       <P>We are not liable for indirect damages, including missed job opportunities.</P>
 
       <H2>13. Governing Law</H2>
-      <P>The laws of India govern these Terms, wherever you live. Disputes go to the courts of Hyderabad, Telangana.</P>
+      <P>The laws of India govern these Terms, wherever you live. Disputes go to the courts of Hyderabad, Telangana. This does not remove consumer rights the law gives you where you live.</P>
+
+      <H2>14. Contact</H2>
+      <P>support@applymate.in</P>
     </LegalPage>
   )
 }

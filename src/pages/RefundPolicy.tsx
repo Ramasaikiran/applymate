@@ -2,7 +2,7 @@ import LegalPage, { H2, H3, P, Ul } from '../components/LegalPage'
 
 export default function RefundPolicy() {
   return (
-    <LegalPage title="Refund and Cancellation Policy" effectiveDate="December 29, 2026">
+    <LegalPage title="Refund and Cancellation Policy" effectiveDate="December 30, 2026">
       <P>ApplyMate, operated by Rama Sai Kiran Medam ("we," "us," "our").</P>
       <P>By purchasing any paid plan, you agree to this Policy along with our Terms and Privacy Policy.</P>
 
@@ -29,7 +29,7 @@ export default function RefundPolicy() {
       <P>Example: a ₹399 plan for 30 days with 15 days used gives ₹199.50 for unused days. After the ₹9.98 fee, you receive ₹189.52.</P>
 
       <H3>B. Landed a Job Before Plan Ends</H3>
-      <P>We don't refund remaining days. We keep applying for a better offer instead. Refund access is blocked for the rest of your plan once you've landed a job.</P>
+      <P>Once a job offer is on record, we don't refund remaining days. We keep applying for a better offer instead. Refund access is blocked for the rest of that plan.</P>
 
       <H3>C. Before Any Work Begins</H3>
       <P>Full refund minus a processing fee of 2.5% of the original INR payment or 4% of the original international payment, if we haven't screened a single job yet.</P>
@@ -49,8 +49,8 @@ export default function RefundPolicy() {
       <H2>7. No Guarantee of Results</H2>
       <P>We don't guarantee interviews or offers. Outcomes depend on factors beyond our control.</P>
 
-      <H2>8. Mock Interview</H2>
-      <P>The Mock Interview (₹99 India / $10 international, plus a non-refundable processing fee of 3% India or 5% international) is a one-time purchase and is non-refundable once paid, including if you don't book a slot, don't attend, or ask to cancel. You can change your booked slot up to 24 hours before it starts, at no extra cost.</P>
+      <H2>8. Resume Review and Mock Interview</H2>
+      <P>The Live 1:1 Resume Review and the Mock Interview (each ₹99 India / $10 international, plus a non-refundable processing fee of 3% India or 5% international) are one-time purchases and are non-refundable once paid, including if you don't book a slot, don't attend, or ask to cancel. You can change your booked slot up to 24 hours before it starts, at no extra cost. Verified duplicate or unauthorized charges are refunded. Your legal consumer rights are not affected.</P>
     </LegalPage>
   )
 }
