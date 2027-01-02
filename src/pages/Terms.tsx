@@ -2,7 +2,7 @@ import LegalPage, { H2, P, Ul } from '../components/LegalPage'
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms and Conditions" effectiveDate="December 30, 2026">
+    <LegalPage title="Terms and Conditions" effectiveDate="January 2, 2027">
       <P>ApplyMate is operated by Rama Sai Kiran Medam ("we," "our," "us").</P>
       <P>By using ApplyMate, you agree to these Terms, our Privacy Policy and our Refund and Cancellation Policy.</P>
 
@@ -18,7 +18,7 @@ export default function Terms() {
 
       <H2>2. Use of AI</H2>
       <P>We use AI to search for jobs that fit your profile. It uses profile details such as your experience, location and skills.</P>
-      <P>By using ApplyMate, you consent to this use of AI. AI results can be wrong or miss suitable jobs.</P>
+      <P>By using ApplyMate, you consent to this use of AI.</P>
 
       <H2>3. Daily Applications</H2>
       <P>On Pro and Max Pro, we aim for 8 to 10 applications per day, based on how jobs match your experience, location and skills.</P>
@@ -47,7 +47,7 @@ export default function Terms() {
       <H2>7. Payments, Cancellation and Refunds</H2>
       <P>Paid plans are one-time payments for 7 or 30 days, made in advance through Razorpay. There is no auto-renewal.</P>
       <P>You are charged in the currency of the country selected at signup (INR for India).</P>
-      <P>You can cancel anytime. Refunds, processing fees and exceptions follow our Refund and Cancellation Policy.</P>
+      <P>Because there is no auto-renewal, your plan ends on its own when the period is over. You can also withdraw early. Refunds, processing fees and exceptions follow our Refund and Cancellation Policy.</P>
 
       <H2>8. No Guarantee of Results</H2>
       <P>We do not guarantee interviews, callbacks or job offers.</P>

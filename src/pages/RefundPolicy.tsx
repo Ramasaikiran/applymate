@@ -2,7 +2,7 @@ import LegalPage, { H2, H3, P, Ul } from '../components/LegalPage'
 
 export default function RefundPolicy() {
   return (
-    <LegalPage title="Refund and Cancellation Policy" effectiveDate="December 30, 2026">
+    <LegalPage title="Refund and Cancellation Policy" effectiveDate="January 2, 2027">
       <P>ApplyMate, operated by Rama Sai Kiran Medam ("we," "us," "our").</P>
       <P>By purchasing any paid plan, you agree to this Policy along with our Terms and Privacy Policy.</P>
 
@@ -44,7 +44,7 @@ export default function RefundPolicy() {
       <P>Email support@applymate.in with your registered email and reason. Requests must be within 30 days of charge.</P>
 
       <H2>6. Cancellation</H2>
-      <P>Cancel anytime from your dashboard. No lock-in period. Access continues until cycle ends.</P>
+      <P>Plans do not renew automatically, so there is nothing to cancel. There is no lock-in period, and your plan ends on its own at the end of the period. To withdraw early and get a refund for unused days, see Section 3A.</P>
 
       <H2>7. No Guarantee of Results</H2>
       <P>We don't guarantee interviews or offers. Outcomes depend on factors beyond our control.</P>
